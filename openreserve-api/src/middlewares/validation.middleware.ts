@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import type { ZodType } from 'zod';
 
-type ValidationSource = 'body' | 'params' | 'query' | 'headers';
+type ValidationSource = 'body' | 'params' | 'query';
 
 export const validate = (schema: ZodType, source: ValidationSource = 'body') => {
   return (req: Request, res: Response, next: NextFunction) => {
@@ -19,7 +19,7 @@ export const validate = (schema: ZodType, source: ValidationSource = 'body') => 
       });
     }
 
-    req[source] = result.data as never;
+    req[source] = result.data as typeof req[typeof source];
     return next();
   };
 };
