@@ -9,7 +9,7 @@ export const registerSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, 'El email no puede estar vacío')
+    .toLowerCase()
     .email('Ingresa un email válido'),
   password: z
     .string()
