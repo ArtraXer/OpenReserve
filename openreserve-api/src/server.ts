@@ -1,7 +1,10 @@
-import express from 'express';
+import dotenv from 'dotenv';
+import app from './app.js';
 
-const app = express();
+dotenv.config();
 
-app.listen(3000, () => {
-    console.log('The application is listening on port 3000!');
-})
+const port = Number(process.env.PORT ?? 3000);
+
+app.listen(port, () => {
+  console.log(`The application is listening on port ${port}!`);
+});
