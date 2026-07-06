@@ -17,6 +17,6 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use('/api/v1', healthRoutes);
+app.use('/api/v1/health', healthRoutes);
 
 export default app;
