@@ -12,50 +12,51 @@ datasource db {
   provider = "postgresql"
 }
 
-model Roles {
-  id        Int      @id @default(autoincrement())
-  name      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 
-  users     Users[]
-}
-
-model Users {
-  id        Int      @id @default(autoincrement())
+model User {
+  id        String     @id @default(uuid())
   name      String
   email     String   @unique
   passwordHash  String
-  roleId      Int
+  role      Role
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  reservations Reservations[]
-
-  role      Roles    @relation(fields: [roleId], references: [id])
+  reservations Reservation[]
 }
 
-model Rooms {
-  id        Int      @id @default(autoincrement())
+model Room {
+  id        String     @id @default(uuid())
   name      String
   capacity  Int
   location  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  reservations Reservations[]
+  reservations Reservation[]
 }
 
-model Reservations {
-  id        Int      @id @default(autoincrement())
-  userId    Int
-  roomId    Int
+model Reservation {
+  id        String     @id @default(uuid())
+  userId    String
+  roomId    String
   startTime DateTime
   endTime   DateTime
-  status   String   @default("pending")
+  status    ReservationStatus @default(PENDING)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user      Users    @relation(fields: [userId], references: [id])
-  room      Rooms    @relation(fields: [roomId], references: [id])
+  user      User    @relation(fields: [userId], references: [id])
+  room      Room    @relation(fields: [roomId], references: [id])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
 }
