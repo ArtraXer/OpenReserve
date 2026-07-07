@@ -11,7 +11,7 @@ export const validate = (schema: ZodType, source: ValidationSource = 'body'): Re
     if (!result.success) {
       return res.status(400).json({
         success: false,
-        message: 'Request validation failed',
+        message: 'Petición de validación fallada.',
         errors: result.error.issues.map((issue) => ({
           field: issue.path.join('.') || source,
           message: issue.message,
