@@ -1,9 +1,14 @@
 import prisma from '../config/prisma.js';
-import { Role, User } from '@prisma/client';
+import { Role, type User } from '@prisma/client';
 
-type CreateUserData = Omit<User, 'id' | 'createdAt' | 'updatedAt' | 'reservations'>;
+type CreateUserData = {
+  name: string;
+  email: string;
+  passwordHash: string;
+  role: Role;
+};
 
-export class UserRepository {
+class UserRepository {
   async findByEmail(email: string): Promise<User | null> {
     return prisma.user.findUnique({
       where: { email },
@@ -21,3 +26,5 @@ export class UserRepository {
     });
   }
 }
+
+export default new UserRepository();
