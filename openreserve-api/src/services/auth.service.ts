@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { Role, type User } from '@prisma/client'
+import { Role } from '@prisma/client'
 
 import UserRepository from '../repositories/user.repository.js';
 import type { RegisterInput } from '../validators/auth.validator.js';
@@ -12,7 +12,7 @@ class AuthService {
             throw new Error('El correo ya está registrado.');
         }
 
-        const hashedPassword = await bcrypt.hash(data.password, Number(process.env.BCRYPT_SALT_ROUNDS));
+        const hashedPassword = await bcrypt.hash(data.password, Number(process.env.BCRYPT_SALT_ROUNDS ?? 12));
 
         const user = await UserRepository.create({
             name: data.name,
