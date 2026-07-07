@@ -6,6 +6,6 @@ import authController from '../controllers/auth.controller.js';
 
 const router = Router();
 
-router.post('/', validate(registerSchema), authController.register);
+router.post('/register', validate(registerSchema), authController.register);
 
 export default router;
