@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { Role, type User } from '@prisma/client'
+import { Role } from '@prisma/client'
 
 import UserRepository from '../repositories/user.repository.js';
 import type { LoginInput, RegisterInput } from '../validators/auth.validator.js';

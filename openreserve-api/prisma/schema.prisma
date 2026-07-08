@@ -19,7 +19,7 @@ model User {
 
 model Room {
   id           String        @id @default(uuid())
-  name         String
+  name         String        @unique
   capacity     Int
   location     String
   createdAt    DateTime      @default(now())

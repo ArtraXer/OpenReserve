@@ -18,6 +18,12 @@ class RoomRepository {
         });
     }
 
+    async findByName(name: string): Promise<Room | null> {
+        return prisma.room.findUnique({
+            where: { name },
+        });
+    }
+
     async create(data: CreateRoomData): Promise<Room> {
         return prisma.room.create({
             data,
