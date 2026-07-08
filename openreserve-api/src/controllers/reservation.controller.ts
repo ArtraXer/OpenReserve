@@ -4,7 +4,7 @@ import reservationService from '../services/reservation.service.js';
 
 class ReservationController {
     async getAll(_req: Request, res: Response): Promise<void> {
-        const reservations = await reservationService.getAllReservations();
+        const reservations = await reservationService.getAll();
 
         res.status(200).json({
             success: true,
@@ -14,7 +14,7 @@ class ReservationController {
     }
 
     async getById(req: Request, res: Response): Promise<void> {
-        const reservation = await reservationService.getReservationById(req.params.id as string);
+        const reservation = await reservationService.getById(req.params.id as string, req.user.id, req.user.role);
 
         res.status(200).json({
             success: true,
@@ -24,7 +24,7 @@ class ReservationController {
     }
 
     async getMine(req: Request, res: Response): Promise<void> {
-        const reservations = await reservationService.getMyReservations(req.user.id);
+        const reservations = await reservationService.getMine(req.user.id);
 
         res.status(200).json({
             success: true,
@@ -34,7 +34,10 @@ class ReservationController {
     }
 
     async create(req: Request, res: Response): Promise<void> {
-        const reservation = await reservationService.createReservation(req.body);
+        const reservation = await reservationService.create({
+            ...req.body,
+            userId: req.user.id
+        });
 
         res.status(201).json({
             success: true,

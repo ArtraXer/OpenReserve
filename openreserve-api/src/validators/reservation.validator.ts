@@ -13,7 +13,16 @@ export const createReservationSchema = z
     .refine((data) => data.startTime < data.endTime, {
         message: 'La fecha y hora de inicio debe ser anterior a la fecha y hora de fin.',
         path: ['endTime'],
-    });
+    })
+    .refine(
+        (data) => {
+            const duration = data.endTime.getTime() - data.startTime.getTime();
+            return duration <= 24 * 60 * 60 * 1000;
+        },
+        {
+            message: 'La reserva no puede superar las 24 horas.',
+            path: ['endTime'],
+        });
 
 export type CreateReservationInput = z.infer<typeof createReservationSchema>;
 
