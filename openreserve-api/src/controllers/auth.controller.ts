@@ -11,8 +11,6 @@ class AuthController {
       message: 'Usuario registrado con éxito.',
       data: user,
     });
-
-    return;
   }
 
   async login(req: Request, res: Response): Promise<void> {
