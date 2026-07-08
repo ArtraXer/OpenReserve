@@ -30,6 +30,7 @@ class AuthController {
 
     res.status(200).json({
       success: true,
+      message: 'Perfil obtenido con éxito.',
       data: user,
     });
   }
