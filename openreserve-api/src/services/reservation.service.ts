@@ -5,7 +5,7 @@ import NotFoundError from '../errors/NotFoundError.js';
 import ConflictError from '../errors/ConflictError.js';
 
 class ReservationService {
-    async createReservation(data: CreateReservationData): Promise<SafeReservation> {
+    async create(data: CreateReservationData): Promise<SafeReservation> {
         const room = await RoomRepository.findById(data.roomId);
         if (!room) {
             throw new NotFoundError('Sala no encontrada.');
@@ -19,12 +19,12 @@ class ReservationService {
         return ReservationRepository.create(data);
     };
 
-    async getAllReservations(): Promise<SafeReservation[]> {
+    async getAll(): Promise<SafeReservation[]> {
         const reservations = await ReservationRepository.findAll();
         return reservations;
     }
 
-    async getReservationById(id: string): Promise<SafeReservation> {
+    async getById(id: string): Promise<SafeReservation> {
         const reservation = await ReservationRepository.findById(id);
         if (!reservation) {
             throw new NotFoundError('Reserva no encontrada.');
@@ -32,7 +32,7 @@ class ReservationService {
         return reservation;
     }
 
-    async getMyReservations(userId: string): Promise<SafeReservation[]> {
+    async getMine(userId: string): Promise<SafeReservation[]> {
         const reservations = await ReservationRepository.findByUserId(userId);
         return reservations;
     }
