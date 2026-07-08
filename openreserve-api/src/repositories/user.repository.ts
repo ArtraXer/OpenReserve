@@ -30,7 +30,7 @@ class UserRepository {
     return prisma.user.findUnique({
       where: { id },
     });
-}
+  }
 }
 
 export default new UserRepository();
