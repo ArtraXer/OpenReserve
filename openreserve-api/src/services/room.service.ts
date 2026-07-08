@@ -4,12 +4,12 @@ import RoomRepository from '../repositories/room.repository.js';
 import type { CreateRoomData, SafeRoom } from '../types/room.types.js';
 
 class RoomService {
-    async getAll(): Promise<CreateRoomData[]> {
+    async getAll(): Promise<SafeRoom[]> {
         const rooms = await RoomRepository.findAll();
         return rooms;
     }
 
-    async getById(id: string): Promise<CreateRoomData | null> {
+    async getById(id: string): Promise<SafeRoom | null> {
         const room = await RoomRepository.findById(id);
 
         if (!room) {
@@ -26,7 +26,7 @@ class RoomService {
             throw new ConflictError('La sala ya está registrada.');
         }
 
-        return await RoomRepository.create(data);
+        return RoomRepository.create(data);
     }
 }
 
