@@ -2,7 +2,6 @@ import ReservationRepository from '../repositories/reservation.repository.js';
 import RoomRepository from '../repositories/room.repository.js';
 import type { CreateReservationData, SafeReservation } from '../types/reservation.types.js';
 import NotFoundError from '../errors/NotFoundError.js';
-import ValidationError from '../errors/ValidationError.js';
 import ConflictError from '../errors/ConflictError.js';
 
 class ReservationService {
@@ -10,10 +9,6 @@ class ReservationService {
         const room = await RoomRepository.findById(data.roomId);
         if (!room) {
             throw new NotFoundError('Sala no encontrada.');
-        }
-
-        if (data.startTime >= data.endTime) {
-            throw new ValidationError('La fecha de inicio debe ser menor a la fecha de fin.');
         }
 
         const existingReservation = await ReservationRepository.findOverlapping(data.roomId, data.startTime, data.endTime);

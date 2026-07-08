@@ -1,0 +1,26 @@
+import { z } from 'zod';
+
+export const createReservationSchema = z
+    .object({
+        roomId: z
+            .string()
+            .uuid('La sala no es válida.'),
+        startTime: z
+            .coerce.date({ error: 'La fecha y hora de inicio no es válida.' }),
+        endTime: z
+            .coerce.date({ error: 'La fecha y hora de fin no es válida.' }),
+    })
+    .refine((data) => data.startTime < data.endTime, {
+        message: 'La fecha y hora de inicio debe ser anterior a la fecha y hora de fin.',
+        path: ['endTime'],
+    });
+
+export type CreateReservationInput = z.infer<typeof createReservationSchema>;
+
+export const reservationIdSchema = z.object({
+    id: z
+        .string()
+        .uuid('El id de la reserva no es válido.'),
+});
+
+export type ReservationIdInput = z.infer<typeof reservationIdSchema>;

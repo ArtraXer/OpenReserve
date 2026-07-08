@@ -21,6 +21,7 @@ export type CreateRoomInput = z.infer<typeof createRoomSchema>;
 
 export const roomIdSchema = z.object({
   id: z
+    .string()
     .uuid('El id de la sala no es válido.'),
 });
 
