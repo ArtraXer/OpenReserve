@@ -1,15 +1,15 @@
 import prisma from '../config/prisma.js';
 import type { Room } from '@prisma/client';
 
-type CreateRoomData = {
-    name: string;
-    capacity: number;
-    location: string;
-};
+import type { CreateRoomData } from '../types/room.types.js';
 
 class RoomRepository {
     async findAll(): Promise<Room[]> {
-        return prisma.room.findMany();
+        return prisma.room.findMany({
+            orderBy: {
+                createdAt: 'desc',
+            }
+        });
     }
 
     async findById(id: string): Promise<Room | null> {
@@ -20,11 +20,7 @@ class RoomRepository {
 
     async create(data: CreateRoomData): Promise<Room> {
         return prisma.room.create({
-            data: {
-                name: data.name,
-                capacity: data.capacity,
-                location: data.location,
-            },
+            data,
         });
     }
 

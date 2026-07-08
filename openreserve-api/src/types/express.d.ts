@@ -1,12 +1,9 @@
-import type { Role } from '@prisma/client';
+import type { JwtPayload } from "./auth.types.ts"; 
 
 declare global {
   namespace Express {
     interface Request {
-      user: {
-        id: string;
-        role: Role;
-      };
+      user: JwtPayload;
     }
   }
 }

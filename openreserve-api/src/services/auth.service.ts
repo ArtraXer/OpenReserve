@@ -7,8 +7,8 @@ import ConflictError from '../errors/ConflictError.js';
 import UnauthorizedError from '../errors/UnauthorizedError.js';
 import jwtService from './jwt.service.js';
 import NotFoundError from '../errors/NotFoundError.js';
+import type { SafeUser } from '../types/user.types.js';
 
-type SafeUser = Omit<User, 'passwordHash'>;
 type LoginResponse = { user: SafeUser; token: string; };
 
 class AuthService {

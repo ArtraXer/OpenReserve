@@ -3,11 +3,7 @@ import jwt from 'jsonwebtoken';
 
 import { env } from '../config/env.js';
 import UnauthorizedError from "../errors/UnauthorizedError.js";
-
-export type JwtPayload = {
-  id: string;
-  role: Role;
-};
+import type { JwtPayload } from '../types/auth.types.js';
 
 
 class JwtService {

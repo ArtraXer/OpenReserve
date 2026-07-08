@@ -1,12 +1,7 @@
 import prisma from '../config/prisma.js';
-import { Role, type User } from '@prisma/client';
+import type { User } from '@prisma/client';
 
-type CreateUserData = {
-  name: string;
-  email: string;
-  passwordHash: string;
-  role: Role;
-};
+import type { CreateUserData } from '../types/user.types.js';
 
 class UserRepository {
   async findByEmail(email: string): Promise<User | null> {
