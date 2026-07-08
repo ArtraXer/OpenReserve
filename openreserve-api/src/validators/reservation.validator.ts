@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+const MAX_RESERVATION_DURATION = 24 * 60 * 60 * 1000;
+
 export const createReservationSchema = z
     .object({
         roomId: z
@@ -17,7 +19,7 @@ export const createReservationSchema = z
     .refine(
         (data) => {
             const duration = data.endTime.getTime() - data.startTime.getTime();
-            return duration <= 24 * 60 * 60 * 1000;
+            return duration <= MAX_RESERVATION_DURATION;
         },
         {
             message: 'La reserva no puede superar las 24 horas.',
