@@ -6,13 +6,13 @@ import type { LoginInput, RegisterInput } from '../validators/auth.validator.js'
 import ConflictError from '../errors/ConflictError.js';
 import UnauthorizedError from '../errors/UnauthorizedError.js';
 import jwtService from './jwt.service.js';
+import NotFoundError from '../errors/NotFoundError.js';
 
 type SafeUser = Omit<User, 'passwordHash'>;
-type tokenSafeUser = Omit<User, 'passwordHash' | 'email' | 'name'>;
 type LoginResponse = { user: SafeUser; token: string; };
 
 class AuthService {
-    async registerUser(data: RegisterInput): Promise<SafeUser> {
+    async register(data: RegisterInput): Promise<SafeUser> {
         const existingUser = await UserRepository.findByEmail(data.email);
 
         if (existingUser) {
@@ -32,7 +32,7 @@ class AuthService {
         return safeUser;
     };
 
-    async loginUser(data: LoginInput): Promise<LoginResponse>  {
+    async login(data: LoginInput): Promise<LoginResponse>  {
         const existingUser = await UserRepository.findByEmail(data.email);
         
         if (!existingUser) {
@@ -53,6 +53,18 @@ class AuthService {
             token,
         };
     };
+
+    async getProfile(id: string): Promise<SafeUser> {
+        const user = await UserRepository.findById(id);
+
+        if (!user) {
+            throw new NotFoundError('Usuario no encontrado.');
+        }
+
+        const { passwordHash, ...safeUser } = user;
+
+        return safeUser;
+    }
 }
 
 export default new AuthService();
