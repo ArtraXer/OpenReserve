@@ -36,6 +36,15 @@ class ReservationRepository {
         });
     }
 
+    async hasActiveReservations(roomId: string): Promise<boolean> {
+        const count = await prisma.reservation.count({
+            where: {
+                roomId,
+            },
+        });
+        return count > 0;
+    }
+
     async create(data: CreateReservationData): Promise<Reservation> {
         return prisma.reservation.create({
             data,
