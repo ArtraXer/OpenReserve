@@ -45,6 +45,36 @@ class ReservationController {
             data: reservation,
         });
     }
+
+    async cancel(req: Request, res: Response): Promise<void> {
+        const reservation = await reservationService.cancel(req.params.id as string, req.user.id, req.user.role);
+
+        res.status(200).json({
+            success: true,
+            message: 'Reserva cancelada con éxito.',
+            data: reservation,
+        });
+    }
+
+    async confirm(req: Request, res: Response): Promise<void> {
+        const reservation = await reservationService.confirm(req.params.id as string);
+
+        res.status(200).json({
+            success: true,
+            message: 'Reserva confirmada con éxito.',
+            data: reservation,
+        });
+    }
+
+    async update(req: Request, res: Response): Promise<void> {
+        const reservation = await reservationService.update(req.params.id as string, req.user.id, req.user.role, req.body);
+
+        res.status(200).json({
+            success: true,
+            message: 'Reserva actualizada con éxito.',
+            data: reservation,
+        });
+    }
 }
 
 export default new ReservationController();

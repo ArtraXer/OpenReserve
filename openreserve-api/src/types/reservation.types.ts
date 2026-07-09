@@ -7,6 +7,6 @@ export interface CreateReservationData {
     endTime: Date;
 }
 
-export type UpdateReservationData = Partial<CreateReservationData>;
+export type UpdateReservationData = Partial<Omit<CreateReservationData, 'userId'>>;
 
 export type SafeReservation = Reservation;

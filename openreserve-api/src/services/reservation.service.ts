@@ -1,8 +1,8 @@
-import { Role } from '@prisma/client';
+import { ReservationStatus, Role } from '@prisma/client';
 
 import ReservationRepository from '../repositories/reservation.repository.js';
 import RoomRepository from '../repositories/room.repository.js';
-import type { CreateReservationData, SafeReservation } from '../types/reservation.types.js';
+import type { CreateReservationData, SafeReservation, UpdateReservationData } from '../types/reservation.types.js';
 import NotFoundError from '../errors/NotFoundError.js';
 import ConflictError from '../errors/ConflictError.js';
 import ForbiddenError from '../errors/ForbiddenError.js';
@@ -42,6 +42,81 @@ class ReservationService {
     async getMine(userId: string): Promise<SafeReservation[]> {
         const reservations = await ReservationRepository.findByUserId(userId);
         return reservations;
+    }
+
+    async cancel(reservationId: string, userId: string, role: Role): Promise<SafeReservation> {
+        const reservation = await ReservationRepository.findById(reservationId);
+        if (!reservation) {
+            throw new NotFoundError('Reserva no encontrada.');
+        }
+
+        if (reservation.userId !== userId && role !== Role.ADMIN) {
+            throw new ForbiddenError('No tienes permiso para cancelar esta reserva.');
+        }
+
+        if (reservation.status === ReservationStatus.CANCELLED) {
+            throw new ConflictError('La reserva ya está cancelada.');
+        }
+
+        const now = new Date();
+        if (reservation.startTime < now) {
+            throw new ConflictError('No se puede cancelar una reserva que ya ha comenzado.');
+        }
+
+        return ReservationRepository.cancel(reservationId);
+    }
+
+    async confirm(reservationId: string): Promise<SafeReservation> {
+        const reservation = await ReservationRepository.findById(reservationId);
+        if (!reservation) {
+            throw new NotFoundError('Reserva no encontrada.');
+        }
+
+        const now = new Date();
+        if (reservation.startTime < now) {
+            throw new ConflictError('No se puede confirmar una reserva que ya ha pasado.');
+        }
+
+        if (reservation.status === ReservationStatus.CONFIRMED) {
+            throw new ConflictError('La reserva ya está confirmada.');
+        }
+
+        if (reservation.status === ReservationStatus.CANCELLED) {
+            throw new ConflictError('No se puede confirmar la reserva porque está cancelada.');
+        }
+
+        return ReservationRepository.confirm(reservationId);
+    }
+
+    async update(reservationId: string, userId: string, role: Role, data: UpdateReservationData): Promise<SafeReservation> {
+        const existingReservation = await ReservationRepository.findById(reservationId);
+        if (!existingReservation) {
+            throw new NotFoundError('Reserva no encontrada.');
+        }
+
+        if (existingReservation.userId !== userId && role !== Role.ADMIN) {
+            throw new ForbiddenError('No tienes permiso para actualizar esta reserva.');
+        }
+
+        const roomId = data.roomId ?? existingReservation.roomId;
+        const startTime = data.startTime ?? existingReservation.startTime;
+        const endTime = data.endTime ?? existingReservation.endTime;
+
+        const existingRoom = await RoomRepository.findById(roomId);
+        if (!existingRoom) {
+            throw new NotFoundError('Sala no encontrada.');
+        }
+
+        if (existingReservation.status !== ReservationStatus.PENDING) {
+            throw new ConflictError('Solo se pueden modificar reservas pendientes.');
+        }
+
+        const existingOverlap = await ReservationRepository.findOverlapping(roomId, startTime, endTime, reservationId);
+        if (existingOverlap) {
+            throw new ConflictError('La sala ya está reservada en ese horario.');
+        }
+
+        return ReservationRepository.update(reservationId, { roomId, startTime, endTime });
     }
 }
 

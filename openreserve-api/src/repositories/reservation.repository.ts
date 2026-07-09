@@ -1,7 +1,7 @@
 import prisma from '../config/prisma.js';
-import type { Reservation } from '@prisma/client';
+import { ReservationStatus, type Reservation } from '@prisma/client';
 
-import type { CreateReservationData } from '../types/reservation.types.js';
+import type { CreateReservationData, UpdateReservationData } from '../types/reservation.types.js';
 
 class ReservationRepository {
     async findAll(): Promise<Reservation[]> {
@@ -24,10 +24,12 @@ class ReservationRepository {
         });
     }
 
-    async findOverlapping(roomId: string, startTime: Date, endTime: Date): Promise<Reservation | null> {
+    async findOverlapping(roomId: string, startTime: Date, endTime: Date, excludeReservationId?: string): Promise<Reservation | null> {
         return prisma.reservation.findFirst({
             where: {
                 roomId,
+                status: { in: [ReservationStatus.CONFIRMED, ReservationStatus.PENDING] },
+                id: excludeReservationId ? { not: excludeReservationId } : undefined,
                 startTime: { lt: endTime },
                 endTime: { gt: startTime },
             }
@@ -36,6 +38,31 @@ class ReservationRepository {
 
     async create(data: CreateReservationData): Promise<Reservation> {
         return prisma.reservation.create({
+            data,
+        });
+    }
+
+    async cancel(reservationId: string): Promise<Reservation> {
+        return prisma.reservation.update({
+            where: { id: reservationId },
+            data: {
+                status: ReservationStatus.CANCELLED,
+            },
+        });
+    }
+
+    async confirm(reservationId: string): Promise<Reservation> {
+        return prisma.reservation.update({
+            where: { id: reservationId },
+            data: {
+                status: ReservationStatus.CONFIRMED,
+            },
+        });
+    }
+
+    async update(reservationId: string, data: UpdateReservationData): Promise<Reservation> {
+        return prisma.reservation.update({
+            where: { id: reservationId },
             data,
         });
     }
