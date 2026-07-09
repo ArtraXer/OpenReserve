@@ -6,15 +6,15 @@ API REST para la gestión y reserva de salas de reuniones en la plataforma **Ope
 
 ## Características
 
-- **Autenticación y Autorización**: Sistema basado en JSON Web Tokens (JWT) y roles (`USER` y `ADMIN`).
-- **Gestión de Salas**: Operaciones CRUD completas para salas de reuniones con control de accesos.
+- **Autenticación y autorización**: Sistema basado en JSON Web Tokens (JWT) y roles (`USER` y `ADMIN`).
+- **Gestión de salas**: Operaciones CRUD completas para salas de reuniones con control de accesos.
 - **Reservas en tiempo real**: Registro de reservas con validaciones de traslape horario y límite de duración (24 horas).
-- **Validación de Datos**: Schemas estrictos utilizando Zod en todas las entradas del cliente.
-- **Documentación Interactiva**: Integración de Swagger UI para probar endpoints desde el navegador.
+- **Validación de datos**: Schemas estrictos utilizando Zod en todas las entradas del cliente.
+- **Documentación interactiva**: Integración de Swagger UI para probar endpoints desde el navegador.
 
 ---
 
-## Tecnologías Utilizadas
+## Tecnologías utilizadas
 
 - **Core**: [Node.js](https://nodejs.org/) (ES Modules) & [TypeScript](https://www.typescriptlang.org/)
 - **Servidor Web**: [Express](https://expressjs.com/)
@@ -26,7 +26,7 @@ API REST para la gestión y reserva de salas de reuniones en la plataforma **Ope
 
 ---
 
-## Estructura del Proyecto
+## Estructura del proyecto
 
 ```text
 openreserve-api/
@@ -51,7 +51,7 @@ openreserve-api/
 
 ---
 
-## Variables de Entorno
+## Variables de entorno
 
 Crea un archivo `.env` en la raíz del proyecto basándote en la siguiente configuración:
 
@@ -76,7 +76,7 @@ CORS_ORIGIN="*"
 
 ---
 
-## Instalación y Configuración
+## Instalación y configuración
 
 1. **Clonar el repositorio e ingresar al backend**:
    ```bash
@@ -100,7 +100,7 @@ CORS_ORIGIN="*"
 
 ---
 
-## Comandos Disponibles
+## Comandos disponibles
 
 - **Ejecutar en desarrollo** (con recarga automática):
   ```bash
@@ -117,7 +117,7 @@ CORS_ORIGIN="*"
 
 ---
 
-## Documentación Interactiva (Swagger)
+## Documentación interactiva (Swagger)
 
 La API cuenta con documentación automática e interactiva provista por Swagger UI.
 
@@ -134,7 +134,7 @@ Ahí podrás ver y probar cada endpoint directamente desde el navegador:
 
 ---
 
-## Detalle de Endpoints (`/api/v1`)
+## Detalle de endpoints (`/api/v1`)
 
 ### 🔑 Autenticación (`/auth`)
 - `POST /auth/register`: Registrar un nuevo usuario (Público).
