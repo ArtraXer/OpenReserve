@@ -30,7 +30,7 @@ class RoomRepository {
         });
     }
 
-    /*async update(id: string, data: Partial<CreateRoomData>): Promise<Room> {
+    async update(id: string, data: Partial<CreateRoomData>): Promise<Room> {
         return prisma.room.update({
             where: { id },
             data,
@@ -41,7 +41,7 @@ class RoomRepository {
         return prisma.room.delete({
             where: { id },
         });
-    }*/
+    }
 }
 
 export default new RoomRepository();
