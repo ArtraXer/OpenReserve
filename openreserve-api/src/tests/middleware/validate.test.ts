@@ -95,7 +95,7 @@ describe('validate', () => {
             const res = {} as Response;
             const next = vi.fn();
 
-            expect(() => validate(createRoomSchema, 'params')(req, res, next)).toThrow(ValidationError);
+            expect(() => validate(roomIdSchema, 'params')(req, res, next)).toThrow(ValidationError);
             expect(next).not.toHaveBeenCalled();
 
             expect(req.params).toEqual({
