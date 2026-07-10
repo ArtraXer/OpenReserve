@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { ReservationStatus, Role } from '@prisma/client';
 
 import reservationService from "../../services/reservation.service.js";
@@ -17,6 +17,10 @@ vi.mock("../../repositories/room.repository.js");
 describe("ReservationService", () => {
     beforeEach(() => {
         vi.clearAllMocks();
+    });
+
+    afterEach(() => {
+        vi.resetAllMocks();
     });
 
 

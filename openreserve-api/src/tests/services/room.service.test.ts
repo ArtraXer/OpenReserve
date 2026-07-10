@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 import roomService from "../../services/room.service.js";
 import RoomRepository from "../../repositories/room.repository.js";
@@ -14,6 +14,10 @@ vi.mock("../../repositories/reservation.repository.js");
 describe("RoomService", () => {
     beforeEach(() => {
         vi.clearAllMocks();
+    });
+
+    afterEach(() => {
+        vi.resetAllMocks();
     });
 
     describe("create", () => {
