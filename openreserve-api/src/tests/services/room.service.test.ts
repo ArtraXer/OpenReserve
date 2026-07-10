@@ -1,0 +1,177 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+import roomService from "../../services/room.service.js";
+import RoomRepository from "../../repositories/room.repository.js";
+import ReservationRepository from "../../repositories/reservation.repository.js";
+import { roomFactory } from "../factories/room.factory.js";
+import NotFoundError from "../../errors/NotFoundError.js";
+import ConflictError from "../../errors/ConflictError.js";
+
+
+vi.mock("../../repositories/room.repository.js");
+vi.mock("../../repositories/reservation.repository.js");
+
+describe("RoomService", () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+    });
+
+    describe("create", () => {
+        it("should create a room", async () => {
+            const room = roomFactory();
+            const roomData = {
+                name: room.name,
+                capacity: room.capacity,
+                location: room.location,
+            };
+
+            vi.mocked(RoomRepository.findByName).mockResolvedValue(null);
+            vi.mocked(RoomRepository.create).mockResolvedValue(room);
+
+            const result = await roomService.create(roomData);
+
+            expect(RoomRepository.create).toHaveBeenCalledWith(roomData);
+            expect(RoomRepository.create).toHaveBeenCalledTimes(1);
+            expect(result).toEqual(room);
+        });
+
+        it("should throw ConflictError when the room name already exists", async () => {
+            const existingRoom = roomFactory({
+                id: 'room-1',
+                name: 'Sala 1',
+            });
+
+            const otherRoom = roomFactory({
+                id: 'room-2',
+                name: 'Sala 2',
+            });
+
+            const roomData = {
+                name: 'Sala 2',
+                capacity: 10,
+                location: 'Location 2',
+            };
+
+            vi.mocked(RoomRepository.findById).mockResolvedValue(existingRoom);
+            vi.mocked(RoomRepository.findByName).mockResolvedValue(otherRoom);
+
+            await expect(roomService.create(roomData)).rejects.toThrow(ConflictError);
+        });
+    });
+
+    describe("getAll", () => {
+        it("should return all rooms", async () => {
+            const rooms = [roomFactory(), roomFactory()];
+            vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+
+            const result = await roomService.getAll();
+
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(result).toEqual(rooms);
+        });
+    });
+
+    describe("getById", () => {
+        it("should return the room", async () => {
+            const room = roomFactory();
+            vi.mocked(RoomRepository.findById).mockResolvedValue(room);
+
+            const result = await roomService.getById(room.id);
+
+            expect(RoomRepository.findById).toHaveBeenCalledWith(room.id);
+            expect(result).toEqual(room);
+        });
+
+        it("should throw NotFoundError when the room does not exist", async () => {
+            vi.mocked(RoomRepository.findById).mockResolvedValue(null);
+
+            await expect(roomService.getById("room-id")).rejects.toThrow(NotFoundError);
+            expect(RoomRepository.findById).toHaveBeenCalledWith("room-id");
+        });
+    });
+
+    describe("update", () => {
+        it("should update the room", async () => {
+            const room = roomFactory();
+            const roomData = {
+                name: room.name,
+                capacity: room.capacity,
+                location: room.location,
+            };
+            const updatedRoom = { ...room, ...roomData };
+
+            vi.mocked(RoomRepository.findById).mockResolvedValue(room);
+            vi.mocked(RoomRepository.update).mockResolvedValue(updatedRoom);
+
+            const result = await roomService.update(room.id, roomData);
+
+            expect(RoomRepository.findById).toHaveBeenCalledWith(room.id);
+            expect(RoomRepository.update).toHaveBeenCalledWith(room.id, roomData);
+            expect(RoomRepository.update).toHaveBeenCalledTimes(1);
+            expect(result).toEqual(updatedRoom);
+        });
+
+        it("should throw NotFoundError when the room does not exist", async () => {
+            vi.mocked(RoomRepository.findById).mockResolvedValue(null);
+
+            await expect(roomService.update("room-id", {})).rejects.toThrow(NotFoundError);
+            expect(RoomRepository.findById).toHaveBeenCalledWith("room-id");
+        });
+
+        it("should throw ConflictError when the room name already exists", async () => {
+            const existingRoom = roomFactory({
+                id: 'room-1',
+                name: 'Sala 1',
+            });
+
+            const otherRoom = roomFactory({
+                id: 'room-2',
+                name: 'Sala 2',
+            });
+
+            const roomData = {
+                name: 'Sala 2',
+            };
+
+            vi.mocked(RoomRepository.findById).mockResolvedValue(existingRoom);
+            vi.mocked(RoomRepository.findByName).mockResolvedValue(otherRoom);
+
+            await expect(roomService.update(existingRoom.id, roomData)).rejects.toThrow(ConflictError);
+            expect(RoomRepository.findById).toHaveBeenCalledWith(existingRoom.id);
+        });
+    });
+
+    describe("delete", () => {
+        it("should delete the room", async () => {
+            const room = roomFactory();
+            vi.mocked(RoomRepository.findById).mockResolvedValue(room);
+            vi.mocked(RoomRepository.delete).mockResolvedValue(room);
+
+            await roomService.delete(room.id);
+
+            expect(RoomRepository.findById).toHaveBeenCalledWith(room.id);
+            expect(RoomRepository.delete).toHaveBeenCalledWith(room.id);
+            expect(RoomRepository.delete).toHaveBeenCalledTimes(1);
+        });
+
+        it("should throw NotFoundError when the room does not exist", async () => {
+            vi.mocked(RoomRepository.findById).mockResolvedValue(null);
+
+            await expect(roomService.delete("room-id")).rejects.toThrow(NotFoundError);
+            expect(RoomRepository.findById).toHaveBeenCalledWith("room-id");
+        });
+
+        it("should throw ConflictError when the room has active reservations", async () => {
+            const room = roomFactory();
+
+            vi.mocked(RoomRepository.findById).mockResolvedValue(room);
+            vi.mocked(ReservationRepository.hasActiveReservations).mockResolvedValue(true);
+
+            await expect(roomService.delete(room.id)).rejects.toThrow(ConflictError);
+
+            expect(RoomRepository.findById).toHaveBeenCalledWith(room.id);
+            expect(ReservationRepository.hasActiveReservations).toHaveBeenCalledWith(room.id);
+            expect(RoomRepository.delete).not.toHaveBeenCalled();
+        });
+    });
+});
