@@ -7,6 +7,7 @@ import { userFactory } from "../factories/user.factory.js";
 import { Role, type User } from "@prisma/client";
 import ConflictError from "../../errors/ConflictError.js";
 import UnauthorizedError from "../../errors/UnauthorizedError.js";
+import NotFoundError from "../../errors/NotFoundError.js";
 
 
 vi.mock("../../repositories/user.repository.js");
@@ -205,6 +206,59 @@ describe("AuthService", () => {
             await expect(authService.login(loginData)).rejects.toThrow(UnauthorizedError);
             expect(UserRepository.findByEmail).toHaveBeenCalledWith(loginData.email);
             expect(bcrypt.compare).toHaveBeenCalledWith(loginData.password, 'hashed-password');
+        });
+    });
+
+    describe('getProfile', () => {
+        it('should return the user profile', async () => {
+            const user = userFactory();
+
+            vi.mocked(UserRepository.findById).mockResolvedValue(user);
+
+            const result = await authService.getProfile(user.id);
+
+            expect(UserRepository.findById).toHaveBeenCalledWith(user.id);
+            expect(UserRepository.findById).toHaveBeenCalledTimes(1);
+
+            const { passwordHash, ...safeUser } = user;
+            expect(result).toEqual(safeUser);
+        });
+
+        it('should throw NotFoundError when the user does not exist', async () => {
+            const user = userFactory();
+
+            vi.mocked(UserRepository.findById).mockResolvedValue(null);
+
+            await expect(authService.getProfile(user.id)).rejects.toThrow(NotFoundError);
+            expect(UserRepository.findById).toHaveBeenCalledWith(user.id);
+            expect(UserRepository.findById).toHaveBeenCalledTimes(1);
+        });
+
+        it('should not return the password hash', async () => {
+            const user = userFactory();
+
+            vi.mocked(UserRepository.findById).mockResolvedValue(user);
+
+            const result = await authService.getProfile(user.id);
+
+            expect(result).not.toHaveProperty('passwordHash');
+        });
+
+        it('should return the user with the correct fields', async () => {
+            const user = userFactory();
+
+            vi.mocked(UserRepository.findById).mockResolvedValue(user);
+
+            const result = await authService.getProfile(user.id);
+
+            expect(result).toEqual({
+                id: user.id,
+                name: user.name,
+                email: user.email,
+                role: user.role,
+                createdAt: user.createdAt,
+                updatedAt: user.updatedAt,
+            });
         });
     });
 });
