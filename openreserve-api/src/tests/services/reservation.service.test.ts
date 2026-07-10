@@ -14,7 +14,7 @@ import ConflictError from "../../errors/ConflictError.js";
 vi.mock("../../repositories/reservation.repository.js");
 vi.mock("../../repositories/room.repository.js");
 
-describe("ReservationService", () => {
+describe('ReservationService', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });

@@ -8,7 +8,7 @@ import UnauthorizedError from "../../errors/UnauthorizedError.js";
 
 vi.mock("../../services/jwt.service.js");
 
-describe("authenticate", () => {
+describe('authenticate', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });

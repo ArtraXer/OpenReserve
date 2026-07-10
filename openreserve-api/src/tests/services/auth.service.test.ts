@@ -13,7 +13,7 @@ import NotFoundError from "../../errors/NotFoundError.js";
 vi.mock("../../repositories/user.repository.js");
 vi.mock("bcrypt");
 
-describe("AuthService", () => {
+describe('AuthService', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });
@@ -22,8 +22,8 @@ describe("AuthService", () => {
         vi.resetAllMocks();
     });
 
-    describe("register", () => {
-        it("should register a user", async () => {
+    describe('register', () => {
+        it('should register a user', async () => {
             const registerData = {
                 name: 'John Doe',
                 email: 'john@example.com',

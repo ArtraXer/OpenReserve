@@ -5,7 +5,7 @@ import { Role } from '@prisma/client'
 import { authorize } from "../../middlewares/auth.middleware.js";
 import ForbiddenError from "../../errors/ForbiddenError.js";
 
-describe("authorize", () => {
+describe('authorize', () => {
     beforeEach(() => {
         vi.clearAllMocks();
     });
