@@ -4,7 +4,7 @@ import bcrypt from 'bcrypt';
 import authService from "../../services/auth.service.js";
 import UserRepository from "../../repositories/user.repository.js";
 import { userFactory } from "../factories/user.factory.js";
-import { Role, type User } from "@prisma/client";
+import { Role } from "@prisma/client";
 import ConflictError from "../../errors/ConflictError.js";
 import UnauthorizedError from "../../errors/UnauthorizedError.js";
 import NotFoundError from "../../errors/NotFoundError.js";
