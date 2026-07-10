@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { Request, Response } from "express";
+import { Role } from "@prisma/client";
 
 import { authenticate } from "../../middlewares/auth.middleware.js";
-import { Role } from "@prisma/client";
 import jwtService from "../../services/jwt.service.js";
 import UnauthorizedError from "../../errors/UnauthorizedError.js";
 
