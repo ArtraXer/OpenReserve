@@ -6,14 +6,6 @@ import { createRoomSchema, roomIdSchema } from "../../validators/room.validator.
 import ValidationError from "../../errors/ValidationError.js";
 
 describe('validate', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
-
-    afterEach(() => {
-        vi.resetAllMocks();
-    });
-
     describe('body', () => {
         it('should call next() when the request body is valid', () => {
             const req = {

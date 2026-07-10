@@ -6,14 +6,6 @@ import { authorize } from "../../middlewares/auth.middleware.js";
 import ForbiddenError from "../../errors/ForbiddenError.js";
 
 describe('authorize', () => {
-    beforeEach(() => {
-        vi.clearAllMocks();
-    });
-
-    afterEach(() => {
-        vi.resetAllMocks();
-    });
-
     it('should allow access when the user has the required role', () => {
         const req = {
             user: {
