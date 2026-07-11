@@ -4,11 +4,26 @@ import RoomRepository from '../repositories/room.repository.js';
 import ReservationRepository from '../repositories/reservation.repository.js';
 import type { CreateRoomData, SafeRoom, UpdateRoomData } from '../types/room.types.js';
 import type { Room } from '@prisma/client';
+import type { PaginationQuery } from '../validators/pagination.validator.js';
+import type { PaginationResult } from '../types/pagination.types.js';
+import PaginationUtils from '../utils/pagination.util.js';
 
 class RoomService {
-    async getAll(): Promise<SafeRoom[]> {
-        const rooms = await RoomRepository.findAll();
-        return rooms;
+    async getAll(pagination: PaginationQuery): Promise<PaginationResult<SafeRoom>> {
+        const { page, limit } = pagination;
+
+        const skip = (page - 1) * limit;
+        const take = limit;
+
+        const [rooms, total] = await Promise.all([
+            RoomRepository.findAll(skip, take),
+            RoomRepository.count(),
+        ]);
+
+        return {
+            data: rooms,
+            pagination: PaginationUtils.buildPaginationMetadata(page, limit, total),
+        };
     }
 
     async getById(id: string): Promise<SafeRoom | null> {

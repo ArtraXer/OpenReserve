@@ -19,7 +19,12 @@ export const validate = (schema: ZodType, source: ValidationSource = 'body'): Re
       );
     }
 
-    req[source] = result.data as typeof req[typeof source];
+    if (source === 'query') {
+      Object.assign(req.query, result.data);
+    } else {
+      req[source] = result.data as typeof req[typeof source];
+    }
+
     return next();
   };
 };
