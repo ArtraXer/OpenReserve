@@ -13,6 +13,11 @@ jobs:
       run:
         working-directory: openreserve-api
 
+    env:
+      DATABASE_URL: 'postgresql://postgres:postgres@localhost:5432/openreserve_test'
+      JWT_SECRET: 'test-secret'
+      BCRYPT_SALT_ROUNDS: '12'
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
