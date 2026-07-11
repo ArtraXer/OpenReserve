@@ -69,7 +69,7 @@ describe("RoomService", () => {
             const rooms = [roomFactory(), roomFactory()];
 
             vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
-            vi.mocked(RoomRepository.count).mockResolvedValue(2);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
 
             const result = await roomService.getAll({ page: 1, limit: 10 });
 
@@ -80,7 +80,7 @@ describe("RoomService", () => {
                 pagination: {
                     page: 1,
                     limit: 10,
-                    total: 2,
+                    total: rooms.length,
                     totalPages: 1,
                     hasPreviousPage: false,
                     hasNextPage: false,

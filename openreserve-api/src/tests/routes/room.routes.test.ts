@@ -39,7 +39,7 @@ describe('Room Routes Integration Tests', () => {
         pagination: {
           page: 1,
           limit: 10,
-          total: 1,
+          total: mockRooms.length,
           totalPages: 1,
           hasPreviousPage: false,
           hasNextPage: false,
@@ -59,7 +59,7 @@ describe('Room Routes Integration Tests', () => {
         pagination: {
           page: 1,
           limit: 10,
-          total: 1,
+          total: mockRooms.length,
           totalPages: 1,
           hasPreviousPage: false,
           hasNextPage: false,

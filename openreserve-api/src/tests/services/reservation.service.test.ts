@@ -91,11 +91,23 @@ describe('ReservationService', () => {
             const reservations = [reservationFactory(), reservationFactory()];
 
             vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
 
-            const result = await reservationService.getAll();
+            const result = await reservationService.getAll({ page: 1, limit: 10 });
 
             expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
-            expect(result).toEqual(reservations);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
         });
     });
 
