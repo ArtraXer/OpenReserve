@@ -37,7 +37,7 @@ class ReservationController {
 
     async create(req: Request, res: Response): Promise<void> {
         const reservation = await reservationService.create({
-            ...req.body,
+            ...res.locals.body,
             userId: req.user.id
         });
 

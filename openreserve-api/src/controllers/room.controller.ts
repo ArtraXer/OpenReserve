@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
 
 import roomService from '../services/room.service.js';
-import { paginationSchema } from '../validators/pagination.validator.js';
+import type { RoomFilters } from '../validators/filter.validator.js';
 
 class RoomController {
-  async getAll(req: Request, res: Response): Promise<void> {
-    const pagination = paginationSchema.parse(req.query);
-    const result = await roomService.getAll(pagination);
+  async getAll(_req: Request, res: Response): Promise<void> {
+    const filters = res.locals.query as RoomFilters;
+    const result = await roomService.getAll(filters);
 
     res.status(200).json({
       success: true,

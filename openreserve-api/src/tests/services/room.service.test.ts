@@ -73,7 +73,9 @@ describe("RoomService", () => {
 
             const result = await roomService.getAll({ page: 1, limit: 10 });
 
-            expect(RoomRepository.findAll).toHaveBeenCalledWith(0, 10);
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({}, 0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledWith({});
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
             expect(RoomRepository.count).toHaveBeenCalledTimes(1);
             expect(result).toEqual({
                 data: rooms,

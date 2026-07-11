@@ -2,14 +2,16 @@ import prisma from '../config/prisma.js';
 import type { Room } from '@prisma/client';
 
 import type { CreateRoomData } from '../types/room.types.js';
+import type { Prisma } from '@prisma/client';
 
 class RoomRepository {
-    async count(): Promise<number> {
-        return prisma.room.count();
+    async count(where?: Prisma.RoomWhereInput): Promise<number> {
+        return prisma.room.count({ where });
     }
 
-    async findAll(skip: number, take: number): Promise<Room[]> {
+    async findAll(where: Prisma.RoomWhereInput, skip: number, take: number): Promise<Room[]> {
         return prisma.room.findMany({
+            where,
             orderBy: {
                 createdAt: 'desc',
             },
