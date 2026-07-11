@@ -11,6 +11,7 @@ import ConflictError from "../../errors/ConflictError.js";
 vi.mock("../../repositories/room.repository.js");
 vi.mock("../../repositories/reservation.repository.js");
 
+
 describe("RoomService", () => {
     beforeEach(() => {
         vi.clearAllMocks();
@@ -66,12 +67,25 @@ describe("RoomService", () => {
     describe('getAll', () => {
         it('should return all rooms', async () => {
             const rooms = [roomFactory(), roomFactory()];
+
             vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
 
-            const result = await roomService.getAll();
+            const result = await roomService.getAll({ page: 1, limit: 10 });
 
-            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
-            expect(result).toEqual(rooms);
+            expect(RoomRepository.findAll).toHaveBeenCalledWith(0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: rooms,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: rooms.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
         });
     });
 

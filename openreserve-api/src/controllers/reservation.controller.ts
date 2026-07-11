@@ -1,15 +1,17 @@
 import type { Request, Response } from 'express';
 
 import reservationService from '../services/reservation.service.js';
+import { paginationSchema } from '../validators/pagination.validator.js';
 
 class ReservationController {
-    async getAll(_req: Request, res: Response): Promise<void> {
-        const reservations = await reservationService.getAll();
+    async getAll(req: Request, res: Response): Promise<void> {
+        const pagination = paginationSchema.parse(req.query);
+        const result = await reservationService.getAll(pagination);
 
         res.status(200).json({
             success: true,
             message: 'Reservas obtenidas con éxito.',
-            data: reservations,
+            ...result,
         });
     }
 

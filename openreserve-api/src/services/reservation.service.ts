@@ -6,6 +6,9 @@ import type { CreateReservationData, SafeReservation, UpdateReservationData } fr
 import NotFoundError from '../errors/NotFoundError.js';
 import ConflictError from '../errors/ConflictError.js';
 import ForbiddenError from '../errors/ForbiddenError.js';
+import type { PaginationQuery } from '../validators/pagination.validator.js';
+import type { PaginationResult } from '../types/pagination.types.js';
+import PaginationUtils from '../utils/pagination.util.js';
 
 class ReservationService {
     async create(data: CreateReservationData): Promise<SafeReservation> {
@@ -22,9 +25,21 @@ class ReservationService {
         return ReservationRepository.create(data);
     };
 
-    async getAll(): Promise<SafeReservation[]> {
-        const reservations = await ReservationRepository.findAll();
-        return reservations;
+    async getAll(pagination: PaginationQuery): Promise<PaginationResult<SafeReservation>> {
+        const { page, limit } = pagination;
+
+        const skip = (page - 1) * limit;
+        const take = limit;
+
+        const [reservations, total] = await Promise.all([
+            ReservationRepository.findAll(skip, take),
+            ReservationRepository.count()
+        ]);
+
+        return {
+            data: reservations,
+            pagination: PaginationUtils.buildPaginationMetadata(page, limit, total),
+        }
     }
 
     async getById(reservationId: string, userId: string, role: Role): Promise<SafeReservation> {

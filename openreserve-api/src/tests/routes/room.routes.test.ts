@@ -34,7 +34,19 @@ describe('Room Routes Integration Tests', () => {
         },
       ];
 
-      vi.mocked(roomService.getAll).mockResolvedValue(mockRooms as any);
+      const mockResult = {
+        data: mockRooms,
+        pagination: {
+          page: 1,
+          limit: 10,
+          total: mockRooms.length,
+          totalPages: 1,
+          hasPreviousPage: false,
+          hasNextPage: false,
+        },
+      };
+
+      vi.mocked(roomService.getAll).mockResolvedValue(mockResult as any);
 
       const response = await request(app)
         .get('/api/v1/rooms');
@@ -44,6 +56,14 @@ describe('Room Routes Integration Tests', () => {
         success: true,
         message: 'Salas obtenidas con éxito.',
         data: mockRooms,
+        pagination: {
+          page: 1,
+          limit: 10,
+          total: mockRooms.length,
+          totalPages: 1,
+          hasPreviousPage: false,
+          hasNextPage: false,
+        },
       });
       expect(roomService.getAll).toHaveBeenCalledTimes(1);
     });

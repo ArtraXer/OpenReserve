@@ -38,7 +38,19 @@ describe('Reservation Routes Integration Tests', () => {
         },
       ];
 
-      vi.mocked(reservationService.getAll).mockResolvedValue(mockReservations as any);
+      const mockResult = {
+        data: mockReservations,
+        pagination: {
+          page: 1,
+          limit: 10,
+          total: mockReservations.length,
+          totalPages: 1,
+          hasPreviousPage: false,
+          hasNextPage: false,
+        },
+      };
+
+      vi.mocked(reservationService.getAll).mockResolvedValue(mockResult as any);
 
       const response = await request(app)
         .get('/api/v1/reservations')
@@ -49,6 +61,14 @@ describe('Reservation Routes Integration Tests', () => {
         success: true,
         message: 'Reservas obtenidas con éxito.',
         data: mockReservations,
+        pagination: {
+          page: 1,
+          limit: 10,
+          total: mockReservations.length,
+          totalPages: 1,
+          hasPreviousPage: false,
+          hasNextPage: false,
+        },
       });
       expect(reservationService.getAll).toHaveBeenCalledTimes(1);
     });

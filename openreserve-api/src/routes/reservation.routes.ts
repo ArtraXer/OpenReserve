@@ -5,10 +5,11 @@ import { authenticate, authorize } from "../middlewares/auth.middleware.js";
 import { validate } from "../middlewares/validation.middleware.js";
 import reservationController from "../controllers/reservation.controller.js";
 import { createReservationSchema, reservationIdSchema, updateReservationSchema } from "../validators/reservation.validator.js";
+import { paginationSchema } from "../validators/pagination.validator.js";
 
 const router = Router();
 
-router.get('/', authenticate, authorize(Role.ADMIN), reservationController.getAll);
+router.get('/', authenticate, authorize(Role.ADMIN), validate(paginationSchema, 'query'), reservationController.getAll);
 router.get('/me', authenticate, reservationController.getMine);
 router.get('/:id', authenticate, validate(reservationIdSchema, 'params'), reservationController.getById);
 router.post('/', authenticate, validate(createReservationSchema), reservationController.create);

@@ -4,11 +4,17 @@ import { ReservationStatus, type Reservation } from '@prisma/client';
 import type { CreateReservationData, UpdateReservationData } from '../types/reservation.types.js';
 
 class ReservationRepository {
-    async findAll(): Promise<Reservation[]> {
+    async count(): Promise<number> {
+        return prisma.reservation.count();
+    }
+
+    async findAll(skip: number, take: number): Promise<Reservation[]> {
         return prisma.reservation.findMany({
             orderBy: {
                 createdAt: 'desc',
-            }
+            },
+            skip,
+            take,
         });
     }
 
