@@ -35,9 +35,10 @@ class ReservationService {
         const take = limit;
 
         const where = FilterUtils.buildReservationFilters(filters);
+        const orderBy = FilterUtils.buildSort(filters) as Prisma.ReservationOrderByWithRelationInput;
 
         const [reservations, total] = await Promise.all([
-            ReservationRepository.findAll(where, skip, take),
+            ReservationRepository.findAll(where, orderBy, skip, take),
             ReservationRepository.count(where)
         ]);
 
