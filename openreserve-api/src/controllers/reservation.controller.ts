@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
 
 import reservationService from '../services/reservation.service.js';
-import { paginationSchema } from '../validators/pagination.validator.js';
+import type { ReservationFilters } from '../validators/filter.validator.js';
 
 class ReservationController {
-    async getAll(req: Request, res: Response): Promise<void> {
-        const pagination = paginationSchema.parse(req.query);
-        const result = await reservationService.getAll(pagination);
+    async getAll(_req: Request, res: Response): Promise<void> {
+        const filters = res.locals.query as ReservationFilters;
+        const result = await reservationService.getAll(filters);
 
         res.status(200).json({
             success: true,
@@ -37,7 +37,7 @@ class ReservationController {
 
     async create(req: Request, res: Response): Promise<void> {
         const reservation = await reservationService.create({
-            ...req.body,
+            ...res.locals.body,
             userId: req.user.id
         });
 

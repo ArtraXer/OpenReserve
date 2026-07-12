@@ -17,6 +17,7 @@ describe('validate', () => {
             } as Request;
 
             const res = {
+                locals: {},
                 status: vi.fn().mockReturnThis(),
                 json: vi.fn(),
             } as unknown as Response;
@@ -25,7 +26,7 @@ describe('validate', () => {
             validate(createRoomSchema, 'body')(req, res, next);
             expect(next).toHaveBeenCalledTimes(1);
 
-            expect(req.body).toEqual({
+            expect(res.locals.body).toEqual({
                 name: 'Sala 1',
                 capacity: 10,
                 location: 'Primera planta',
@@ -66,13 +67,15 @@ describe('validate', () => {
                 },
             } as unknown as Request;
 
-            const res = {} as Response;
+            const res = {
+                locals: {},
+            } as unknown as Response;
             const next = vi.fn();
 
             validate(roomIdSchema, 'params')(req, res, next);
             expect(next).toHaveBeenCalledTimes(1);
 
-            expect(req.params).toEqual({
+            expect(res.locals.params).toEqual({
                 id: expect.any(String),
             });
         });
