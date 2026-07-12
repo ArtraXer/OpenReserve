@@ -109,6 +109,206 @@ describe('ReservationService', () => {
                 },
             });
         });
+
+        it('should return all reservations filtered by user id', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', userId: 'user-1' });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ userId: 'user-1' }, { createdAt: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ userId: 'user-1' });
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations filtered by room id', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', roomId: 'room-1' });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ roomId: 'room-1' }, { createdAt: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ roomId: 'room-1' });
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations filtered by status', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', status: ReservationStatus.CONFIRMED });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ status: ReservationStatus.CONFIRMED }, { createdAt: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ status: ReservationStatus.CONFIRMED });
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations filtered by start date', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', startTime: new Date('2026-07-10T09:00:00Z') });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ startTime: new Date('2026-07-10T09:00:00Z') }, { createdAt: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ startTime: new Date('2026-07-10T09:00:00Z') });
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations filtered by end date', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', endTime: new Date('2026-07-10T11:00:00Z') });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ endTime: new Date('2026-07-10T11:00:00Z') }, { createdAt: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ endTime: new Date('2026-07-10T11:00:00Z') });
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations sorted by start time', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'startTime', order: 'desc' });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({}, { startTime: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({});
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations sorted by end time', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'endTime', order: 'desc' });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({}, { endTime: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({});
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all reservations sorted by status', async () => {
+            const reservations = [reservationFactory(), reservationFactory()];
+
+            vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
+            vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
+
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'status', order: 'desc' });
+
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({}, { status: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({});
+            expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: reservations,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: reservations.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
     });
 
     describe('getById', () => {
