@@ -4,6 +4,7 @@ import type { Request, Response } from "express";
 import { validate } from "../../middlewares/validation.middleware.js";
 import { createRoomSchema, roomIdSchema } from "../../validators/room.validator.js";
 import ValidationError from "../../errors/ValidationError.js";
+import { roomFiltersSchema } from "../../validators/filter.validator.js";
 
 describe('validate', () => {
     describe('body', () => {
@@ -95,6 +96,58 @@ describe('validate', () => {
 
             expect(req.params).toEqual({
                 id: '123',
+            });
+        });
+    });
+
+    describe('query', () => {
+        it('should call next() when the request query is valid', () => {
+            const req = {
+                query: {
+                    page: '1',
+                    limit: '10',
+                    sortBy: 'createdAt',
+                    order: 'desc',
+                },
+            } as unknown as Request;
+
+            const res = {
+                locals: {},
+            } as unknown as Response;
+            const next = vi.fn();
+
+            validate(roomFiltersSchema, 'query')(req, res, next);
+            expect(next).toHaveBeenCalledTimes(1);
+
+            expect(res.locals.query).toEqual({
+                page: 1,
+                limit: 10,
+                sortBy: 'createdAt',
+                order: 'desc',
+            });
+        });
+
+        it('should throw ValidationError when the request query is invalid', () => {
+            const req = {
+                query: {
+                    page: 'diez',
+                    limit: 'diez',
+                    sortBy: 'createdAt',
+                    order: 'desc',
+                },
+            } as unknown as Request;
+
+            const res = {} as Response;
+            const next = vi.fn();
+
+            expect(() => validate(createRoomSchema, 'query')(req, res, next)).toThrow(ValidationError);
+            expect(next).not.toHaveBeenCalled();
+
+            expect(req.query).toEqual({
+                page: 'diez',
+                limit: 'diez',
+                sortBy: 'createdAt',
+                order: 'desc',
             });
         });
     });
