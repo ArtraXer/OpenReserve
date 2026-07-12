@@ -9,12 +9,10 @@ class ReservationRepository {
         return prisma.reservation.count({ where });
     }
 
-    async findAll(where: Prisma.ReservationWhereInput, skip: number, take: number): Promise<Reservation[]> {
+    async findAll(where: Prisma.ReservationWhereInput, orderBy: Prisma.ReservationOrderByWithRelationInput, skip: number, take: number): Promise<Reservation[]> {
         return prisma.reservation.findMany({
             where,
-            orderBy: {
-                createdAt: 'desc',
-            },
+            orderBy,
             skip,
             take,
         });

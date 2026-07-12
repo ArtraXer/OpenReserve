@@ -10,12 +10,10 @@ class RoomRepository {
         return prisma.room.count({ where });
     }
 
-    async findAll(where: Prisma.RoomWhereInput, skip: number, take: number): Promise<Room[]> {
+    async findAll(where: Prisma.RoomWhereInput, orderBy: Prisma.RoomOrderByWithRelationInput, skip: number, take: number): Promise<Room[]> {
         return prisma.room.findMany({
             where,
-            orderBy: {
-                createdAt: 'desc',
-            },
+            orderBy,
             skip,
             take,
         });

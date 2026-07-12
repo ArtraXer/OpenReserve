@@ -93,7 +93,7 @@ describe('ReservationService', () => {
             vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
             vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
 
-            const result = await reservationService.getAll({ page: 1, limit: 10 });
+            const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc' });
 
             expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
             expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
