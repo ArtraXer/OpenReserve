@@ -132,6 +132,17 @@ const options: swaggerJSDoc.Options = {
             message: { type: 'string', example: 'Mensaje de error descriptivo.' },
           },
         },
+        Pagination: {
+          type: 'object',
+          properties: {
+            page: { type: 'integer', example: 1 },
+            limit: { type: 'integer', example: 10 },
+            total: { type: 'integer', example: 25 },
+            totalPages: { type: 'integer', example: 3 },
+            hasNextPage: { type: 'boolean', example: true },
+            hasPrevPage: { type: 'boolean', example: false },
+          },
+        },
         ValidationError: {
           type: 'object',
           properties: {
@@ -288,6 +299,15 @@ const options: swaggerJSDoc.Options = {
         get: {
           summary: 'Obtener todas las salas',
           tags: ['Rooms'],
+          parameters: [
+            { in: 'query', name: 'page', schema: { type: 'integer', default: 1 }, description: 'Número de página' },
+            { in: 'query', name: 'limit', schema: { type: 'integer', default: 10, maximum: 100 }, description: 'Límite de resultados por página' },
+            { in: 'query', name: 'name', schema: { type: 'string' }, description: 'Filtrar por nombre' },
+            { in: 'query', name: 'location', schema: { type: 'string' }, description: 'Filtrar por ubicación' },
+            { in: 'query', name: 'capacity', schema: { type: 'integer' }, description: 'Filtrar por capacidad mínima' },
+            { in: 'query', name: 'sortBy', schema: { type: 'string', enum: ['name', 'capacity', 'createdAt', 'updatedAt'], default: 'createdAt' }, description: 'Campo por el cual ordenar' },
+            { in: 'query', name: 'order', schema: { type: 'string', enum: ['asc', 'desc'], default: 'desc' }, description: 'Orden (asc o desc)' }
+          ],
           responses: {
             200: {
               description: 'Salas obtenidas con éxito.',
@@ -302,6 +322,7 @@ const options: swaggerJSDoc.Options = {
                         type: 'array',
                         items: { $ref: '#/components/schemas/Room' },
                       },
+                      pagination: { $ref: '#/components/schemas/Pagination' },
                     },
                   },
                 },
@@ -559,6 +580,17 @@ const options: swaggerJSDoc.Options = {
           summary: 'Obtener todas las reservas (ADMIN)',
           tags: ['Reservations'],
           security: [{ bearerAuth: [] }],
+          parameters: [
+            { in: 'query', name: 'page', schema: { type: 'integer', default: 1 }, description: 'Número de página' },
+            { in: 'query', name: 'limit', schema: { type: 'integer', default: 10, maximum: 100 }, description: 'Límite de resultados por página' },
+            { in: 'query', name: 'status', schema: { type: 'string', enum: ['PENDING', 'CONFIRMED', 'CANCELLED'] }, description: 'Filtrar por estado' },
+            { in: 'query', name: 'roomId', schema: { type: 'string', format: 'uuid' }, description: 'Filtrar por ID de sala' },
+            { in: 'query', name: 'userId', schema: { type: 'string', format: 'uuid' }, description: 'Filtrar por ID de usuario' },
+            { in: 'query', name: 'startTime', schema: { type: 'string', format: 'date-time' }, description: 'Filtrar por fecha y hora de inicio' },
+            { in: 'query', name: 'endTime', schema: { type: 'string', format: 'date-time' }, description: 'Filtrar por fecha y hora de fin' },
+            { in: 'query', name: 'sortBy', schema: { type: 'string', enum: ['status', 'startTime', 'endTime', 'createdAt', 'updatedAt'], default: 'createdAt' }, description: 'Campo por el cual ordenar' },
+            { in: 'query', name: 'order', schema: { type: 'string', enum: ['asc', 'desc'], default: 'desc' }, description: 'Orden (asc o desc)' }
+          ],
           responses: {
             200: {
               description: 'Reservas obtenidas con éxito.',
@@ -573,6 +605,7 @@ const options: swaggerJSDoc.Options = {
                         type: 'array',
                         items: { $ref: '#/components/schemas/Reservation' },
                       },
+                      pagination: { $ref: '#/components/schemas/Pagination' },
                     },
                   },
                 },
