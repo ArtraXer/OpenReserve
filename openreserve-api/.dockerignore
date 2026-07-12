@@ -8,3 +8,7 @@ coverage
 Dockerfile
 docker-compose.yml
 README.md
+docs/
+tests/
+.vscode/
+src/tests/
