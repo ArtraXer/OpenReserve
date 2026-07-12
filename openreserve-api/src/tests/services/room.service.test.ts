@@ -71,9 +71,9 @@ describe("RoomService", () => {
             vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
             vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
 
-            const result = await roomService.getAll({ page: 1, limit: 10 });
+            const result = await roomService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc' });
 
-            expect(RoomRepository.findAll).toHaveBeenCalledWith({}, 0, 10);
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({}, { createdAt: 'desc' }, 0, 10);
             expect(RoomRepository.count).toHaveBeenCalledWith({});
             expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
             expect(RoomRepository.count).toHaveBeenCalledTimes(1);

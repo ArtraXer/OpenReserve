@@ -18,9 +18,10 @@ class RoomService {
         const take = limit;
 
         const where = FilterUtils.buildRoomFilters(filters);
+        const orderBy = FilterUtils.buildSort(filters) as Prisma.RoomOrderByWithRelationInput;
 
         const [rooms, total] = await Promise.all([
-            RoomRepository.findAll(where, skip, take),
+            RoomRepository.findAll(where, orderBy, skip, take),
             RoomRepository.count(where),
         ]);
 

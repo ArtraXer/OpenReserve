@@ -45,6 +45,12 @@ class FilterUtils {
 
         return where;
     }
+
+    static buildSort(filters: { sortBy: string, order: Prisma.SortOrder }) {
+        return {
+            [filters.sortBy]: filters.order,
+        };
+    }
 }
 
 export default FilterUtils;
