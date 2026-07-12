@@ -9,7 +9,6 @@ import ForbiddenError from '../errors/ForbiddenError.js';
 import type { PaginationResult } from '../types/pagination.types.js';
 import PaginationUtils from '../utils/pagination.util.js';
 import type { ReservationFilters } from '../validators/filter.validator.js';
-import { fi } from 'zod/locales';
 import FilterUtils from '../utils/filter.util.js';
 
 class ReservationService {
