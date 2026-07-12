@@ -89,6 +89,131 @@ describe("RoomService", () => {
                 },
             });
         });
+
+        it('should return all rooms filtered by name', async () => {
+            const rooms = [roomFactory(), roomFactory()];
+
+            vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
+
+            const result = await roomService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', name: 'Sala 1' });
+
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({ name: { contains: 'Sala 1', mode: 'insensitive' } }, { createdAt: 'desc' }, 0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledWith({ name: { contains: 'Sala 1', mode: 'insensitive' } });
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(RoomRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: rooms,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: rooms.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all rooms filtered by location', async () => {
+            const rooms = [roomFactory(), roomFactory()];
+
+            vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
+
+            const result = await roomService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', location: 'Location 1' });
+
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({ location: { contains: 'Location 1', mode: 'insensitive' } }, { createdAt: 'desc' }, 0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledWith({ location: { contains: 'Location 1', mode: 'insensitive' } });
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(RoomRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: rooms,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: rooms.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all rooms filtered by capacity', async () => {
+            const rooms = [roomFactory(), roomFactory()];
+
+            vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
+
+            const result = await roomService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', capacity: 10 });
+
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({ capacity: 10 }, { createdAt: 'desc' }, 0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledWith({ capacity: 10 });
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(RoomRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: rooms,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: rooms.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all rooms sorted by name', async () => {
+            const rooms = [roomFactory(), roomFactory()];
+
+            vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
+
+            const result = await roomService.getAll({ page: 1, limit: 10, sortBy: 'name', order: 'desc' });
+
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({}, { name: 'desc' }, 0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledWith({});
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(RoomRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: rooms,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: rooms.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
+
+        it('should return all rooms sorted by capacity', async () => {
+            const rooms = [roomFactory(), roomFactory()];
+
+            vi.mocked(RoomRepository.findAll).mockResolvedValue(rooms);
+            vi.mocked(RoomRepository.count).mockResolvedValue(rooms.length);
+
+            const result = await roomService.getAll({ page: 1, limit: 10, sortBy: 'capacity', order: 'desc' });
+
+            expect(RoomRepository.findAll).toHaveBeenCalledWith({}, { capacity: 'desc' }, 0, 10);
+            expect(RoomRepository.count).toHaveBeenCalledWith({});
+            expect(RoomRepository.findAll).toHaveBeenCalledTimes(1);
+            expect(RoomRepository.count).toHaveBeenCalledTimes(1);
+            expect(result).toEqual({
+                data: rooms,
+                pagination: {
+                    page: 1,
+                    limit: 10,
+                    total: rooms.length,
+                    totalPages: 1,
+                    hasPreviousPage: false,
+                    hasNextPage: false,
+                },
+            });
+        });
     });
 
     describe('getById', () => {
