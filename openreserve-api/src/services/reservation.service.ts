@@ -1,4 +1,4 @@
-import { ReservationStatus, Role } from '@prisma/client';
+import { Prisma, ReservationStatus, Role } from '@prisma/client';
 
 import ReservationRepository from '../repositories/reservation.repository.js';
 import RoomRepository from '../repositories/room.repository.js';
@@ -6,9 +6,11 @@ import type { CreateReservationData, SafeReservation, UpdateReservationData } fr
 import NotFoundError from '../errors/NotFoundError.js';
 import ConflictError from '../errors/ConflictError.js';
 import ForbiddenError from '../errors/ForbiddenError.js';
-import type { PaginationQuery } from '../validators/pagination.validator.js';
 import type { PaginationResult } from '../types/pagination.types.js';
 import PaginationUtils from '../utils/pagination.util.js';
+import type { ReservationFilters } from '../validators/filter.validator.js';
+import { fi } from 'zod/locales';
+import FilterUtils from '../utils/filter.util.js';
 
 class ReservationService {
     async create(data: CreateReservationData): Promise<SafeReservation> {
@@ -25,15 +27,18 @@ class ReservationService {
         return ReservationRepository.create(data);
     };
 
-    async getAll(pagination: PaginationQuery): Promise<PaginationResult<SafeReservation>> {
-        const { page, limit } = pagination;
+    async getAll(filters: ReservationFilters): Promise<PaginationResult<SafeReservation>> {
+
+        const { page, limit } = filters;
 
         const skip = (page - 1) * limit;
         const take = limit;
 
+        const where = FilterUtils.buildReservationFilters(filters);
+
         const [reservations, total] = await Promise.all([
-            ReservationRepository.findAll(skip, take),
-            ReservationRepository.count()
+            ReservationRepository.findAll(where, skip, take),
+            ReservationRepository.count(where)
         ]);
 
         return {

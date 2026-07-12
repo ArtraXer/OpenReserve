@@ -8,27 +8,16 @@ import type { CreateRoomData, SafeRoom, UpdateRoomData } from '../types/room.typ
 import type { PaginationResult } from '../types/pagination.types.js';
 import PaginationUtils from '../utils/pagination.util.js';
 import type { RoomFilters } from '../validators/filter.validator.js';
+import FilterUtils from '../utils/filter.util.js';
 
 class RoomService {
     async getAll(filters: RoomFilters): Promise<PaginationResult<SafeRoom>> {
-        const { page, limit, name, location, capacity } = filters;
+        const { page, limit } = filters;
 
         const skip = (page - 1) * limit;
         const take = limit;
 
-        const where: Prisma.RoomWhereInput = {};
-
-        if (name) {
-            where.name = { contains: name, mode: 'insensitive' };
-        }
-
-        if (location) {
-            where.location = { contains: location, mode: 'insensitive' };
-        }
-
-        if (capacity) {
-            where.capacity = capacity;
-        }
+        const where = FilterUtils.buildRoomFilters(filters);
 
         const [rooms, total] = await Promise.all([
             RoomRepository.findAll(where, skip, take),

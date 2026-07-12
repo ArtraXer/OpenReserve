@@ -1,15 +1,17 @@
 import prisma from '../config/prisma.js';
+import type { Prisma } from '@prisma/client';
 import { ReservationStatus, type Reservation } from '@prisma/client';
 
 import type { CreateReservationData, UpdateReservationData } from '../types/reservation.types.js';
 
 class ReservationRepository {
-    async count(): Promise<number> {
-        return prisma.reservation.count();
+    async count(where: Prisma.ReservationWhereInput): Promise<number> {
+        return prisma.reservation.count({ where });
     }
 
-    async findAll(skip: number, take: number): Promise<Reservation[]> {
+    async findAll(where: Prisma.ReservationWhereInput, skip: number, take: number): Promise<Reservation[]> {
         return prisma.reservation.findMany({
+            where,
             orderBy: {
                 createdAt: 'desc',
             },
