@@ -2,11 +2,16 @@ name: Tests
 
 on:
   push:
-  pull_request:
+    branches: 
+      - main
+    paths:
+      - 'openreserve-api/**'
 
 jobs:
   test-api:
     name: Tests (openreserve-api)
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
 
     defaults:
@@ -25,7 +30,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
           cache: 'npm'
           cache-dependency-path: openreserve-api/package-lock.json
 
