@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 
 import authService from '../services/auth.service.js';
+import { env } from '../config/env.js';
 
 class AuthController {
   async register(req: Request, res: Response): Promise<void> {
@@ -14,12 +15,21 @@ class AuthController {
   }
 
   async login(req: Request, res: Response): Promise<void> {
-    const loginResponse = await authService.login(req.body);
+    const { user, token } = await authService.login(req.body);
+
+    res.cookie("access_token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 1000 * 60 * 60 * 24, // 1 day
+    })
 
     res.status(200).json({
       success: true,
       message: 'Inicio de sesión exitoso.',
-      data: loginResponse,
+      data: {
+        user,
+      },
     });
   }
 
