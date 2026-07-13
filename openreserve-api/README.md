@@ -1,161 +1,218 @@
 # OpenReserve API
 
-API REST para la gestión y reserva de salas de reuniones en la plataforma **OpenReserve**. Permite registrar usuarios, gestionar salas y programar reservas con validaciones integradas para evitar conflictos de horario.
+## Descripción
+API RESTful para la gestión de reservas de salas de reuniones. Proporciona autenticación basada en JWT, gestión de usuarios, salas y reservas, además de validación de datos y documentación interactiva mediante Swagger.
 
----
+## Tecnologías
+### Backend
+- Node.js
+- TypeScript
+- Express
+
+### Base de datos
+- PostgreSQL
+- Prisma ORM
+
+### Seguridad
+- JSON Web Token (JWT)
+- bcrypt
+
+### Validación
+- Zod
+
+### Documentación
+- Swagger UI
+
+### Testing
+- Vitest
+- Supertest
+
+### Calidad de código
+- ESLint
+- Prettier
 
 ## Características
 
-- **Autenticación y autorización**: Sistema basado en JSON Web Tokens (JWT) y roles (`USER` y `ADMIN`).
-- **Gestión de salas**: Operaciones CRUD completas para salas de reuniones con control de accesos.
-- **Reservas en tiempo real**: Registro de reservas con validaciones de traslape horario y límite de duración (24 horas).
-- **Validación de datos**: Schemas estrictos utilizando Zod en todas las entradas del cliente.
-- **Documentación interactiva**: Integración de Swagger UI para probar endpoints desde el navegador.
+- Autenticación mediante JWT.
+- Gestión de usuarios.
+- Gestión de salas de reuniones.
+- Gestión de reservas.
+- Prevención de conflictos de horarios.
+- Validación de datos con Zod.
+- Paginación, filtrado y ordenación.
+- Documentación interactiva con Swagger.
+- Contenedorización mediante Docker.
 
----
+## Requisitos
+Para ejecutar este proyecto, necesitarás tener instalado:
+- **Node.js** (v22 o superior recomendado)
+- **npm** o **yarn**
+- **PostgreSQL** (base de datos relacional)
+- **Docker y Docker Compose** (opcional, para levantar la base de datos o el entorno completo)
 
-## Tecnologías utilizadas
+## Instalación
+Clona el repositorio e instala las dependencias de Node:
 
-- **Core**: [Node.js](https://nodejs.org/) (ES Modules) & [TypeScript](https://www.typescriptlang.org/)
-- **Servidor Web**: [Express](https://expressjs.com/)
-- **ORM / Acceso a Base de Datos**: [Prisma](https://www.prisma.io/) (PostgreSQL)
-- **Validaciones**: [Zod](https://zod.dev/)
-- **Autenticación / Criptografía**: [JSON Web Tokens (JWT)](https://jwt.io/) & [Bcrypt](https://github.com/kelektiv/node.bcrypt.js)
-- **Documentación**: [Swagger JSDoc](https://github.com/Surnet/swagger-jsdoc) & [Swagger UI Express](https://github.com/scottie198x/swagger-ui-express)
-- **Herramientas de Desarrollo**: [tsx](https://github.com/privatenumber/tsx) (ejecutor de TS ultra-rápido)
-
----
-
-## Estructura del proyecto
-
-```text
-openreserve-api/
-├── prisma/                  # Esquema de base de datos y migraciones
-│   └── schema.prisma        # Modelo relacional de Prisma
-├── src/
-│   ├── config/              # Configuraciones globales (prisma, env, swagger)
-│   ├── controllers/         # Controladores encargados de manejar req/res
-│   ├── errors/              # Clases y manejadores de errores personalizados
-│   ├── middlewares/         # Middlewares (autenticación, validación, errores)
-│   ├── repositories/        # Capa de datos y consultas directas a Prisma
-│   ├── routes/              # Definición de rutas y mapeo de endpoints
-│   ├── services/            # Lógica de negocio de la aplicación
-│   ├── types/               # Tipos e interfaces globales de TypeScript
-│   ├── validators/          # Schemas de validación de Zod
-│   ├── app.ts               # Inicialización y middleware de Express
-│   └── server.ts            # Punto de entrada y listener del servidor
-├── .env.example             # Ejemplo de variables de entorno
-├── package.json             # Dependencias y scripts
-└── tsconfig.json            # Configuración del compilador TypeScript
+```bash
+cd openreserve-api
+npm install
 ```
-
----
 
 ## Variables de entorno
 
-Crea un archivo `.env` en la raíz del proyecto basándote en la siguiente configuración:
+El proyecto incluye un archivo `.env.example` con las variables de entorno necesarias.
 
-```env
-# Puerto en el que escuchará el servidor API
-PORT=3000
+Cópialo y crea tu propio archivo `.env`:
 
-# URLs de conexión de la base de datos (PostgreSQL)
-DATABASE_URL="postgresql://usuario:contraseña@host:puerto/db?sslmode=verify-full"
-DATABASE_URL_UNPOOLED="postgresql://usuario:contraseña@host:puerto/db?sslmode=verify-full"
-
-# Configuración de cifrado de contraseñas
-BCRYPT_SALT_ROUNDS=12
-
-# Configuración de JSON Web Tokens (JWT)
-JWT_SECRET="tu_secreto_jwt_super_seguro"
-JWT_EXPIRES_IN=1d
-
-# Orígenes permitidos para CORS (por defecto '*')
-CORS_ORIGIN="*"
+```bash
+cp .env.example .env
 ```
 
----
+Después, edita el archivo `.env` y sustituye los valores de ejemplo por los correspondientes a tu entorno.
 
-## Instalación y configuración
+Variables principales:
+- `DATABASE_URL`: Cadena de conexión a PostgreSQL / NeonDB.
+- `JWT_SECRET`: Clave secreta utilizada para firmar los JSON Web Tokens.
+- `PORT`: Puerto donde se ejecutará la API (por defecto `3000`).
 
-1. **Clonar el repositorio e ingresar al backend**:
-   ```bash
-   cd openreserve-api
-   ```
+## Ejecución local
+Para ejecutar el servidor en modo de desarrollo con recarga en caliente (hot-reloading):
 
-2. **Instalar dependencias**:
-   ```bash
-   npm install
-   ```
+```bash
+npm run dev
+```
+La API estará disponible en `http://localhost:3000`.
 
-3. **Configurar el entorno**:
-   Crea y edita el archivo `.env` con tus credenciales.
+## Ejecución con Docker
 
-4. **Sincronizar y generar el cliente de Prisma**:
+### Producción
+
+```bash
+docker compose up --build
+```
+
+### Desarrollo
+
+```bash
+docker compose \
+  -f docker-compose.yml \
+  -f docker-compose.dev.yml up --build
+```
+
+## Base de datos
+El proyecto utiliza Prisma como ORM. Para inicializar la base de datos y generar el cliente de Prisma:
+
+1. **Generar el cliente Prisma:**
    ```bash
    npx prisma generate
-   # Si vas a crear las tablas/migraciones por primera vez
+   ```
+2. **Sincronizar el esquema con la base de datos:**
+   ```bash
    npx prisma db push
    ```
 
----
+> **Nota:** Durante la construcción de la imagen Docker, el cliente de Prisma se generará automáticamente, por lo que no es necesario ejecutar el comando `npx prisma generate` manualmente cuando la aplicación se ejecuta dentro de un contenedor.
 
-## Comandos disponibles
+*(Si prefieres usar migraciones formales, puedes ejecutar `npx prisma migrate dev`).*
 
-- **Ejecutar en desarrollo** (con recarga automática):
-  ```bash
-  npm run dev
-  ```
-- **Compilar para producción**:
-  ```bash
-  npm run build
-  ```
-- **Arrancar en producción** (requiere compilación previa):
-  ```bash
-  npm start
-  ```
+## Swagger
+La documentación interactiva de la API está disponible mediante Swagger UI. Una vez que el servidor esté corriendo, puedes acceder a ella en:
 
----
+http://localhost:3000/api-docs
 
-## Documentación interactiva (Swagger)
+Desde aquí puedes explorar todos los endpoints (`/api/v1/...`), ver los esquemas de entrada/salida y probar las peticiones directamente. Para rutas protegidas, inicia sesión en `/api/v1/auth/login` y usa el token en el botón **Authorize**.
 
-La API cuenta con documentación automática e interactiva provista por Swagger UI.
+## Tests
+Para ejecutar la suite de pruebas automatizadas (si está configurada):
 
-1. Inicia el servidor (`npm run dev`).
-2. Entra en tu navegador a: **`http://localhost:3000/api-docs`**.
+```bash
+npm run test
+```
 
-Ahí podrás ver y probar cada endpoint directamente desde el navegador:
-- Para endpoints públicos (como listar salas), puedes usar el botón **Try it out** y presionar **Execute**.
-- Para endpoints protegidos (que requieren autenticación):
-  1. Inicia sesión en `/api/v1/auth/login` o regístrate en `/api/v1/auth/register`.
-  2. Copia el token devuelto en la respuesta.
-  3. Haz clic en el botón de candado **Authorize** en la esquina superior derecha de Swagger.
-  4. Pega el token y confirma la autorización.
+## Estructura del proyecto
+El código fuente está organizado de la siguiente manera:
 
----
+```text
+openreserve-api/
+├── prisma/                  # Esquema relacional y migraciones
+├── src/
+│   ├── config/              # Configuraciones de entorno y utilidades
+│   ├── controllers/         # Controladores (procesan requests y responses)
+│   ├── errors/              # Manejo centralizado y clases de errores
+│   ├── middlewares/         # Middlewares (auth, validación, errores)
+│   ├── repositories/        # Interacción directa con Prisma Client
+│   ├── routes/              # Definición de endpoints de Express
+│   ├── services/            # Lógica de negocio de la aplicación
+│   ├── types/               # Definiciones de tipos e interfaces
+│   ├── validators/          # Esquemas de validación (Zod)
+│   ├── app.ts               # Instancia de Express y configuración
+│   └── server.ts            # Punto de entrada de la aplicación
+├── .env.example             # Ejemplo de variables de entorno
+└── package.json             # Dependencias y scripts
+```
 
-## Detalle de endpoints (`/api/v1`)
+## Scripts disponibles
+Los scripts principales definidos en `package.json` son:
+- `npm run dev`: Inicia el servidor en modo desarrollo usando `tsx`.
+- `npm run build`: Transpila el código TypeScript a JavaScript en la carpeta `dist/`.
+- `npm start`: Inicia el servidor en modo producción (requiere build previo).
+- `npm run watch`: Inicia el servidor en modo desarrollo usando `tsx` con watch.
+- `npm run lint`: Ejecuta el linter para analizar el código.
+- `npm run test`: Ejecuta el suite de pruebas automatizadas.
+- `npm run test:coverage`: Ejecuta el suite de pruebas automatizadas y genera un reporte de cobertura.
+- `npm run test:run`: Ejecuta el suite de pruebas automatizadas.
 
-### 🔑 Autenticación (`/auth`)
-- `POST /auth/register`: Registrar un nuevo usuario (Público).
-- `POST /auth/login`: Iniciar sesión y obtener un token JWT (Público).
-- `GET /auth/me`: Obtener los datos del usuario autenticado (Autenticado).
+## Arquitectura
 
-### 🏢 Salas (`/rooms`)
-- `GET /rooms`: Obtener listado de todas las salas (Público).
-- `GET /rooms/:id`: Obtener detalles de una sala específica por su ID (Público).
-- `POST /rooms`: Crear una nueva sala (ADMIN).
-- `PATCH /rooms/:id`: Actualizar datos de una sala (ADMIN).
-- `DELETE /rooms/:id`: Eliminar una sala (ADMIN).
+La API sigue una arquitectura en capas (Layered Architecture), donde cada capa tiene una responsabilidad específica, favoreciendo la separación de responsabilidades y la mantenibilidad del código. A continuación se muestra un diagrama que ilustra la arquitectura:
 
-### 📅 Reservas (`/reservations`)
-- `GET /reservations`: Obtener todas las reservas de la plataforma (ADMIN).
-- `GET /reservations/me`: Obtener las reservas hechas por el usuario autenticado (Autenticado).
-- `GET /reservations/:id`: Obtener detalles de una reserva por su ID (Propietario o ADMIN).
-- `POST /reservations`: Crear una reserva de sala (Autenticado).
-- `PATCH /reservations/:id`: Actualizar parámetros de una reserva (Propietario).
-- `PATCH /reservations/:id/cancel`: Cancelar una reserva (Propietario o ADMIN).
-- `PATCH /reservations/:id/confirm`: Confirmar una reserva pendiente (ADMIN).
+```text
+         Client
+           │
+           ▼
+┌──────────────────────┐
+│   Express Routes     │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│     Middlewares      │
+│ • Authentication     │
+│ • Validation (Zod)   │
+│ • Error Handling     │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│    Controllers       │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│      Services        │
+│   Business Logic     │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│    Repositories      │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│     Prisma ORM       │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│     PostgreSQL       │
+└──────────────────────┘
+```
 
-### 🩺 Salud (`/health`)
-- `GET /health`: Comprobación básica del estado de la API (Público).
+## Autor
+
+Ángel Cardoso Parreño
+
+Software Engineer
+
+GitHub: https://github.com/artraxer
