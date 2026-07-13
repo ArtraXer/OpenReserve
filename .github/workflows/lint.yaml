@@ -1,8 +1,11 @@
-name: lint
+name: Lint
 
 on:
   push:
-  pull_request:
+    branches: 
+      - main
+    paths:
+      - 'openreserve-api/**'
 
 jobs:
   lint-api:
@@ -22,7 +25,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
           cache: 'npm'
           cache-dependency-path: openreserve-api/package-lock.json
 

@@ -1,0 +1,24 @@
+name: Docker
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docker-api:
+    name: Build Docker Image (openreserve-api)
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: openreserve-api
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+     
+      - name: Build Dokcer Image
+        run: docker build -t openreserve-api .
+        
