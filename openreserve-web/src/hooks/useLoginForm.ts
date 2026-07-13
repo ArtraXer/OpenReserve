@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 
 
 import { loginValidator, type LoginFormData } from '@/validators/auth/login.validator';
+import { AuthService } from '@/services/auth.service';
 
 
 export function useLoginForm() {
@@ -14,8 +15,9 @@ export function useLoginForm() {
         },
     });
 
-    const onSubmit = (data: LoginFormData) => {
-        console.log(data);
+    const onSubmit = async (data: LoginFormData) => {
+        const response = await AuthService.login(data);
+        console.log(response);
     };
 
     return { form, onSubmit };
