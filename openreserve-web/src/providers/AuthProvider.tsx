@@ -17,8 +17,7 @@ function AuthProvider({ children }: Props) {
     useEffect(() => {
         async function loadUser() {
             try {
-                const user = await AuthService.me();
-                setUser(user);
+                setUser(await AuthService.me());
             } catch {
                 setUser(null);
             } finally {
@@ -30,14 +29,26 @@ function AuthProvider({ children }: Props) {
     }, []);
 
     const login = async (data: LoginRequest) => {
-        await AuthService.login(data);
-        const user = await AuthService.me();
-        setUser(user);
+        setLoading(true);
+
+        try {
+            await AuthService.login(data);
+            const user = await AuthService.me();
+            setUser(user);
+        } finally {
+            setLoading(false);
+        }
     }
 
     const logout = async () => {
-        await AuthService.logout();
-        setUser(null);
+        setLoading(true);
+
+        try {
+            await AuthService.logout();
+            setUser(null);
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (
