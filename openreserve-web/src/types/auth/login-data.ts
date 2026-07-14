@@ -1,4 +1,4 @@
-import type { User } from "./auth";
+import type { User } from "@/types/user/user";
 
 export interface LoginData {
     token: string;

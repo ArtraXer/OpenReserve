@@ -1,6 +1,6 @@
 import client from '@/api/client';
 
-import type { User } from '@/types/auth/auth';
+import type { User } from '@/types/user/user';
 import type { LoginRequest } from '@/types/auth/login-request';
 import type { LoginResponse } from '@/types/auth/login-response';
 

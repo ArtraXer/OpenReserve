@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { AuthContext } from '@/contexts/AuthContext';
 import { AuthService } from '@/services/auth.service';
-import type { User } from '@/types/auth/auth';
+import type { User } from '@/types/user/user';
 import type { LoginRequest } from '@/types/auth/login-request';
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 function AuthProvider({ children }: Props) {
     const [user, setUser] = useState<User | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
         async function loadUser() {
@@ -21,7 +21,7 @@ function AuthProvider({ children }: Props) {
             } catch {
                 setUser(null);
             } finally {
-                setLoading(false);
+                setIsLoading(false);
             }
         }
 
@@ -29,25 +29,25 @@ function AuthProvider({ children }: Props) {
     }, []);
 
     const login = async (data: LoginRequest) => {
-        setLoading(true);
+        setIsLoading(true);
 
         try {
             await AuthService.login(data);
             const user = await AuthService.me();
             setUser(user);
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     }
 
     const logout = async () => {
-        setLoading(true);
+        setIsLoading(true);
 
         try {
             await AuthService.logout();
             setUser(null);
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     }
 
@@ -55,7 +55,7 @@ function AuthProvider({ children }: Props) {
         <AuthContext.Provider
             value={{
                 user,
-                loading,
+                isLoading,
                 login,
                 logout,
             }}
