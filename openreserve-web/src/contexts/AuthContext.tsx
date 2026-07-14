@@ -5,7 +5,7 @@ import type { LoginRequest } from '@/types/auth/login-request';
 
 export interface AuthContextType {
     user: User | null;
-    loading: boolean;
+    isLoading: boolean;
 
     login: (data: LoginRequest) => Promise<void>;
     logout: () => Promise<void>;
