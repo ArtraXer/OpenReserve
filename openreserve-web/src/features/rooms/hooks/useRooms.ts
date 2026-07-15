@@ -34,12 +34,18 @@ function useRooms() {
         await loadRooms();
     };
 
+    const deleteRoom = async (id: string) => {
+        await RoomsService.delete(id);
+        await loadRooms();
+    };
+
     return {
         rooms,
         isLoading,
         loadRooms,
         createRoom,
         updateRoom,
+        deleteRoom,
     };
 }
 

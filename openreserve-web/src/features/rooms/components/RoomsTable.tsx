@@ -7,9 +7,10 @@ import type { Room } from "@/types/domain/room";
 interface RoomsTableProps {
     rooms: Room[];
     onEdit: (room: Room) => void;
+    onDelete: (room: Room) => void;
 }
 
-function RoomsTable({ rooms, onEdit }: RoomsTableProps) {
+function RoomsTable({ rooms, onEdit, onDelete }: RoomsTableProps) {
     return (
         <Table>
             <TableHeader>
@@ -36,7 +37,11 @@ function RoomsTable({ rooms, onEdit }: RoomsTableProps) {
                                 >
                                     <Pencil className="w-4 h-4" />
                                 </Button>
-                                <Button size="icon" variant="destructive">
+                                <Button
+                                    size="icon"
+                                    variant="destructive"
+                                    onClick={() => onDelete(room)}
+                                >
                                     <Trash2 className="w-4 h-4" />
                                 </Button>
                             </div>

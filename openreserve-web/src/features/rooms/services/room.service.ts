@@ -21,6 +21,11 @@ const RoomsService = {
         const response = await client.patch<ApiResponse<Room>>(endpoints.rooms.update(id), data);
         return response.data;
     },
+
+    async delete(id: string): Promise<ApiResponse<void>> {
+        const response = await client.delete<ApiResponse<void>>(endpoints.rooms.delete(id));
+        return response.data;
+    },
 };
 
 export default RoomsService;

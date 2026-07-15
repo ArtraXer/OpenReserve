@@ -1,30 +1,59 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
+
+import type { Room } from '@/types/domain/room';
+
+import useRooms from '@/features/rooms/hooks/useRooms';
+import CreateRoomDialog from '@/features/rooms/components/CreateRoomDialog';
+import type { RoomFormData } from '@/features/rooms/validators/room.validator';
+import RoomsTable from '@/features/rooms/components/RoomsTable';
+import EditRoomDialog from '@/features/rooms/components/EditRoomDialog';
 
 import EmptyState from '@/components/common/EmptyState';
 import Loader from '@/components/common/Loader';
 import PageHeader from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
-import useRooms from '@/features/rooms/hooks/useRooms';
-import CreateRoomDialog from '@/features/rooms/components/CreateRoomDialog';
-import type { RoomFormData } from '@/features/rooms/validators/room.validator';
-import RoomsTable from '@/features/rooms/components/RoomsTable';
 import { Card, CardContent } from '@/components/ui/card';
-import type { Room } from '@/types/domain/room';
-import EditRoomDialog from '@/features/rooms/components/EditRoomDialog';
 
 function RoomsPage() {
-    const { rooms, isLoading, createRoom, updateRoom } = useRooms();
+    const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
 
     const handleCreateRoom = async (data: RoomFormData) => {
-        await createRoom(data);
-        setIsDialogOpen(false);
+        try {
+            await createRoom(data);
+            toast.success('Sala creada correctamente.');
+            setIsDialogOpen(false);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+        }
     }
 
     const handleUpdateRoom = async (data: RoomFormData) => {
-        await updateRoom(selectedRoom!.id, data);
+        try {
+            await updateRoom(selectedRoom!.id, data);
+            toast.success('Sala actualizada correctamente.');
+            setSelectedRoom(null);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+        }
         setSelectedRoom(null);
+    }
+
+    const handleDeleteRoom = async (room: Room) => {
+        try {
+            await deleteRoom(room.id);
+            toast.success('Sala eliminada correctamente.');
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+        }
     }
 
     if (isLoading) {
@@ -37,7 +66,11 @@ function RoomsPage() {
                 title="Salas"
                 description="Gestiona las salas disponibles."
                 actions={
-                    <Button onClick={() => setIsDialogOpen(true)}>
+                    <Button
+                        onClick={() => {
+                            setIsDialogOpen(true)
+                        }}
+                    >
                         Nueva sala
                     </Button>
                 }
@@ -54,6 +87,7 @@ function RoomsPage() {
                         <RoomsTable
                             rooms={rooms}
                             onEdit={setSelectedRoom}
+                            onDelete={handleDeleteRoom}
                         />
                     </CardContent>
                 </Card>
