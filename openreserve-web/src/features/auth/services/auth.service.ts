@@ -1,8 +1,8 @@
 import client from '@/api/client';
 
-import type { User } from '@/types/user/user';
-import type { LoginRequest } from '@/types/auth/login-request';
-import type { LoginResponse } from '@/types/auth/login-response';
+import type { User } from '@/types/domain/user';
+import type { LoginRequest } from '@/features/auth/types/login-request';
+import type { LoginResponse } from '@/features/auth/types/login-response';
 import { endpoints } from '@/api/endpoints';
 
 export const AuthService = {
