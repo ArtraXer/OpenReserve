@@ -1,18 +1,21 @@
 import { Outlet } from 'react-router-dom';
 
+import Header from '@/components/layout/Header';
+import Sidebar from '@/components/layout/Sidebar';
+
 function MainLayout() {
     return (
-        <>
-            <header>
-                <h1>OpenReserve</h1>
-            </header>
-            <main>
-                <Outlet />
-            </main>
-            <footer>
-                <small>© {new Date().getFullYear()} OpenReserve. All rights reserved.</small>
-            </footer>
-        </>
+        <div className="min-h-screen flex flex-col">
+            <Header />
+
+            <div className="flex flex-1">
+                <Sidebar />
+
+                <main className='flex-1'>
+                    <Outlet />
+                </main>
+            </div>
+        </div>
     );
 }
 

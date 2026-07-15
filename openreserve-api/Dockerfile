@@ -44,12 +44,13 @@ COPY --from=builder /app/package-lock.json ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/prisma.config.ts ./
 
 # Exponer el puerto 3000
 EXPOSE 3000
 
 # Ejecutar npm start
-CMD ["npm", "start"]
+CMD npx prisma db push && npm start
 
 # Healthcheck
 HEALTHCHECK --interval=30s \

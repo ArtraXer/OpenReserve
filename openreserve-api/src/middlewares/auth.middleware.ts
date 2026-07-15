@@ -6,17 +6,17 @@ import UnauthorizedError from '../errors/UnauthorizedError.js';
 import ForbiddenError from '../errors/ForbiddenError.js';
 
 export const authenticate: RequestHandler = (req: Request, res: Response, next: NextFunction) => {
-    const authHeader = req.headers['authorization'];
+    let token = '';
 
-    if (!authHeader) {
+    if (req.headers['authorization']?.startsWith('Bearer ')) {
+        token = req.headers['authorization'].split(' ')[1];
+    } else if (req.cookies && req.cookies.access_token) {
+        token = req.cookies.access_token;
+    }
+
+    if (!token) {
         throw new UnauthorizedError('Token no proporcionado.');
     }
-    
-    if (!authHeader.startsWith('Bearer ')) {
-        throw new UnauthorizedError('Token inválido.');
-    }
-
-    const token = authHeader.split(' ')[1];
 
     const payload = jwtService.verifyToken(token);
 
@@ -27,7 +27,7 @@ export const authenticate: RequestHandler = (req: Request, res: Response, next: 
 
 export const authorize = (...roles: Role[]): RequestHandler => (req: Request, _res: Response, next: NextFunction) => {
     if (!roles.includes(req.user.role)) {
-      throw new ForbiddenError('No tienes permisos para realizar esta acción.');
+        throw new ForbiddenError('No tienes permisos para realizar esta acción.');
     }
 
     next();

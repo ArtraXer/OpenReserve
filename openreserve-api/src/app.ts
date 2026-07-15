@@ -10,12 +10,13 @@ import authRoutes from './routes/auth.routes.js';
 import roomRoutes from './routes/room.routes.js';
 import reservationRoutes from './routes/reservation.routes.js';
 import { errorHandler } from './middlewares/error.middleware.js';
+import { env } from './config/env.js';
 
 const app = express();
 
 app.use(helmet());
 app.use(cors({
-  origin: process.env.CORS_ORIGIN ?? '*',
+  origin: env.corsOrigin,
   credentials: true,
 }));
 if (process.env.NODE_ENV !== 'test') {
