@@ -2,8 +2,14 @@ services:
   api:
     build:
       context: ./openreserve-api
+      dockerfile: Dockerfile.dev
+
+    volumes:
+      - ./openreserve-api:/app
+      - /app/node_modules
+
     ports:
-      - "3000:3000"
+      - "3001:3000"
     env_file:
       - ./openreserve-api/.env.docker
     depends_on:
@@ -21,7 +27,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d openreserve" ]
       interval: 10s
       timeout: 5s
       retries: 5

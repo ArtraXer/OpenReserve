@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { zhTW } from 'zod/v4/locales';
 
 export const roomValidator = z.object({
     name: z
