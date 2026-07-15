@@ -9,6 +9,7 @@ export const endpoints = {
     rooms: {
         getAll: '/rooms',
         create: '/rooms',
+        update: (id: string) => `/rooms/${id}`,
     },
 
     reservations: {
