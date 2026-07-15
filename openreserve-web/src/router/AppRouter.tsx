@@ -8,6 +8,7 @@ import MainLayout from '@/layouts/MainLayout';
 import LoginPage from '@/features/auth/pages/LoginPage';
 import DashboardPage from '@/features/dashboard/pages/DashboardPage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import RoomsPage from '@/features/rooms/pages/RoomsPage';
 
 import { routes } from '@/router/routes';
 
@@ -30,6 +31,13 @@ function AppRouter() {
                         <Route
                             path={routes.dashboard}
                             element={<DashboardPage />}
+                        />
+                    </Route>
+
+                    <Route element={<MainLayout />}>
+                        <Route
+                            path={routes.rooms.rooms}
+                            element={<RoomsPage />}
                         />
                     </Route>
                 </Route>

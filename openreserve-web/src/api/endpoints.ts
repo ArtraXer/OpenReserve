@@ -7,7 +7,7 @@ export const endpoints = {
     },
 
     rooms: {
-        list: '/rooms',
+        getAll: '/rooms',
         create: '/rooms',
     },
 
