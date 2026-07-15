@@ -10,16 +10,17 @@ import LoginPage from '@/pages/LoginPage';
 import DashboardPage from '@/pages/DashboardPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 
+import { routes } from '@/router/routes';
 
 function AppRouter() {
     return (
         <BrowserRouter>
             <Routes>
                 {/* PÚBLICAS */}
-                <Route path="/" element={<HomePage />} />
+                <Route path={routes.home} element={<HomePage />} />
 
                 <Route
-                    path="/login"
+                    path={routes.auth.login}
                     element={
                         <GuestRoute>
                             <LoginPage />
@@ -33,7 +34,7 @@ function AppRouter() {
                             <MainLayout />
                         </ProtectedRoute>
                     }>
-                    <Route path="/dashboard" element={<DashboardPage />} />
+                    <Route path={routes.dashboard} element={<DashboardPage />} />
                 </Route>
 
                 <Route path="*" element={<NotFoundPage />} />

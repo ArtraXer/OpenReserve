@@ -7,6 +7,7 @@ import AuthCard from './AuthCard';
 import { useLoginForm } from '@/hooks/useLoginForm';
 import { useAuth } from '@/hooks/useAuth';
 import type { LoginFormData } from '@/validators/auth/login.validator';
+import { routes } from '@/router/routes';
 
 function LoginForm() {
     const { form } = useLoginForm();
@@ -15,7 +16,7 @@ function LoginForm() {
 
     const handleSubmit = async (data: LoginFormData) => {
         await login(data);
-        navigate("/dashboard");
+        navigate(routes.dashboard);
     };
 
     return (

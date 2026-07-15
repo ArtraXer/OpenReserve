@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 
 import { useAuth } from "@/hooks/useAuth";
 import Loader from "@/components/common/Loader";
+import { routes } from '@/router/routes';
 
 interface Props {
     children: ReactNode;
@@ -16,7 +17,7 @@ function GuestRoute({ children }: Props) {
     }
 
     if (user) {
-        return <Navigate to="/dashboard" replace />;
+        return <Navigate to={routes.dashboard} replace />;
     }
 
     return children;
