@@ -14,11 +14,13 @@ import Loader from '@/components/common/Loader';
 import PageHeader from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import ConfirmDialog from '@/components/common/ConfirmDialog';
 
 function RoomsPage() {
     const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+    const [roomToDelete, setRoomToDelete] = useState<Room | null>(null);
 
     const handleCreateRoom = async (data: RoomFormData) => {
         try {
@@ -49,6 +51,7 @@ function RoomsPage() {
         try {
             await deleteRoom(room.id);
             toast.success('Sala eliminada correctamente.');
+            setRoomToDelete(null);
         } catch (error) {
             if (error instanceof Error) {
                 toast.error(error.message);
@@ -87,7 +90,7 @@ function RoomsPage() {
                         <RoomsTable
                             rooms={rooms}
                             onEdit={setSelectedRoom}
-                            onDelete={handleDeleteRoom}
+                            onDelete={setRoomToDelete}
                         />
                     </CardContent>
                 </Card>
@@ -103,6 +106,16 @@ function RoomsPage() {
                 room={selectedRoom}
                 onOpenChange={() => setSelectedRoom(null)}
                 onSubmit={handleUpdateRoom}
+            />
+
+            <ConfirmDialog
+                open={roomToDelete !== null}
+                onOpenChange={() => setRoomToDelete(null)}
+                title="Eliminar sala"
+                description={`¿Seguro que deseas eliminar la sala "${roomToDelete?.name}"?`}
+                confirmText="Eliminar"
+                cancelText="Cancelar"
+                onConfirm={() => handleDeleteRoom(roomToDelete!)}
             />
         </>
     );
