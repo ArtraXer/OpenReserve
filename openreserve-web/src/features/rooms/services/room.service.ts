@@ -3,10 +3,17 @@ import client from '@/api/client';
 import { endpoints } from '@/api/endpoints';
 import type { Room } from '@/types/domain/room';
 import type { PaginatedApiResponse } from '@/types/api/api-paginated-response';
+import type { CreateRoomRequest } from '@/features/rooms/types/create-room-request';
+import type { ApiResponse } from '@/types/api/api-response';
 
 const RoomsService = {
     async getAll(): Promise<PaginatedApiResponse<Room[]>> {
         const response = await client.get<PaginatedApiResponse<Room[]>>(endpoints.rooms.getAll);
+        return response.data;
+    },
+
+    async create(data: CreateRoomRequest): Promise<ApiResponse<Room>> {
+        const response = await client.post<ApiResponse<Room>>(endpoints.rooms.create, data);
         return response.data;
     },
 };
