@@ -4,6 +4,17 @@ import type { User } from '@/types/domain/user';
 export type ReservationStatus =
     'PENDING' | 'CONFIRMED' | 'CANCELLED';
 
+export function getReservationStatusLabel(status: ReservationStatus): string {
+    switch (status) {
+        case 'PENDING':
+            return 'Pendiente';
+        case 'CONFIRMED':
+            return 'Confirmada';
+        case 'CANCELLED':
+            return 'Cancelada';
+    }
+}
+
 export interface Reservation {
     id: string;
     startTime: Date;

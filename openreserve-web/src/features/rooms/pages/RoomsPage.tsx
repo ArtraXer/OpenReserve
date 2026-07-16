@@ -15,6 +15,7 @@ import PageHeader from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
+import Section from '@/components/common/Section';
 
 function RoomsPage() {
     const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();
@@ -79,44 +80,46 @@ function RoomsPage() {
                 }
             />
 
-            {rooms.length === 0 ? (
-                <EmptyState
-                    title="No hay salas"
-                    description="No se han encontrado salas"
+            <Section title="Listado de salas">
+                {rooms.length === 0 ? (
+                    <EmptyState
+                        title="No hay salas"
+                        description="No se han encontrado salas"
+                    />
+                ) : (
+                    <Card>
+                        <CardContent className="p-0">
+                            <RoomsTable
+                                rooms={rooms}
+                                onEdit={setSelectedRoom}
+                                onDelete={setRoomToDelete}
+                            />
+                        </CardContent>
+                    </Card>
+                )}
+
+                <CreateRoomDialog
+                    open={isDialogOpen}
+                    onOpenChange={setIsDialogOpen}
+                    onSubmit={handleCreateRoom}
                 />
-            ) : (
-                <Card>
-                    <CardContent className="p-0">
-                        <RoomsTable
-                            rooms={rooms}
-                            onEdit={setSelectedRoom}
-                            onDelete={setRoomToDelete}
-                        />
-                    </CardContent>
-                </Card>
-            )}
 
-            <CreateRoomDialog
-                open={isDialogOpen}
-                onOpenChange={setIsDialogOpen}
-                onSubmit={handleCreateRoom}
-            />
+                <EditRoomDialog
+                    room={selectedRoom}
+                    onOpenChange={() => setSelectedRoom(null)}
+                    onSubmit={handleUpdateRoom}
+                />
 
-            <EditRoomDialog
-                room={selectedRoom}
-                onOpenChange={() => setSelectedRoom(null)}
-                onSubmit={handleUpdateRoom}
-            />
-
-            <ConfirmDialog
-                open={roomToDelete !== null}
-                onOpenChange={() => setRoomToDelete(null)}
-                title="Eliminar sala"
-                description={`¿Seguro que deseas eliminar la sala "${roomToDelete?.name}"?`}
-                confirmText="Eliminar"
-                cancelText="Cancelar"
-                onConfirm={() => handleDeleteRoom(roomToDelete!)}
-            />
+                <ConfirmDialog
+                    open={roomToDelete !== null}
+                    onOpenChange={() => setRoomToDelete(null)}
+                    title="Eliminar sala"
+                    description={`¿Seguro que deseas eliminar la sala "${roomToDelete?.name}"?`}
+                    confirmText="Eliminar"
+                    cancelText="Cancelar"
+                    onConfirm={() => handleDeleteRoom(roomToDelete!)}
+                />
+            </Section>
         </>
     );
 }
