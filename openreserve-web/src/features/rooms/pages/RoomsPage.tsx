@@ -97,29 +97,29 @@ function RoomsPage() {
                         </CardContent>
                     </Card>
                 )}
-
-                <CreateRoomDialog
-                    open={isDialogOpen}
-                    onOpenChange={setIsDialogOpen}
-                    onSubmit={handleCreateRoom}
-                />
-
-                <EditRoomDialog
-                    room={selectedRoom}
-                    onOpenChange={() => setSelectedRoom(null)}
-                    onSubmit={handleUpdateRoom}
-                />
-
-                <ConfirmDialog
-                    open={roomToDelete !== null}
-                    onOpenChange={() => setRoomToDelete(null)}
-                    title="Eliminar sala"
-                    description={`¿Seguro que deseas eliminar la sala "${roomToDelete?.name}"?`}
-                    confirmText="Eliminar"
-                    cancelText="Cancelar"
-                    onConfirm={() => handleDeleteRoom(roomToDelete!)}
-                />
             </Section>
+
+            <CreateRoomDialog
+                open={isDialogOpen}
+                onOpenChange={setIsDialogOpen}
+                onSubmit={handleCreateRoom}
+            />
+
+            <EditRoomDialog
+                room={selectedRoom}
+                onOpenChange={() => setSelectedRoom(null)}
+                onSubmit={handleUpdateRoom}
+            />
+
+            <ConfirmDialog
+                open={roomToDelete !== null}
+                onOpenChange={() => setRoomToDelete(null)}
+                title="Eliminar sala"
+                description={`¿Seguro que deseas eliminar la sala "${roomToDelete?.name}"?`}
+                confirmText="Eliminar"
+                cancelText="Cancelar"
+                onConfirm={() => handleDeleteRoom(roomToDelete!)}
+            />
         </>
     );
 }

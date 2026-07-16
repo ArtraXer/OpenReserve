@@ -15,5 +15,7 @@ export const endpoints = {
 
     reservations: {
         getAll: '/reservations',
-    }
+        create: '/reservations',
+        update: (id: string) => `/reservations/${id}`,
+    },
 } as const;

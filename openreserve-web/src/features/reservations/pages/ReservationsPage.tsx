@@ -1,15 +1,34 @@
+import { useState } from 'react';
+import { toast } from 'sonner';
+
 import Loader from '@/components/common/Loader';
 import EmptyState from '@/components/common/EmptyState';
 import PageHeader from '@/components/common/PageHeader';
 import Section from '@/components/common/Section';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
 import useReservations from '@/features/reservations/hooks/useReservations';
 import ReservationsTable from '@/features/reservations/components/ReservationsTable';
+import CreateReservationDialog from '@/features/reservations/components/CreateReservationDialog';
+import type { ReservationFormData } from '@/features/reservations/validators/reservation.validator';
 
 
 function ReservationsPage() {
-    const { reservations, isLoading } = useReservations();
+    const { reservations, isLoading, createReservation } = useReservations();
+    const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
+
+    const handleCreateReservation = async (data: ReservationFormData) => {
+        try {
+            await createReservation(data);
+            toast.success('Reserva creada correctamente.');
+            setIsDialogOpen(false);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+        }
+    }
 
     if (isLoading) {
         return <Loader />;
@@ -20,6 +39,13 @@ function ReservationsPage() {
             <PageHeader
                 title="Reservas"
                 description="Gestiona las reservas del sistema."
+                actions={
+                    <Button
+                        onClick={() => setIsDialogOpen(true)}
+                    >
+                        Nueva reserva
+                    </Button>
+                }
             />
 
             <Section title="Listado de reservas">
@@ -36,6 +62,12 @@ function ReservationsPage() {
                     </Card>
                 )}
             </Section>
+
+            <CreateReservationDialog
+                open={isDialogOpen}
+                onOpenChange={setIsDialogOpen}
+                onSubmit={handleCreateReservation}
+            />
         </>
     );
 };

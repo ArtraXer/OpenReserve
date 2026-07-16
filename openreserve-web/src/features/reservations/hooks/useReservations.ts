@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import ReservationService from '@/features/reservations/services/reservation.service';
 import type { Reservation } from '@/types/domain/reservation';
+import type { CreateReservationRequest } from '@/features/reservations/types/create-reservation-request';
 
 const useReservations = () => {
     const [reservations, setReservations] = useState<Reservation[]>([]);
@@ -22,10 +23,16 @@ const useReservations = () => {
         }
     };
 
+    const createReservation = async (data: CreateReservationRequest) => {
+        await ReservationService.create(data);
+        await loadReservations();
+    };
+
     return {
         reservations,
         isLoading,
         loadReservations,
+        createReservation,
     };
 }
 
