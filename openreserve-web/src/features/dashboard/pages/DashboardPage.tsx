@@ -1,5 +1,5 @@
 import StatCard from '@/components/common/StatCard';
-import PageHeader from '../components/common/PageHeader';
+import PageHeader from '@/components/common/PageHeader';
 import { Building2, CalendarDays } from 'lucide-react';
 import Section from '@/components/common/Section';
 

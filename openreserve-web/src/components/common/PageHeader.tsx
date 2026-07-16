@@ -1,11 +1,12 @@
 interface PageHeaderProps {
     title: string;
     description?: string;
+    actions?: React.ReactNode;
 }
 
-function PageHeader({ title, description }: PageHeaderProps) {
+function PageHeader({ title, description, actions }: PageHeaderProps) {
     return (
-        <div className="mb-8">
+        <div className="mb-8 flex items-start justify-between">
             <h1 className="text-3xl font-bold tracking-tight">
                 {title}
             </h1>
@@ -15,6 +16,8 @@ function PageHeader({ title, description }: PageHeaderProps) {
                     {description}
                 </p>
             )}
+
+            {actions}
         </div>
     );
 }

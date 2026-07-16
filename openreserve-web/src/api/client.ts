@@ -9,11 +9,11 @@ const client = axios.create({
     timeout: 10000,
 });
 
-/*apiClient.interceptors.response.use(
+client.interceptors.response.use(
     (response) => response,
     (error) => {
-        throw error;
+        throw new Error(error.response.data.message);
     }
-);*/
+);
 
 export default client;

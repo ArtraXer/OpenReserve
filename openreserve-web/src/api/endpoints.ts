@@ -7,8 +7,10 @@ export const endpoints = {
     },
 
     rooms: {
-        list: '/rooms',
+        getAll: '/rooms',
         create: '/rooms',
+        update: (id: string) => `/rooms/${id}`,
+        delete: (id: string) => `/rooms/${id}`,
     },
 
     reservations: {

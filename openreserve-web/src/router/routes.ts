@@ -9,6 +9,5 @@ export const routes = {
     reservations: {
         reservations: '/reservations',
     },
-    home: '/',
     dashboard: '/dashboard',
 } as const;

@@ -14,7 +14,9 @@ import { env } from './config/env.js';
 
 const app = express();
 
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
 app.use(cors({
   origin: env.corsOrigin,
   credentials: true,

@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router-dom';
 
 import PasswordField from './PasswordField';
 import AuthCard from './AuthCard';
-import { useLoginForm } from '@/hooks/useLoginForm';
-import { useAuth } from '@/hooks/useAuth';
-import type { LoginFormData } from '@/validators/auth/login.validator';
+import { useLoginForm } from '@/features/auth/hooks/useLoginForm';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import type { LoginFormData } from '@/features/auth/validators/login.validator';
 import { routes } from '@/router/routes';
 
 function LoginForm() {
