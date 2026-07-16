@@ -14,6 +14,6 @@ export const endpoints = {
     },
 
     reservations: {
-        list: '/reservations',
+        getAll: '/reservations',
     }
 } as const;

@@ -17,6 +17,7 @@ export default tseslint.config(
             'vitest.config.ts',
             'vitest.setup.ts',
             'prisma.config.ts',
+            'prisma/seed.ts',
           ],
         },
         tsconfigRootDir: process.cwd(),
