@@ -1,9 +1,9 @@
 export function formatTime(date: Date): string {
-    return date.toLocaleDateString('es-ES', {
+    return new Intl.DateTimeFormat('es-ES', {
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
-    });
+    }).format(date);
 }
 
 export function stripTime(date: Date): Date {
@@ -19,6 +19,10 @@ export function formatDateTime(date: string | Date): string {
         dateStyle: 'short',
         timeStyle: 'short',
     }).format(new Date(date));
+}
+
+export function formatTimeRange(startTime: Date, endTime: Date): string {
+    return `${formatTime(startTime)} - ${formatTime(endTime)}`;
 }
 
 export function combineDateTime(date: Date, time: string): Date {

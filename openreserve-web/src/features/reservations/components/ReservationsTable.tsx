@@ -1,7 +1,7 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 import { type Reservation } from '@/types/domain/reservation';
-import { formatDateTime } from '@/lib/date';
+import { stripTime, formatTimeRange } from '@/lib/date';
 import ReservationStatusBadge from '@/features/reservations/components/ReservationStatusBadge';
 import ReservationActions from '@/features/reservations/components/ReservationActions';
 
@@ -19,8 +19,8 @@ function ReservationsTable({ reservations, onCancel, onEdit, onConfirm }: Reserv
                 <TableRow>
                     <TableHead>Sala</TableHead>
                     <TableHead>Usuario</TableHead>
-                    <TableHead>Fecha de inicio</TableHead>
-                    <TableHead>Fecha de fin</TableHead>
+                    <TableHead>Fecha</TableHead>
+                    <TableHead>Horario</TableHead>
                     <TableHead>Estado</TableHead>
                     <TableHead className="w-[120px]">Acciones</TableHead>
                 </TableRow>
@@ -31,8 +31,8 @@ function ReservationsTable({ reservations, onCancel, onEdit, onConfirm }: Reserv
                     <TableRow key={reservation.id}>
                         <TableCell>{reservation.room.name}</TableCell>
                         <TableCell>{reservation.user.name}</TableCell>
-                        <TableCell>{formatDateTime(reservation.startTime)}</TableCell>
-                        <TableCell>{formatDateTime(reservation.endTime)}</TableCell>
+                        <TableCell>{stripTime(reservation.startTime).toLocaleDateString('es-ES')}</TableCell>
+                        <TableCell>{formatTimeRange(reservation.startTime, reservation.endTime)}</TableCell>
                         <TableCell><ReservationStatusBadge status={reservation.status} /></TableCell>
                         <TableCell>
                             <ReservationActions
