@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 
 import type { Room } from '@/types/domain/room';
 
+import { useAuth } from '@/features/auth/hooks/useAuth';
 import useRooms from '@/features/rooms/hooks/useRooms';
 import CreateRoomDialog from '@/features/rooms/components/CreateRoomDialog';
 import type { RoomFormData } from '@/features/rooms/validators/room.validator';
@@ -17,11 +18,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Section from '@/components/common/Section';
 
+
 function RoomsPage() {
     const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
     const [roomToDelete, setRoomToDelete] = useState<Room | null>(null);
+    const { isAdmin } = useAuth();
 
     const handleCreateRoom = async (data: RoomFormData) => {
         try {
@@ -75,14 +78,15 @@ function RoomsPage() {
                 title="Salas"
                 description="Gestiona las salas disponibles."
                 actions={
-                    <Button
-                        onClick={() => {
-                            setIsDialogOpen(true)
-                        }}
-                    >
-                        Nueva sala
-                    </Button>
-                }
+                    isAdmin && (
+                        <Button
+                            onClick={() => {
+                                setIsDialogOpen(true)
+                            }}
+                        >
+                            Nueva sala
+                        </Button>
+                    )}
             />
 
             <Section title="Listado de salas">
