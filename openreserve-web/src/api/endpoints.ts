@@ -14,6 +14,10 @@ export const endpoints = {
     },
 
     reservations: {
-        list: '/reservations',
-    }
+        getAll: '/reservations',
+        create: '/reservations',
+        update: (id: string) => `/reservations/${id}`,
+        cancel: (id: string) => `/reservations/${id}/cancel`,
+        confirm: (id: string) => `/reservations/${id}/confirm`,
+    },
 } as const;

@@ -21,6 +21,12 @@ function RoomForm({ onSubmit, defaultValues, submitLabel = "Crear sala", }: Room
                 {...form.register("name")}
             />
 
+            {form.formState.errors.name && (
+                <p className="text-red-500 text-sm">
+                    {form.formState.errors.name.message}
+                </p>
+            )}
+
             <Input
                 type="number"
                 placeholder="Capacidad"
@@ -29,10 +35,22 @@ function RoomForm({ onSubmit, defaultValues, submitLabel = "Crear sala", }: Room
                 })}
             />
 
+            {form.formState.errors.capacity && (
+                <p className="text-red-500 text-sm">
+                    {form.formState.errors.capacity.message}
+                </p>
+            )}
+
             <Input
                 placeholder="Ubicación"
                 {...form.register("location")}
             />
+
+            {form.formState.errors.location && (
+                <p className="text-red-500 text-sm">
+                    {form.formState.errors.location.message}
+                </p>
+            )}
 
             <Button
                 type="submit"

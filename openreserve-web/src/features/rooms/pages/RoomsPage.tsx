@@ -15,6 +15,7 @@ import PageHeader from '@/components/common/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
+import Section from '@/components/common/Section';
 
 function RoomsPage() {
     const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();
@@ -31,6 +32,8 @@ function RoomsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
     }
 
@@ -43,8 +46,9 @@ function RoomsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
-        setSelectedRoom(null);
     }
 
     const handleDeleteRoom = async (room: Room) => {
@@ -56,6 +60,8 @@ function RoomsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
     }
 
@@ -79,22 +85,24 @@ function RoomsPage() {
                 }
             />
 
-            {rooms.length === 0 ? (
-                <EmptyState
-                    title="No hay salas"
-                    description="No se han encontrado salas"
-                />
-            ) : (
-                <Card>
-                    <CardContent className="p-0">
-                        <RoomsTable
-                            rooms={rooms}
-                            onEdit={setSelectedRoom}
-                            onDelete={setRoomToDelete}
-                        />
-                    </CardContent>
-                </Card>
-            )}
+            <Section title="Listado de salas">
+                {rooms.length === 0 ? (
+                    <EmptyState
+                        title="No hay salas"
+                        description="No se han encontrado salas"
+                    />
+                ) : (
+                    <Card>
+                        <CardContent className="p-0">
+                            <RoomsTable
+                                rooms={rooms}
+                                onEdit={setSelectedRoom}
+                                onDelete={setRoomToDelete}
+                            />
+                        </CardContent>
+                    </Card>
+                )}
+            </Section>
 
             <CreateRoomDialog
                 open={isDialogOpen}

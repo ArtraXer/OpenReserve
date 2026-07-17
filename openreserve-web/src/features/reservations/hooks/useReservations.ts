@@ -1,0 +1,57 @@
+import { useEffect, useState } from 'react';
+
+import ReservationService from '@/features/reservations/services/reservation.service';
+import type { Reservation } from '@/types/domain/reservation';
+import type { CreateReservationRequest, UpdateReservationRequest } from '@/features/reservations/types/create-reservation-request';
+
+const useReservations = () => {
+    const [reservations, setReservations] = useState<Reservation[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+
+    useEffect(() => {
+        loadReservations();
+    }, []);
+
+    const loadReservations = async () => {
+        setIsLoading(true);
+
+        try {
+            const response = await ReservationService.getAll();
+            setReservations(response.data);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const createReservation = async (data: CreateReservationRequest) => {
+        await ReservationService.create(data);
+        await loadReservations();
+    };
+
+    const updateReservation = async (id: string, data: UpdateReservationRequest) => {
+        await ReservationService.update(id, data);
+        await loadReservations();
+    };
+
+    const cancelReservation = async (id: string) => {
+        await ReservationService.cancel(id);
+        await loadReservations();
+    };
+
+    const confirmReservation = async (id: string) => {
+        await ReservationService.confirm(id);
+        await loadReservations();
+    };
+
+    return {
+        reservations,
+        isLoading,
+        loadReservations,
+        createReservation,
+        updateReservation,
+        cancelReservation,
+        confirmReservation,
+    };
+}
+
+export default useReservations;

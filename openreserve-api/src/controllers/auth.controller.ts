@@ -1,7 +1,6 @@
 import type { Request, Response } from 'express';
 
 import authService from '../services/auth.service.js';
-import { env } from '../config/env.js';
 
 class AuthController {
   async register(req: Request, res: Response): Promise<void> {
@@ -33,7 +32,7 @@ class AuthController {
     });
   }
 
-  async logout(req: Request, res: Response): Promise<void> {
+  logout(req: Request, res: Response): void {
     res.clearCookie("access_token", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

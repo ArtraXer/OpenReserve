@@ -1,4 +1,4 @@
-import type { Reservation } from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 
 export interface CreateReservationData {
     userId: string;
@@ -9,4 +9,15 @@ export interface CreateReservationData {
 
 export type UpdateReservationData = Partial<Omit<CreateReservationData, 'userId'>>;
 
-export type SafeReservation = Reservation;
+export type SafeReservation = Prisma.ReservationGetPayload<{
+    include: {
+        room: true,
+        user: {
+            select: {
+                id: true,
+                name: true,
+                email: true,
+            }
+        }
+    }
+}>;

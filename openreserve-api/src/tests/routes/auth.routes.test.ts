@@ -117,9 +117,12 @@ describe('Auth Routes Integration Tests', () => {
       expect(response.body).toEqual({
         success: true,
         message: 'Inicio de sesión exitoso.',
-        data: mockLoginResponse,
+        data: {
+          user: mockLoginResponse.user,
+        },
       });
       expect(authService.login).toHaveBeenCalledWith(loginData);
+      expect(response.headers["set-cookie"]).toBeDefined();
     });
 
     it('should return 400 when login request body is invalid', async () => {
