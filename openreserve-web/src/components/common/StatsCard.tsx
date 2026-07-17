@@ -8,7 +8,7 @@ interface StatCardProps {
     icon: LucideIcon;
 }
 
-function StatCard({ title, value, icon: Icon }: StatCardProps) {
+function StatsCard({ title, value, icon: Icon }: StatCardProps) {
     return (
         <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -28,4 +28,4 @@ function StatCard({ title, value, icon: Icon }: StatCardProps) {
     );
 }
 
-export default StatCard;
+export default StatsCard;
