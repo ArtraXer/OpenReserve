@@ -12,11 +12,16 @@ import useReservations from '@/features/reservations/hooks/useReservations';
 import ReservationsTable from '@/features/reservations/components/ReservationsTable';
 import CreateReservationDialog from '@/features/reservations/components/CreateReservationDialog';
 import type { ReservationFormData } from '@/features/reservations/validators/reservation.validator';
+import type { Reservation } from '@/types/domain/reservation';
+import EditReservationDialog from '../components/EditReservationDialog';
+import ConfirmDialog from '@/components/common/ConfirmDialog';
 
 
 function ReservationsPage() {
-    const { reservations, isLoading, createReservation } = useReservations();
+    const { reservations, isLoading, createReservation, updateReservation, cancelReservation } = useReservations();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
+    const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
+    const [reservationToCancel, setReservationToCancel] = useState<Reservation | null>(null);
 
     const handleCreateReservation = async (data: ReservationFormData) => {
         try {
@@ -27,8 +32,39 @@ function ReservationsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
     }
+
+    const handleUpdateReservation = async (data: ReservationFormData) => {
+        try {
+            await updateReservation(selectedReservation!.id, data);
+            toast.success('Reserva actualizada correctamente.');
+            setSelectedReservation(null);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
+        }
+    };
+
+    const handleCancelReservation = async (reservation: Reservation) => {
+        try {
+            await cancelReservation(reservation.id);
+            toast.success('Reserva cancelada correctamente.');
+            setReservationToCancel(null);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
+        }
+    };
+
 
     if (isLoading) {
         return <Loader />;
@@ -57,7 +93,11 @@ function ReservationsPage() {
                 ) : (
                     <Card>
                         <CardContent className="p-0">
-                            <ReservationsTable reservations={reservations} />
+                            <ReservationsTable
+                                reservations={reservations}
+                                onEdit={setSelectedReservation}
+                                onCancel={setReservationToCancel}
+                            />
                         </CardContent>
                     </Card>
                 )}
@@ -67,6 +107,22 @@ function ReservationsPage() {
                 open={isDialogOpen}
                 onOpenChange={setIsDialogOpen}
                 onSubmit={handleCreateReservation}
+            />
+
+            <EditReservationDialog
+                reservation={selectedReservation}
+                onOpenChange={() => setSelectedReservation(null)}
+                onSubmit={handleUpdateReservation}
+            />
+
+            <ConfirmDialog
+                open={reservationToCancel !== null}
+                onOpenChange={() => setReservationToCancel(null)}
+                title="Cancelar reserva"
+                description={`¿Seguro que deseas cancelar la reserva?`}
+                confirmText="Anular"
+                cancelText="Cancelar"
+                onConfirm={() => handleCancelReservation(reservationToCancel!)}
             />
         </>
     );

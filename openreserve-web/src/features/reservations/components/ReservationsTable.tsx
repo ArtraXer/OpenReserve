@@ -1,13 +1,17 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
-import { getReservationStatusLabel, type Reservation } from '@/types/domain/reservation';
+import { type Reservation } from '@/types/domain/reservation';
 import { formatDateTime } from '@/lib/date';
+import ReservationStatusBadge from '@/features/reservations/components/ReservationStatusBadge';
+import ReservationActions from '@/features/reservations/components/ReservationActions';
 
 interface ReservationsTableProps {
     reservations: Reservation[];
+    onEdit: (reservation: Reservation) => void;
+    onCancel: (reservation: Reservation) => void;
 }
 
-function ReservationsTable({ reservations }: ReservationsTableProps) {
+function ReservationsTable({ reservations, onCancel, onEdit }: ReservationsTableProps) {
     return (
         <Table>
             <TableHeader>
@@ -17,6 +21,7 @@ function ReservationsTable({ reservations }: ReservationsTableProps) {
                     <TableHead>Fecha de inicio</TableHead>
                     <TableHead>Fecha de fin</TableHead>
                     <TableHead>Estado</TableHead>
+                    <TableHead className="w-[120px]">Acciones</TableHead>
                 </TableRow>
             </TableHeader>
 
@@ -27,7 +32,14 @@ function ReservationsTable({ reservations }: ReservationsTableProps) {
                         <TableCell>{reservation.user.name}</TableCell>
                         <TableCell>{formatDateTime(reservation.startTime)}</TableCell>
                         <TableCell>{formatDateTime(reservation.endTime)}</TableCell>
-                        <TableCell>{getReservationStatusLabel(reservation.status)}</TableCell>
+                        <TableCell><ReservationStatusBadge status={reservation.status} /></TableCell>
+                        <TableCell>
+                            <ReservationActions
+                                reservation={reservation}
+                                onEdit={() => onEdit(reservation)}
+                                onCancel={() => onCancel(reservation)}
+                            />
+                        </TableCell>
                     </TableRow>
                 ))}
             </TableBody>

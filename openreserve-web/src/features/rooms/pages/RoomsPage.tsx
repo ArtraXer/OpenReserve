@@ -32,6 +32,8 @@ function RoomsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
     }
 
@@ -44,8 +46,9 @@ function RoomsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
-        setSelectedRoom(null);
     }
 
     const handleDeleteRoom = async (room: Room) => {
@@ -57,6 +60,8 @@ function RoomsPage() {
             if (error instanceof Error) {
                 toast.error(error.message);
             }
+
+            throw error;
         }
     }
 

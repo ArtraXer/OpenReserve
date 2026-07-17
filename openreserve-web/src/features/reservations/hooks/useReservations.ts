@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import ReservationService from '@/features/reservations/services/reservation.service';
 import type { Reservation } from '@/types/domain/reservation';
-import type { CreateReservationRequest } from '@/features/reservations/types/create-reservation-request';
+import type { CreateReservationRequest, UpdateReservationRequest } from '@/features/reservations/types/create-reservation-request';
 
 const useReservations = () => {
     const [reservations, setReservations] = useState<Reservation[]>([]);
@@ -28,11 +28,29 @@ const useReservations = () => {
         await loadReservations();
     };
 
+    const updateReservation = async (id: string, data: UpdateReservationRequest) => {
+        await ReservationService.update(id, data);
+        await loadReservations();
+    };
+
+    const cancelReservation = async (id: string) => {
+        await ReservationService.cancel(id);
+        await loadReservations();
+    };
+
+    const confirmReservation = async (id: string) => {
+        await ReservationService.confirm(id);
+        await loadReservations();
+    };
+
     return {
         reservations,
         isLoading,
         loadReservations,
         createReservation,
+        updateReservation,
+        cancelReservation,
+        confirmReservation,
     };
 }
 

@@ -1,16 +1,21 @@
 import type { Room } from '@/types/domain/room';
 import type { User } from '@/types/domain/user';
 
-export type ReservationStatus =
-    'PENDING' | 'CONFIRMED' | 'CANCELLED';
+export const ReservationStatus = {
+    PENDING: 'PENDING',
+    CONFIRMED: 'CONFIRMED',
+    CANCELLED: 'CANCELLED',
+} as const;
+
+export type ReservationStatus = typeof ReservationStatus[keyof typeof ReservationStatus];
 
 export function getReservationStatusLabel(status: ReservationStatus): string {
     switch (status) {
-        case 'PENDING':
+        case ReservationStatus.PENDING:
             return 'Pendiente';
-        case 'CONFIRMED':
+        case ReservationStatus.CONFIRMED:
             return 'Confirmada';
-        case 'CANCELLED':
+        case ReservationStatus.CANCELLED:
             return 'Cancelada';
     }
 }
