@@ -9,9 +9,10 @@ interface ReservationsTableProps {
     reservations: Reservation[];
     onEdit: (reservation: Reservation) => void;
     onCancel: (reservation: Reservation) => void;
+    onConfirm: (reservation: Reservation) => void;
 }
 
-function ReservationsTable({ reservations, onCancel, onEdit }: ReservationsTableProps) {
+function ReservationsTable({ reservations, onCancel, onEdit, onConfirm }: ReservationsTableProps) {
     return (
         <Table>
             <TableHeader>
@@ -38,6 +39,7 @@ function ReservationsTable({ reservations, onCancel, onEdit }: ReservationsTable
                                 reservation={reservation}
                                 onEdit={() => onEdit(reservation)}
                                 onCancel={() => onCancel(reservation)}
+                                onConfirm={() => onConfirm(reservation)}
                             />
                         </TableCell>
                     </TableRow>

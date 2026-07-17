@@ -1,8 +1,6 @@
-import { Pencil, Trash2 } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { Room } from "@/types/domain/room";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import type { Room } from '@/types/domain/room';
+import RoomActions from '@/features/rooms/components/RoomActions';
 
 interface RoomsTableProps {
     rooms: Room[];
@@ -29,22 +27,11 @@ function RoomsTable({ rooms, onEdit, onDelete }: RoomsTableProps) {
                         <TableCell>{room.capacity}</TableCell>
                         <TableCell>{room.location}</TableCell>
                         <TableCell>
-                            <div className="flex gap-2">
-                                <Button
-                                    size="icon"
-                                    variant="outline"
-                                    onClick={() => onEdit(room)}
-                                >
-                                    <Pencil className="w-4 h-4" />
-                                </Button>
-                                <Button
-                                    size="icon"
-                                    variant="destructive"
-                                    onClick={() => onDelete(room)}
-                                >
-                                    <Trash2 className="w-4 h-4" />
-                                </Button>
-                            </div>
+                            <RoomActions
+                                room={room}
+                                onEdit={() => onEdit(room)}
+                                onDelete={() => onDelete(room)}
+                            />
                         </TableCell>
                     </TableRow>
                 ))}

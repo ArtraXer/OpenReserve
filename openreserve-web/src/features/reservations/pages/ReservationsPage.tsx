@@ -18,10 +18,11 @@ import ConfirmDialog from '@/components/common/ConfirmDialog';
 
 
 function ReservationsPage() {
-    const { reservations, isLoading, createReservation, updateReservation, cancelReservation } = useReservations();
+    const { reservations, isLoading, createReservation, updateReservation, cancelReservation, confirmReservation } = useReservations();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
     const [reservationToCancel, setReservationToCancel] = useState<Reservation | null>(null);
+    const [reservationToConfirm, setReservationToConfirm] = useState<Reservation | null>(null);
 
     const handleCreateReservation = async (data: ReservationFormData) => {
         try {
@@ -65,6 +66,20 @@ function ReservationsPage() {
         }
     };
 
+    const handleConfirmReservation = async (reservation: Reservation) => {
+        try {
+            await confirmReservation(reservation.id);
+            toast.success('Reserva confirmada correctamente.');
+            setReservationToConfirm(null);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
+        }
+    };
+
 
     if (isLoading) {
         return <Loader />;
@@ -97,6 +112,7 @@ function ReservationsPage() {
                                 reservations={reservations}
                                 onEdit={setSelectedReservation}
                                 onCancel={setReservationToCancel}
+                                onConfirm={setReservationToConfirm}
                             />
                         </CardContent>
                     </Card>
@@ -123,6 +139,16 @@ function ReservationsPage() {
                 confirmText="Anular"
                 cancelText="Cancelar"
                 onConfirm={() => handleCancelReservation(reservationToCancel!)}
+            />
+
+            <ConfirmDialog
+                open={reservationToConfirm !== null}
+                onOpenChange={() => setReservationToConfirm(null)}
+                title="Confirmar reserva"
+                description={`¿Seguro que deseas confirmar la reserva?`}
+                confirmText="Confirmar"
+                cancelText="Cancelar"
+                onConfirm={() => handleConfirmReservation(reservationToConfirm!)}
             />
         </>
     );
