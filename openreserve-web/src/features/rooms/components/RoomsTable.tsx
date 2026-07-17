@@ -1,6 +1,9 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
 import type { Room } from '@/types/domain/room';
+
 import RoomActions from '@/features/rooms/components/RoomActions';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 interface RoomsTableProps {
     rooms: Room[];
@@ -9,6 +12,8 @@ interface RoomsTableProps {
 }
 
 function RoomsTable({ rooms, onEdit, onDelete }: RoomsTableProps) {
+    const { isAdmin } = useAuth();
+
     return (
         <Table>
             <TableHeader>
@@ -16,7 +21,10 @@ function RoomsTable({ rooms, onEdit, onDelete }: RoomsTableProps) {
                     <TableHead>Nombre</TableHead>
                     <TableHead>Capacidad</TableHead>
                     <TableHead>Ubicación</TableHead>
-                    <TableHead className="w-[120px]">Acciones</TableHead>
+
+                    {isAdmin && (
+                        <TableHead className="w-[120px]">Acciones</TableHead>
+                    )}
                 </TableRow>
             </TableHeader>
 
@@ -26,17 +34,21 @@ function RoomsTable({ rooms, onEdit, onDelete }: RoomsTableProps) {
                         <TableCell>{room.name}</TableCell>
                         <TableCell>{room.capacity}</TableCell>
                         <TableCell>{room.location}</TableCell>
-                        <TableCell>
-                            <RoomActions
-                                room={room}
-                                onEdit={() => onEdit(room)}
-                                onDelete={() => onDelete(room)}
-                            />
-                        </TableCell>
+
+                        {isAdmin && (
+                            <TableCell>
+                                <RoomActions
+                                    room={room}
+                                    onEdit={() => onEdit(room)}
+                                    onDelete={() => onDelete(room)}
+                                />
+                            </TableCell>
+                        )}
+
                     </TableRow>
                 ))}
             </TableBody>
-        </Table>
+        </Table >
     );
 }
 
