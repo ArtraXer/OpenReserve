@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
+import tippy from 'tippy.js';
+import 'tippy.js/dist/tippy.css';
 
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
@@ -11,12 +13,13 @@ import esLocale from '@fullcalendar/core/locales/es';
 import Loader from '@/components/common/Loader';
 import PageHeader from '@/components/common/PageHeader';
 
-import { ReservationStatus, type Reservation } from '@/types/domain/reservation';
+import { getReservationStatusLabel, ReservationStatus, type Reservation } from '@/types/domain/reservation';
 
 import EditReservationDialog from '@/features/reservations/components/EditReservationDialog';
 import type { ReservationFormData } from '@/features/reservations/validators/reservation.validator';
 import useReservations from '@/features/reservations/hooks/useReservations';
 import { Card, CardContent } from '@/components/ui/card';
+import { formatTime } from '@/lib/date';
 
 function ReservationCalendarPage() {
     const { reservations, isLoading, updateReservation } = useReservations();
@@ -58,8 +61,8 @@ function ReservationCalendarPage() {
         end: reservation.endTime,
 
         extendedProps: {
-            user: reservation.user.name,
-            status: reservation.status
+            user: reservation.user,
+            status: reservation.status,
         },
 
         backgroundColor:
@@ -100,6 +103,37 @@ function ReservationCalendarPage() {
                         eventTextColor="white"
                         slotMinTime="08:00"
                         slotMaxTime="22:00"
+
+                        eventDidMount={(info) => {
+                            const reservation = info.event;
+
+                            tippy(info.el, {
+                                content: `
+                                    <div style="min-width: 180px">
+                                        <div style="font-weight:600; margin-bottom: 6px; font-size:14px">
+                                            ${reservation.title}
+                                        </div>
+
+                                        <div style="font-weight:600; margin-bottom: 6px; font-size:14px">
+                                            ${reservation.extendedProps.user.name}
+                                        </div>
+
+                                        <div style="margin-bottom: 4px;">
+                                            ${formatTime(reservation.start)} - ${formatTime(reservation.end)}
+                                        </div>
+
+                                        <div>
+                                            ${getReservationStatusLabel(reservation.extendedProps.status)}
+                                        </div>
+
+                                        
+                                    <div>
+                                `,
+                                allowHTML: true,
+                                theme: "light",
+                                animation: "shift-away",
+                            });
+                        }}
                     />
                 </CardContent>
             </Card>
