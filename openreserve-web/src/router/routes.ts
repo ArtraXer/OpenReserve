@@ -8,6 +8,7 @@ export const routes = {
     },
     reservations: {
         reservations: '/reservations',
+        calendar: '/reservations/calendar',
     },
     dashboard: '/dashboard',
 } as const;

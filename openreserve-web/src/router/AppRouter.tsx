@@ -10,6 +10,7 @@ import DashboardPage from '@/features/dashboard/pages/DashboardPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import RoomsPage from '@/features/rooms/pages/RoomsPage';
 import ReservationsPage from '@/features/reservations/pages/ReservationsPage';
+import ReservationCalendarPage from '@/features/reservations/components/ReservationCalendarPage';
 
 import { routes } from '@/router/routes';
 
@@ -46,6 +47,13 @@ function AppRouter() {
                         <Route
                             path={routes.reservations.reservations}
                             element={<ReservationsPage />}
+                        />
+                    </Route>
+
+                    <Route element={<MainLayout />}>
+                        <Route
+                            path={routes.reservations.calendar}
+                            element={<ReservationCalendarPage />}
                         />
                     </Route>
                 </Route>
