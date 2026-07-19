@@ -1,9 +1,10 @@
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 import type { Reservation } from '@/types/domain/reservation';
 
 import ReservationForm from '@/features/reservations/components/ReservationForm';
 import type { ReservationFormData } from '@/features/reservations/validators/reservation.validator';
+import { CalendarDays } from 'lucide-react';
 
 interface EditReservationDialogProps {
     reservation: Reservation | null;
@@ -27,9 +28,16 @@ function EditReservationDialog({ reservation, onOpenChange, onSubmit }: EditRese
                 }
             }}
         >
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>Editar reserva</DialogTitle>
+            <DialogContent className="sm:max-w-lg">
+                <DialogHeader className="space-y-2 border-b border-gray-200 dark:border-gray-700 pb-4">
+                    <DialogTitle className="flex items-center gap-2 text-xl">
+                        <CalendarDays className="h-5 w-5 text-primary" />
+                        Editar reserva
+                    </DialogTitle>
+
+                    <DialogDescription>
+                        Actualiza la sala, fecha u hora de la reserva.
+                    </DialogDescription>
                 </DialogHeader>
 
                 <ReservationForm
@@ -40,6 +48,7 @@ function EditReservationDialog({ reservation, onOpenChange, onSubmit }: EditRese
                     }}
                     submitLabel="Guardar cambios"
                     onSubmit={handleSubmit}
+                    onCancel={() => onOpenChange(false)}
                 />
             </DialogContent>
         </Dialog >

@@ -14,6 +14,12 @@ export function stripTime(date: Date): Date {
     );
 }
 
+export function stripSeconds(date: Date): Date {
+    const d = new Date(date);
+    d.setSeconds(0, 0);
+    return d;
+}
+
 export function formatDateTime(date: string | Date): string {
     return new Intl.DateTimeFormat('es-ES', {
         dateStyle: 'short',

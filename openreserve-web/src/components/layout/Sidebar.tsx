@@ -16,6 +16,10 @@ const navigation = [
         label: "Reservas",
         href: routes.reservations.reservations
     },
+    {
+        label: "Calendario",
+        href: routes.reservations.calendar
+    }
 ];
 
 function Sidebar() {

@@ -9,11 +9,13 @@ const useReservations = () => {
     const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
-        loadReservations();
+        loadReservations(true);
     }, []);
 
-    const loadReservations = async () => {
-        setIsLoading(true);
+    const loadReservations = async (showLoader = false) => {
+        if (showLoader) {
+            setIsLoading(true);
+        }
 
         try {
             const response = await ReservationService.getAll();
