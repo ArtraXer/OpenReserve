@@ -6,8 +6,8 @@ import 'tippy.js/dist/tippy.css';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
-import interactionPlugin from '@fullcalendar/interaction';
-import type { EventClickArg } from '@fullcalendar/core/index.js';
+import interactionPlugin, { type DateClickArg } from '@fullcalendar/interaction';
+import type { EventClickArg, DateSelectArg } from '@fullcalendar/core/index.js';
 import esLocale from '@fullcalendar/core/locales/es';
 
 import Loader from '@/components/common/Loader';
@@ -20,10 +20,13 @@ import type { ReservationFormData } from '@/features/reservations/validators/res
 import useReservations from '@/features/reservations/hooks/useReservations';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatTime } from '@/lib/date';
+import CreateReservationDialog from './CreateReservationDialog';
 
 function ReservationCalendarPage() {
-    const { reservations, isLoading, updateReservation } = useReservations();
+    const { reservations, isLoading, createReservation, updateReservation } = useReservations();
     const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
+    const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+    const [defaultValues, setDefaultValues] = useState<Partial<ReservationFormData> | null>(null);
 
     if (isLoading) {
         return <Loader />;
@@ -33,6 +36,35 @@ function ReservationCalendarPage() {
         const reservation = reservations.find((r) => r.id === info.event.id);
         if (reservation) {
             setSelectedReservation(reservation);
+        }
+    };
+
+    const handleDateClick = (info: DateClickArg) => {
+        const { start, end } = getDefaultReservationTimes(info.date);
+        setDefaultValues({ startTime: start, endTime: end });
+        setIsCreateDialogOpen(true);
+    };
+
+    const handleDateSelection = (info: DateSelectArg) => {
+        setDefaultValues({ startTime: info.start, endTime: info.end });
+        setIsCreateDialogOpen(true);
+    };
+
+    const handleCreateReservation = async (data: ReservationFormData) => {
+        if (!defaultValues) {
+            return;
+        }
+
+        try {
+            await createReservation(data);
+            toast.success('Reserva creada correctamente.');
+            setIsCreateDialogOpen(false);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
         }
     };
 
@@ -75,6 +107,16 @@ function ReservationCalendarPage() {
                 "#ef4444",
 
     }));
+
+    const getDefaultReservationTimes = (date: Date) => {
+        const start = new Date(date);
+        const end = new Date(date);
+
+        start.setHours(8, 0, 0, 0);
+        end.setHours(9, 0, 0, 0);
+
+        return { start, end };
+    };
 
     return (
         <>
@@ -134,10 +176,20 @@ function ReservationCalendarPage() {
                                 animation: "shift-away",
                             });
                         }}
+
+                        dateClick={handleDateClick}
+                        selectable
+                        select={handleDateSelection}
                     />
                 </CardContent>
             </Card>
 
+            <CreateReservationDialog
+                open={isCreateDialogOpen}
+                onOpenChange={setIsCreateDialogOpen}
+                onSubmit={handleCreateReservation}
+                defaultValues={defaultValues}
+            />
 
             <EditReservationDialog
                 reservation={selectedReservation}

@@ -7,9 +7,10 @@ interface CreateReservationDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     onSubmit: (data: ReservationFormData) => Promise<void>;
+    defaultValues?: Partial<ReservationFormData>;
 }
 
-function CreateReservationDialog({ open, onOpenChange, onSubmit }: CreateReservationDialogProps) {
+function CreateReservationDialog({ open, onOpenChange, onSubmit, defaultValues }: CreateReservationDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
@@ -17,7 +18,7 @@ function CreateReservationDialog({ open, onOpenChange, onSubmit }: CreateReserva
                     <DialogTitle>Nueva reserva</DialogTitle>
                 </DialogHeader>
 
-                <ReservationForm onSubmit={onSubmit} />
+                <ReservationForm onSubmit={onSubmit} defaultValues={defaultValues} />
             </DialogContent>
         </Dialog>
     );
