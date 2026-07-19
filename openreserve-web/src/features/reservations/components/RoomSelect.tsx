@@ -13,7 +13,7 @@ function RoomSelect({ value, onChange }: RoomSelectProps) {
 
     return (
         <Select value={value} onValueChange={onChange}>
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
                 <SelectValue>
                     {selectedRoom?.name ?? "Selecciona una sala"}
                 </SelectValue>
