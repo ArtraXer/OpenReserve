@@ -48,6 +48,7 @@ function EditReservationDialog({ reservation, onOpenChange, onSubmit }: EditRese
                     }}
                     submitLabel="Guardar cambios"
                     onSubmit={handleSubmit}
+                    onCancel={() => onOpenChange(false)}
                 />
             </DialogContent>
         </Dialog >

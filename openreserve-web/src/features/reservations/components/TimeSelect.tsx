@@ -18,7 +18,7 @@ function TimeSelect({ value, onChange, placeholder = "Selecciona una hora" }: Ti
 
     return (
         <Select value={value} onValueChange={onChange}>
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
                 <SelectValue placeholder={placeholder} />
             </SelectTrigger>
 
