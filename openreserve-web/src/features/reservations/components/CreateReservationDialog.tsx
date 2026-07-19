@@ -13,7 +13,7 @@ interface CreateReservationDialogProps {
 function CreateReservationDialog({ open, onOpenChange, onSubmit, defaultValues }: CreateReservationDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-2xl">
+            <DialogContent className="sm:max-w-lg">
                 <DialogHeader className="space-y-2 border-b border-gray-200 dark:border-gray-700 pb-4">
                     <DialogTitle className="text-xl">Nueva reserva</DialogTitle>
                     <DialogDescription className="text-sm">
@@ -21,7 +21,11 @@ function CreateReservationDialog({ open, onOpenChange, onSubmit, defaultValues }
                     </DialogDescription>
                 </DialogHeader>
 
-                <ReservationForm onSubmit={onSubmit} defaultValues={defaultValues} />
+                <ReservationForm
+                    onSubmit={onSubmit}
+                    defaultValues={defaultValues}
+                    onCancel={() => onOpenChange(false)}
+                />
             </DialogContent>
         </Dialog>
     );

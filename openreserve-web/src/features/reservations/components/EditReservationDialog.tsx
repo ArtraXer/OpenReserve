@@ -28,7 +28,7 @@ function EditReservationDialog({ reservation, onOpenChange, onSubmit }: EditRese
                 }
             }}
         >
-            <DialogContent className="sm:max-w-3xl">
+            <DialogContent className="sm:max-w-lg">
                 <DialogHeader className="space-y-2 border-b border-gray-200 dark:border-gray-700 pb-4">
                     <DialogTitle className="flex items-center gap-2 text-xl">
                         <CalendarDays className="h-5 w-5 text-primary" />

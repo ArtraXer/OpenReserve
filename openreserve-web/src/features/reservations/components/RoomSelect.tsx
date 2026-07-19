@@ -13,9 +13,14 @@ function RoomSelect({ value, onChange }: RoomSelectProps) {
 
     return (
         <Select value={value} onValueChange={onChange}>
-            <SelectTrigger className="w-full">
-                <SelectValue>
-                    {selectedRoom?.name ?? "Selecciona una sala"}
+            <SelectTrigger className="w-full h-auto py-2.5">
+                <SelectValue placeholder="Selecciona una sala">
+                    {selectedRoom && (
+                        <div className="flex items-center gap-2.5 flex-1">
+                            <span className="font-medium">{selectedRoom.name}</span>
+                            <span className="ml-auto text-sm text-muted-foreground">Hasta {selectedRoom.capacity} personas</span>
+                        </div>
+                    )}
                 </SelectValue>
             </SelectTrigger>
 
