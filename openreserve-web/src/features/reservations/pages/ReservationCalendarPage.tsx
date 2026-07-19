@@ -6,7 +6,7 @@ import 'tippy.js/dist/tippy.css';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
-import interactionPlugin, { type DateClickArg } from '@fullcalendar/interaction';
+import interactionPlugin, { type DateClickArg, type EventResizeDoneArg } from '@fullcalendar/interaction';
 import type { EventClickArg, DateSelectArg, EventDropArg } from '@fullcalendar/core/index.js';
 import esLocale from '@fullcalendar/core/locales/es';
 
@@ -63,6 +63,39 @@ function ReservationCalendarPage() {
 
     const handleEventDrop = async (info: EventDropArg) => {
         const reservation = reservations.find((r) => r.id === info.event.id);
+        if (!reservation || !info.event.start || !info.event.end) {
+            info.revert();
+            return;
+        }
+
+        if (info.event.start < new Date()) {
+            toast.error("No puedes modificar reservas en fechas pasadas.");
+            info.revert();
+            return;
+        }
+
+        try {
+            await updateReservation(reservation.id, {
+                roomId: reservation.room.id,
+                startTime: info.event.start,
+                endTime: info.event.end,
+            });
+
+            toast.success('Reserva actualizada correctamente.');
+        } catch (error) {
+            info.revert();
+
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
+        }
+    };
+
+    const handleEventResize = async (info: EventResizeDoneArg) => {
+        const reservation = reservations.find((r) => r.id === info.event.id);
+
         if (!reservation || !info.event.start || !info.event.end) {
             info.revert();
             return;
@@ -178,12 +211,13 @@ function ReservationCalendarPage() {
                         locale={esLocale}
                         expandRows
                         height="auto"
-                        events={events}
-                        eventClick={handleEventClick}
                         eventBorderColor="transparent"
                         eventTextColor="white"
+                        nowIndicator
+                        scrollTime="08:00"
                         slotMinTime="08:00"
                         slotMaxTime="22:00"
+                        slotLabelInterval="00:30:00"
 
                         eventDidMount={(info) => {
                             const reservation = info.event;
@@ -216,12 +250,17 @@ function ReservationCalendarPage() {
                             });
                         }}
 
+                        events={events}
+                        eventClick={handleEventClick}
+
                         dateClick={handleDateClick}
                         selectable
                         select={handleDateSelection}
 
                         editable
                         eventDrop={handleEventDrop}
+
+                        eventResize={handleEventResize}
                     />
                 </CardContent>
             </Card>
