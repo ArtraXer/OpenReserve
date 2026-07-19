@@ -7,7 +7,7 @@ import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin, { type DateClickArg } from '@fullcalendar/interaction';
-import type { EventClickArg, DateSelectArg } from '@fullcalendar/core/index.js';
+import type { EventClickArg, DateSelectArg, EventDropArg } from '@fullcalendar/core/index.js';
 import esLocale from '@fullcalendar/core/locales/es';
 
 import Loader from '@/components/common/Loader';
@@ -20,7 +20,7 @@ import type { ReservationFormData } from '@/features/reservations/validators/res
 import useReservations from '@/features/reservations/hooks/useReservations';
 import { Card, CardContent } from '@/components/ui/card';
 import { formatTime } from '@/lib/date';
-import CreateReservationDialog from './CreateReservationDialog';
+import CreateReservationDialog from '../components/CreateReservationDialog';
 
 function ReservationCalendarPage() {
     const { reservations, isLoading, createReservation, updateReservation } = useReservations();
@@ -41,20 +41,59 @@ function ReservationCalendarPage() {
 
     const handleDateClick = (info: DateClickArg) => {
         const { start, end } = getDefaultReservationTimes(info.date);
+
+        if (start < new Date()) {
+            toast.error("No puedes crear reservas en fechas pasadas.");
+            return;
+        }
+
         setDefaultValues({ startTime: start, endTime: end });
         setIsCreateDialogOpen(true);
     };
 
     const handleDateSelection = (info: DateSelectArg) => {
+        // En la vista mensual dejamos que actúe dateClick
+        if (info.view.type === "dayGridMonth") {
+            return;
+        }
+
         setDefaultValues({ startTime: info.start, endTime: info.end });
         setIsCreateDialogOpen(true);
     };
 
-    const handleCreateReservation = async (data: ReservationFormData) => {
-        if (!defaultValues) {
+    const handleEventDrop = async (info: EventDropArg) => {
+        const reservation = reservations.find((r) => r.id === info.event.id);
+        if (!reservation || !info.event.start || !info.event.end) {
+            info.revert();
             return;
         }
 
+        if (info.event.start < new Date()) {
+            toast.error("No puedes modificar reservas en fechas pasadas.");
+            info.revert();
+            return;
+        }
+
+        try {
+            await updateReservation(reservation.id, {
+                roomId: reservation.room.id,
+                startTime: info.event.start,
+                endTime: info.event.end,
+            });
+
+            toast.success('Reserva actualizada correctamente.');
+        } catch (error) {
+            info.revert();
+
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
+        }
+    };
+
+    const handleCreateReservation = async (data: ReservationFormData) => {
         try {
             await createReservation(data);
             toast.success('Reserva creada correctamente.');
@@ -180,13 +219,22 @@ function ReservationCalendarPage() {
                         dateClick={handleDateClick}
                         selectable
                         select={handleDateSelection}
+
+                        editable
+                        eventDrop={handleEventDrop}
                     />
                 </CardContent>
             </Card>
 
             <CreateReservationDialog
                 open={isCreateDialogOpen}
-                onOpenChange={setIsCreateDialogOpen}
+                onOpenChange={(open) => {
+                    setIsCreateDialogOpen(open);
+
+                    if (!open) {
+                        setDefaultValues(null);
+                    }
+                }}
                 onSubmit={handleCreateReservation}
                 defaultValues={defaultValues}
             />

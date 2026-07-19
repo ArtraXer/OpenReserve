@@ -41,8 +41,8 @@ function ReservationForm({ onSubmit, defaultValues, submitLabel = "Reservar" }: 
             <DateTimeRangePicker
                 startTime={form.watch("startTime")}
                 endTime={form.watch("endTime")}
-                onStartTimeChange={(date) => form.setValue("startTime", date)}
-                onEndTimeChange={(date) => form.setValue("endTime", date)}
+                onStartTimeChange={(date) => form.setValue("startTime", date, { shouldValidate: true, shouldDirty: true })}
+                onEndTimeChange={(date) => form.setValue("endTime", date, { shouldValidate: true, shouldDirty: true })}
             />
 
             {form.formState.errors.startTime && (

@@ -34,7 +34,20 @@ function DateTimeRangePicker({ startTime, endTime, onStartTimeChange, onEndTimeC
             <Calendar
                 mode="single"
                 selected={selectedDate}
-                onSelect={setSelectedDate}
+                onSelect={(date) => {
+                    if (!date) return;
+
+                    setSelectedDate(date);
+
+                    if (selectedStartTime) {
+                        onStartTimeChange(combineDateTime(date, selectedStartTime));
+                    }
+
+                    if (selectedEndTime) {
+                        onEndTimeChange(combineDateTime(date, selectedEndTime));
+                    }
+                }}
+                disabled={(date) => stripTime(date) < stripTime(new Date())}
             />
 
             <div className="grid grid-cols-2 gap-4">

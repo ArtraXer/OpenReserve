@@ -10,7 +10,7 @@ import DashboardPage from '@/features/dashboard/pages/DashboardPage';
 import NotFoundPage from '@/pages/NotFoundPage';
 import RoomsPage from '@/features/rooms/pages/RoomsPage';
 import ReservationsPage from '@/features/reservations/pages/ReservationsPage';
-import ReservationCalendarPage from '@/features/reservations/components/ReservationCalendarPage';
+import ReservationCalendarPage from '@/features/reservations/pages/ReservationCalendarPage';
 
 import { routes } from '@/router/routes';
 
