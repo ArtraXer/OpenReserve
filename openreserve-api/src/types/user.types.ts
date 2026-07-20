@@ -10,9 +10,13 @@ export interface CreateUserData {
 }
 
 export type UpdateUserRoleData = {
+    authenticatedUserId: string;
+    userId: string;
     role: Role
 };
 
 export type UpdateUserStatusData = {
+    authenticatedUserId: string;
+    userId: string;
     status: UserStatus
 };

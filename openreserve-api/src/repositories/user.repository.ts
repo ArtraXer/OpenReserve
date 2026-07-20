@@ -1,5 +1,5 @@
 import prisma from '../config/prisma.js';
-import type { Prisma, User } from '@prisma/client';
+import type { Prisma, Role, User, UserStatus } from '@prisma/client';
 
 import type { CreateUserData } from '../types/user.types.js';
 
@@ -37,6 +37,20 @@ class UserRepository {
         passwordHash: data.passwordHash,
         role: data.role,
       },
+    });
+  }
+
+  async updateRole(id: string, role: Role): Promise<User> {
+    return prisma.user.update({
+      where: { id },
+      data: { role },
+    });
+  }
+
+  async updateStatus(id: string, status: UserStatus): Promise<User> {
+    return prisma.user.update({
+      where: { id },
+      data: { status },
     });
   }
 }
