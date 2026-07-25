@@ -20,4 +20,10 @@ export const endpoints = {
         cancel: (id: string) => `/reservations/${id}/cancel`,
         confirm: (id: string) => `/reservations/${id}/confirm`,
     },
+
+    users: {
+        getAll: '/users',
+        updateRole: (id: string) => `/users/${id}/role`,
+        updateStatus: (id: string) => `/users/${id}/status`,
+    },
 } as const;
