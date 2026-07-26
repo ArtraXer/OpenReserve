@@ -1,3 +1,5 @@
+import type { ReservationStatus } from "@prisma/client";
+
 export interface DashboardStats {
     rooms: number;
     reservations: number;
@@ -8,6 +10,7 @@ export interface DashboardUpcomingReservation {
     id: string;
     startTime: Date;
     endTime: Date;
+    status: ReservationStatus;
 
     room: {
         id: string;
@@ -22,7 +25,13 @@ export interface DashboardUpcomingReservation {
 
 export type ActivityType =
     | "USER_CREATED"
-    | "RESERVATION_CREATED";
+    | "USER_MODIFIED"
+    | "ROOM_CREATED"
+    | "ROOM_MODIFIED"
+    | "RESERVATION_CREATED"
+    | "RESERVATION_CANCELLED"
+    | "RESERVATION_MODIFIED"
+    | "RESERVATION_CONFIRMED";
 
 export interface DashboardActivity {
     id: string;
@@ -35,4 +44,5 @@ export interface DashboardActivity {
 export interface DashboardResponse {
     stats: DashboardStats;
     upcomingReservations: DashboardUpcomingReservation[];
+    activities: DashboardActivity[];
 }

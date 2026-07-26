@@ -30,6 +30,7 @@ class DashboardRepository {
                 id: true,
                 startTime: true,
                 endTime: true,
+                status: true,
                 room: {
                     select: {
                         id: true,
@@ -49,28 +50,65 @@ class DashboardRepository {
         });
     }
 
-    async getRecentActivity(): Promise<DashboardActivity[]> {
-        const users = await prisma.user.findMany({
-            take: 3,
-            orderBy: {
-                createdAt: "desc",
-            },
-            select: {
-                id: true,
-                name: true,
-                createdAt: true,
-            },
-        });
+    async getRecentData() {
+        const [users, rooms, reservations] = await Promise.all([
+            prisma.user.findMany({
+                take: 5,
+                orderBy: {
+                    updatedAt: 'desc',
+                },
+                select: {
+                    id: true,
+                    name: true,
+                    createdAt: true,
+                    updatedAt: true,
+                },
+            }),
 
-        const userActivities: DashboardActivity[] = users.map(user => ({
-            id: user.id,
-            type: "USER_CREATED",
-            title: "Nuevo usuario",
-            description: `${user.name} se ha registrado.`,
-            createdAt: user.createdAt,
-        }));
+            prisma.room.findMany({
+                take: 5,
+                orderBy: {
+                    updatedAt: 'desc',
+                },
+                select: {
+                    id: true,
+                    name: true,
+                    createdAt: true,
+                    updatedAt: true,
+                },
+            }),
 
-        return userActivities;
+            prisma.reservation.findMany({
+                take: 5,
+                orderBy: {
+                    updatedAt: 'desc',
+                },
+                select: {
+                    id: true,
+                    status: true,
+                    createdAt: true,
+                    updatedAt: true,
+                    room: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                    user: {
+                        select: {
+                            id: true,
+                            name: true,
+                        },
+                    },
+                },
+            }),
+        ]);
+
+        return {
+            users,
+            rooms,
+            reservations,
+        };
     }
 }
 
