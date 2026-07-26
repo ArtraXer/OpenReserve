@@ -1,27 +1,24 @@
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
+import EnumSelect from '@/components/common/EnumSelect';
 
 import { UserRole, getUserRoleLabel } from '@/types/domain/user';
 
 interface RoleFilterProps {
     value: UserRole | "ALL";
-    onValueChange: (value: UserRole | "ALL") => void;
+    onChange: (value: UserRole | "ALL") => void;
 }
 
-function RoleFilter({ value, onValueChange }: RoleFilterProps) {
+function RoleFilter(props: RoleFilterProps) {
     return (
-        <Select value={value} onValueChange={onValueChange}>
-            <SelectTrigger className="w-[180px]">
-                {value === "ALL" ? "Todos los roles" : getUserRoleLabel(value)}
-            </SelectTrigger>
-
-            <SelectContent>
-                <SelectItem value="ALL">Todos los roles</SelectItem>
-
-                <SelectItem value={UserRole.ADMIN}>{getUserRoleLabel(UserRole.ADMIN)}</SelectItem>
-
-                <SelectItem value={UserRole.USER}>{getUserRoleLabel(UserRole.USER)}</SelectItem>
-            </SelectContent>
-        </Select>
+        <EnumSelect
+            value={props.value}
+            onChange={props.onChange}
+            className="w-[180px]"
+            options={[
+                { value: "ALL", label: "Todos los roles" },
+                { value: UserRole.ADMIN, label: getUserRoleLabel(UserRole.ADMIN) },
+                { value: UserRole.USER, label: getUserRoleLabel(UserRole.USER) },
+            ]}
+        />
     )
 }
 

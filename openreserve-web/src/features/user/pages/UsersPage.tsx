@@ -85,11 +85,11 @@ function UsersPage() {
                 <div className="flex gap-2">
                     <RoleFilter
                         value={roleFilter}
-                        onValueChange={setRoleFilter}
+                        onChange={setRoleFilter}
                     />
                     <StatusFilter
                         value={statusFilter}
-                        onValueChange={setStatusFilter}
+                        onChange={setStatusFilter}
                     />
                 </div>
 
