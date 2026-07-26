@@ -11,4 +11,7 @@ export const routes = {
         calendar: '/reservations/calendar',
     },
     dashboard: '/dashboard',
+    users: {
+        users: '/users',
+    },
 } as const;

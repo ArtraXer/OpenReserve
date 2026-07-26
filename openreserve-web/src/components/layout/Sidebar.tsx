@@ -9,6 +9,10 @@ const navigation = [
         href: routes.dashboard
     },
     {
+        label: "Usuarios",
+        href: routes.users.users
+    },
+    {
         label: "Salas",
         href: routes.rooms.rooms
     },
