@@ -1,16 +1,25 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 
-function RoleFilter() {
+import { UserRole, getUserRoleLabel } from '@/types/domain/user';
+
+interface RoleFilterProps {
+    value: UserRole | "ALL";
+    onValueChange: (value: UserRole | "ALL") => void;
+}
+
+function RoleFilter({ value, onValueChange }: RoleFilterProps) {
     return (
-        <Select>
+        <Select value={value} onValueChange={onValueChange}>
             <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Rol" />
+                {value === "ALL" ? "Todos los roles" : getUserRoleLabel(value)}
             </SelectTrigger>
 
             <SelectContent>
                 <SelectItem value="ALL">Todos los roles</SelectItem>
-                <SelectItem value="ADMIN">Administrador</SelectItem>
-                <SelectItem value="USER">Usuario</SelectItem>
+
+                <SelectItem value={UserRole.ADMIN}>{getUserRoleLabel(UserRole.ADMIN)}</SelectItem>
+
+                <SelectItem value={UserRole.USER}>{getUserRoleLabel(UserRole.USER)}</SelectItem>
             </SelectContent>
         </Select>
     )

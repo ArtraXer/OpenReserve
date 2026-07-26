@@ -1,17 +1,33 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 
-function StatusFilter() {
+import { UserStatus, getUserStatusLabel } from '@/types/domain/user';
+
+interface StatusFilterProps {
+    value: UserStatus | "ALL";
+    onValueChange: (value: UserStatus | "ALL") => void;
+}
+
+function StatusFilter({ value, onValueChange }: StatusFilterProps) {
     return (
-        <Select>
+        <Select value={value} onValueChange={onValueChange}>
             <SelectTrigger className="w-[180px]">
-                <SelectValue placeholder="Estado del usuario" />
+                {value === "ALL" ? "Todos los estados" : getUserStatusLabel(value)}
             </SelectTrigger>
 
             <SelectContent>
                 <SelectItem value="ALL">Todos los usuarios</SelectItem>
-                <SelectItem value="ACTIVE">Activos</SelectItem>
-                <SelectItem value="DISABLED">Deshabilitados</SelectItem>
-                <SelectItem value="BANNED">Bloqueados</SelectItem>
+
+                <SelectItem value={UserStatus.ACTIVE}>
+                    {getUserStatusLabel(UserStatus.ACTIVE)}
+                </SelectItem>
+
+                <SelectItem value={UserStatus.DISABLED}>
+                    {getUserStatusLabel(UserStatus.DISABLED)}
+                </SelectItem>
+
+                <SelectItem value={UserStatus.BANNED}>
+                    {getUserStatusLabel(UserStatus.BANNED)}
+                </SelectItem>
             </SelectContent>
         </Select>
     )
