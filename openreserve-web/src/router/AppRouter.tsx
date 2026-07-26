@@ -11,8 +11,10 @@ import NotFoundPage from '@/pages/NotFoundPage';
 import RoomsPage from '@/features/rooms/pages/RoomsPage';
 import ReservationsPage from '@/features/reservations/pages/ReservationsPage';
 import ReservationCalendarPage from '@/features/reservations/pages/ReservationCalendarPage';
+import UsersPage from '@/features/user/pages/UsersPage';
 
 import { routes } from '@/router/routes';
+
 
 function AppRouter() {
     return (
@@ -33,6 +35,13 @@ function AppRouter() {
                         <Route
                             path={routes.dashboard}
                             element={<DashboardPage />}
+                        />
+                    </Route>
+
+                    <Route element={<MainLayout />}>
+                        <Route
+                            path={routes.users.users}
+                            element={<UsersPage />}
                         />
                     </Route>
 

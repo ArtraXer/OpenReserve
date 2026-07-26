@@ -1,13 +1,17 @@
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 
-import PasswordField from './PasswordField';
-import AuthCard from './AuthCard';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+
+import AuthCard from '@/features/auth/components/AuthCard';
+import PasswordField from '@/features/auth/components/PasswordField';
+
 import { useLoginForm } from '@/features/auth/hooks/useLoginForm';
 import { useAuth } from '@/features/auth/hooks/useAuth';
 import type { LoginFormData } from '@/features/auth/validators/login.validator';
 import { routes } from '@/router/routes';
+
 
 function LoginForm() {
     const { form } = useLoginForm();
@@ -15,8 +19,16 @@ function LoginForm() {
     const navigate = useNavigate();
 
     const handleSubmit = async (data: LoginFormData) => {
-        await login(data);
-        navigate(routes.dashboard);
+        try {
+            await login(data);
+            navigate(routes.dashboard);
+        } catch (error) {
+            if (error instanceof Error) {
+                toast.error(error.message);
+            }
+
+            throw error;
+        }
     };
 
     return (

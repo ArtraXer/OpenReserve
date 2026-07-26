@@ -1,23 +1,26 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import type { Room } from '@/types/domain/room';
-
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import useRooms from '@/features/rooms/hooks/useRooms';
-import CreateRoomDialog from '@/features/rooms/components/CreateRoomDialog';
-import type { RoomFormData } from '@/features/rooms/validators/room.validator';
-import RoomsTable from '@/features/rooms/components/RoomsTable';
-import EditRoomDialog from '@/features/rooms/components/EditRoomDialog';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 import EmptyState from '@/components/common/EmptyState';
 import Loader from '@/components/common/Loader';
 import PageHeader from '@/components/common/PageHeader';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Section from '@/components/common/Section';
 
+import type { Room } from '@/types/domain/room';
+
+import { useAuth } from '@/features/auth/hooks/useAuth';
+
+import useRooms from '@/features/rooms/hooks/useRooms';
+
+import CreateRoomDialog from '@/features/rooms/components/CreateRoomDialog';
+import RoomsTable from '@/features/rooms/components/RoomsTable';
+import EditRoomDialog from '@/features/rooms/components/EditRoomDialog';
+
+import type { RoomFormData } from '@/features/rooms/validators/room.validator';
 
 function RoomsPage() {
     const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();

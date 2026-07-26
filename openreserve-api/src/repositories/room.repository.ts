@@ -4,7 +4,6 @@ import type { Room } from '@prisma/client';
 
 import type { CreateRoomData } from '../types/room.types.js';
 
-
 class RoomRepository {
     async count(where: Prisma.RoomWhereInput): Promise<number> {
         return prisma.room.count({ where });

@@ -1,7 +1,9 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 import { type Reservation } from '@/types/domain/reservation';
+
 import { stripTime, formatTimeRange } from '@/lib/date';
+
 import ReservationStatusBadge from '@/features/reservations/components/ReservationStatusBadge';
 import ReservationActions from '@/features/reservations/components/ReservationActions';
 

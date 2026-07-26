@@ -1,10 +1,11 @@
+import { CalendarDays } from 'lucide-react';
+
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 import type { Reservation } from '@/types/domain/reservation';
 
 import ReservationForm from '@/features/reservations/components/ReservationForm';
 import type { ReservationFormData } from '@/features/reservations/validators/reservation.validator';
-import { CalendarDays } from 'lucide-react';
 
 interface EditReservationDialogProps {
     reservation: Reservation | null;

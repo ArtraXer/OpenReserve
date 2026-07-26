@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react'
 
 import { AuthContext } from '@/contexts/AuthContext';
-import { AuthService } from '@/features/auth/services/auth.service';
+
 import type { User } from '@/types/domain/user';
+
 import type { LoginRequest } from '@/features/auth/types/login-request';
+
+import { AuthService } from '@/features/auth/services/auth.service';
 
 interface Props {
     children: ReactNode;

@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { Role } from '@prisma/client'
+import { Role, UserStatus } from '@prisma/client'
 
 import UserRepository from '../repositories/user.repository.js';
 import type { LoginInput, RegisterInput } from '../validators/auth.validator.js';
@@ -32,17 +32,25 @@ class AuthService {
         return safeUser;
     };
 
-    async login(data: LoginInput): Promise<LoginResponse>  {
+    async login(data: LoginInput): Promise<LoginResponse> {
         const existingUser = await UserRepository.findByEmail(data.email);
-        
+
         if (!existingUser) {
             throw new UnauthorizedError('Credenciales inválidas.');
         }
 
         const isPasswordValid = await bcrypt.compare(data.password, existingUser.passwordHash);
 
-        if(!isPasswordValid) {
+        if (!isPasswordValid) {
             throw new UnauthorizedError('Credenciales inválidas.');
+        }
+
+        if (existingUser.status === UserStatus.DISABLED) {
+            throw new ConflictError('Tu cuenta está deshabilitada. Contacta con un administrador.');
+        }
+
+        if (existingUser.status === UserStatus.BANNED) {
+            throw new ConflictError('Tu cuenta ha sido bloqueada.');
         }
 
         const token = jwtService.generateToken(existingUser);

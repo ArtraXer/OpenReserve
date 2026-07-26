@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 
+import type { Room } from '@/types/domain/room';
+
 import RoomsService from '@/features/rooms/services/room.service';
 
-import type { Room } from '@/types/domain/room';
 import type { CreateRoomRequest, UpdateRoomRequest } from '@/features/rooms/types/create-room-request';
 
 function useRooms() {

@@ -1,4 +1,4 @@
-import { ReservationStatus, Role } from '@prisma/client';
+import { ReservationStatus, Role, UserStatus } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import prisma from '../src/config/prisma.js';
 
@@ -15,6 +15,7 @@ async function main() {
             email: "admin@openreserve.com",
             passwordHash,
             role: Role.ADMIN,
+            status: UserStatus.ACTIVE,
         },
     });
 

@@ -1,7 +1,30 @@
 import { Prisma } from '@prisma/client';
-import type { RoomFilters, ReservationFilters } from '../validators/filter.validator.js';
+import type { RoomFilters, ReservationFilters, UserFilters } from '../validators/filter.validator.js';
 
 class FilterUtils {
+
+    static buildUserFilters(filters: UserFilters): Prisma.UserWhereInput {
+        const where: Prisma.UserWhereInput = {};
+
+        if (filters.name) {
+            where.name = { contains: filters.name, mode: 'insensitive' };
+        }
+
+        if (filters.email) {
+            where.email = { contains: filters.email, mode: 'insensitive' };
+        }
+
+        if (filters.role) {
+            where.role = filters.role;
+        }
+
+        if (filters.status) {
+            where.status = filters.status;
+        }
+
+        return where;
+    }
+
     static buildRoomFilters(filters: RoomFilters): Prisma.RoomWhereInput {
         const where: Prisma.RoomWhereInput = {};
 

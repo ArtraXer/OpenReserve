@@ -1,8 +1,31 @@
 import { z } from 'zod';
-import { ReservationStatus } from '@prisma/client';
+import { ReservationStatus, Role, UserStatus } from '@prisma/client';
 
 import { paginationSchema } from './pagination.validator.js';
 import { sortingSchema } from './sorting.validator.js';
+
+export const userFiltersSchema = paginationSchema.extend({
+    name: z
+        .string()
+        .optional(),
+    email: z
+        .string()
+        .email('El correo electrónico es inválido.')
+        .optional(),
+    role: z
+        .nativeEnum(Role)
+        .optional(),
+    status: z
+        .nativeEnum(UserStatus)
+        .optional(),
+}).extend({
+    sortBy: z
+        .enum(['name', 'email', 'role', 'status', 'createdAt', 'updatedAt'])
+        .default('createdAt'),
+    order: sortingSchema.shape.order,
+});
+
+export type UserFilters = z.infer<typeof userFiltersSchema>;
 
 export const roomFiltersSchema = paginationSchema.extend({
     name: z

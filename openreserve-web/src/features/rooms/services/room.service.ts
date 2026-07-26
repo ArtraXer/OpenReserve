@@ -1,10 +1,13 @@
 import client from '@/api/client';
 
 import { endpoints } from '@/api/endpoints';
+
 import type { Room } from '@/types/domain/room';
-import type { PaginatedApiResponse } from '@/types/api/api-paginated-response';
+
 import type { CreateRoomRequest, UpdateRoomRequest } from '@/features/rooms/types/create-room-request';
+
 import type { ApiResponse } from '@/types/api/api-response';
+import type { PaginatedApiResponse } from '@/types/api/api-paginated-response';
 
 const RoomsService = {
     async getAll(): Promise<PaginatedApiResponse<Room[]>> {
