@@ -7,6 +7,7 @@ export const updateRoleSchema = z.object({
 });
 
 export type UpdateRoleInput = z.infer<typeof updateRoleSchema>;
+export type UpdateRoleBody = z.infer<typeof updateRoleSchema>;
 
 export const updateStatusSchema = z.object({
     status: z
@@ -14,3 +15,4 @@ export const updateStatusSchema = z.object({
 });
 
 export type UpdateStatusInput = z.infer<typeof updateStatusSchema>;
+export type UpdateStatusBody = z.infer<typeof updateStatusSchema>;

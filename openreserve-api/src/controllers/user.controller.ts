@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
-import type { Role, UserStatus } from '@prisma/client';
 
 import userService from '../services/user.service.js';
 import type { UserFilters } from '../validators/filter.validator.js';
+import type { UpdateRoleBody, UpdateStatusBody } from '../validators/user.validator.js';
 import type { SafeUser } from '../types/user.types.js';
 
 class UserController {
@@ -18,7 +18,7 @@ class UserController {
     }
 
     async updateRole(req: Request, res: Response) {
-        const role = req.body.role as Role;
+        const { role } = req.body as UpdateRoleBody;
         const authUser = req.user as SafeUser;
         const id = req.params.id as string;
 
@@ -32,7 +32,7 @@ class UserController {
     }
 
     async updateStatus(req: Request, res: Response) {
-        const status = req.body.status as UserStatus;
+        const { status } = req.body as UpdateStatusBody;
         const authUser = req.user as SafeUser;
         const id = req.params.id as string;
 

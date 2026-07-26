@@ -1,4 +1,4 @@
-import { Role, type User } from "@prisma/client";
+import { Role, UserStatus, type User } from "@prisma/client";
 
 export function userFactory(override: Partial<User> = {}): User {
     return {
@@ -7,6 +7,7 @@ export function userFactory(override: Partial<User> = {}): User {
         name: 'John Doe',
         passwordHash: 'hashed-password',
         role: Role.USER,
+        status: UserStatus.ACTIVE,
         createdAt: new Date(),
         updatedAt: new Date(),
 
