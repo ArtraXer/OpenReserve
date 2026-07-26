@@ -11,6 +11,7 @@ import useUserForm from '@/features/user/hooks/useUserForm';
 import type { UserFormData } from '@/features/user/validators/user.validator';
 
 import { UserRole, UserStatus, getUserRoleLabel, getUserStatusLabel, type User } from '@/types/domain/user';
+import { useAuth } from '@/features/auth/hooks/useAuth';
 
 interface UserFormProps {
     user: User | null;
@@ -28,8 +29,10 @@ function UserForm({
     onSubmit,
 }: UserFormProps) {
     const { form, handleSubmit } = useUserForm(onSubmit, defaultValues);
+    const { user: currentUser } = useAuth();
 
     const isSubmitting = form.formState.isSubmitting;
+    const isCurrentUser = user?.id === currentUser?.id;
 
     return (
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
@@ -69,6 +72,7 @@ function UserForm({
                                 <Select
                                     value={getUserRoleLabel(field.value)}
                                     onValueChange={field.onChange}
+                                    disabled={isCurrentUser}
                                 >
                                     <SelectTrigger>
                                         <SelectValue />
@@ -96,6 +100,7 @@ function UserForm({
                                 <Select
                                     value={getUserStatusLabel(field.value)}
                                     onValueChange={field.onChange}
+                                    disabled={isCurrentUser}
                                 >
                                     <SelectTrigger>
                                         <SelectValue />
@@ -117,7 +122,7 @@ function UserForm({
             <DialogFooter>
                 <Button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || isCurrentUser}
                 >
                     {isSubmitting ? (
                         <>

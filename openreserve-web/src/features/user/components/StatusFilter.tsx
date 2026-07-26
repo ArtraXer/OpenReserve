@@ -1,6 +1,6 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-function StatusFIlter() {
+function StatusFilter() {
     return (
         <Select>
             <SelectTrigger className="w-[180px]">
@@ -17,4 +17,4 @@ function StatusFIlter() {
     )
 }
 
-export default StatusFIlter;
+export default StatusFilter;

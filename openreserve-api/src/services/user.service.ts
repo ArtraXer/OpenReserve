@@ -1,4 +1,4 @@
-import { Role, UserStatus, type Prisma } from '@prisma/client';
+import { type Prisma } from '@prisma/client';
 
 import userRepository from '../repositories/user.repository.js';
 import type { PaginationResult } from '../types/pagination.types.js';
