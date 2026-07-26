@@ -1,7 +1,7 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet } from 'react-router-dom';
 
-import { useAuth } from "@/features/auth/hooks/useAuth";
-import Loader from "@/components/common/Loader";
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import Loader from '@/components/common/Loader';
 import { routes } from '@/router/routes';
 
 function GuestRoute() {

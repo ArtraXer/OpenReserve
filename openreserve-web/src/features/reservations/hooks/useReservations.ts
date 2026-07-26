@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 
-import ReservationService from '@/features/reservations/services/reservation.service';
 import type { Reservation } from '@/types/domain/reservation';
+
+import ReservationService from '@/features/reservations/services/reservation.service';
+
 import type { CreateReservationRequest, UpdateReservationRequest } from '@/features/reservations/types/create-reservation-request';
 
 const useReservations = () => {

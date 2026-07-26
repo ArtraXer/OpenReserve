@@ -1,7 +1,7 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
-import { useAuth } from "@/features/auth/hooks/useAuth";
-import { Button } from "@/components/ui/button";
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { Button } from '@/components/ui/button';
 import { routes } from '@/router/routes';
 
 function Header() {

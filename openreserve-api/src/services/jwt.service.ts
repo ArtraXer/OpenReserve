@@ -5,7 +5,6 @@ import { env } from '../config/env.js';
 import UnauthorizedError from "../errors/UnauthorizedError.js";
 import type { JwtPayload } from '../types/auth.types.js';
 
-
 class JwtService {
   generateToken(user: Pick<User, 'id' | 'role'>): string {
     return jwt.sign(

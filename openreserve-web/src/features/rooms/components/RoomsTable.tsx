@@ -3,6 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import type { Room } from '@/types/domain/room';
 
 import RoomActions from '@/features/rooms/components/RoomActions';
+
 import { useAuth } from '@/features/auth/hooks/useAuth';
 
 interface RoomsTableProps {

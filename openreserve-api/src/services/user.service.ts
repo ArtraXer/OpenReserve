@@ -9,7 +9,6 @@ import PaginationUtils from '../utils/pagination.util.js';
 import NotFoundError from '../errors/NotFoundError.js';
 import ConflictError from '../errors/ConflictError.js';
 
-
 class UserService {
     async getAll(filters: UserFilters): Promise<PaginationResult<SafeUser>> {
         const { page, limit } = filters;
