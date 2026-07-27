@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import UsersService from '@/features/user/services/user.service';
 
@@ -14,11 +14,7 @@ const useUsers = () => {
     const [isInitialLoading, setIsInitialLoading] = useState(true);
     const [filters, setFilters] = useState<UserFilters>({});
 
-    useEffect(() => {
-        loadUsers(true);
-    }, [filters]);
-
-    const loadUsers = async (showLoader = false) => {
+    const loadUsers = useCallback(async (showLoader = false) => {
         if (showLoader) {
             setIsLoading(true);
         }
@@ -31,7 +27,7 @@ const useUsers = () => {
             setIsLoading(false);
             setIsInitialLoading(false);
         }
-    };
+    }, [filters]);
 
     const updateRole = async (id: string, role: UserRole) => {
         await UsersService.updateRole(id, role);
@@ -42,6 +38,10 @@ const useUsers = () => {
         await UsersService.updateStatus(id, status);
         await loadUsers();
     };
+
+    useEffect(() => {
+        loadUsers(true);
+    }, [loadUsers]);
 
     return {
         users,

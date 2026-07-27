@@ -4,4 +4,4 @@ export interface CreateReservationRequest {
     endTime: Date;
 };
 
-export interface UpdateReservationRequest extends Partial<CreateReservationRequest> { };
+export type UpdateReservationRequest = Partial<CreateReservationRequest>;

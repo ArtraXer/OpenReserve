@@ -234,7 +234,7 @@ function ReservationCalendarPage() {
                                         </div>
 
                                         <div style="margin-bottom: 4px;">
-                                            ${formatTime(reservation.start)} - ${formatTime(reservation.end)}
+                                            ${formatTime(reservation.start!)} - ${formatTime(reservation.end!)}
                                         </div>
 
                                         <div>
@@ -275,7 +275,7 @@ function ReservationCalendarPage() {
                     }
                 }}
                 onSubmit={handleCreateReservation}
-                defaultValues={defaultValues}
+                defaultValues={defaultValues ?? undefined}
             />
 
             <EditReservationDialog

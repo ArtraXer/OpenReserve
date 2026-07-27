@@ -115,7 +115,7 @@ function RoomsPage() {
         }));
     }, [debouncedSearch, setFilters]);
 
-    if (isInitialLoading) {
+    if (isInitialLoading || !pagination) {
         return <Loader />;
     }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import type { Room } from '@/types/domain/room';
 import type { Pagination } from '@/types/api/api-pagination';
@@ -16,11 +16,7 @@ function useRooms() {
     const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
     const [filters, setFilters] = useState<RoomFilters>({});
 
-    useEffect(() => {
-        loadRooms(true);
-    }, [filters]);
-
-    const loadRooms = async (showLoader = true) => {
+    const loadRooms = useCallback(async (showLoader = true) => {
         if (showLoader) {
             setIsLoading(true);
         }
@@ -33,7 +29,7 @@ function useRooms() {
             setIsLoading(false);
             setIsInitialLoading(false);
         }
-    };
+    }, [filters]);
 
     const createRoom = async (data: CreateRoomRequest) => {
         await RoomsService.create(data);
@@ -49,6 +45,10 @@ function useRooms() {
         await RoomsService.delete(id);
         await loadRooms();
     };
+
+    useEffect(() => {
+        loadRooms(true);
+    }, [loadRooms]);
 
     return {
         rooms,

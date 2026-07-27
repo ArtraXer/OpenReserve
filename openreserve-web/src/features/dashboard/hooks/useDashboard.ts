@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 import dashboardService from '@/features/dashboard/services/dashboard.service';
 
@@ -16,11 +16,7 @@ const useDashboard = () => {
     });
     const [isLoading, setIsLoading] = useState(false);
 
-    useEffect(() => {
-        loadDashboard(true);
-    }, []);
-
-    const loadDashboard = async (showLoader = false) => {
+    const loadDashboard = useCallback(async (showLoader = false) => {
         if (showLoader) {
             setIsLoading(true);
         }
@@ -31,7 +27,11 @@ const useDashboard = () => {
         } finally {
             setIsLoading(false);
         }
-    };
+    }, []);
+
+    useEffect(() => {
+        loadDashboard(true);
+    }, [loadDashboard]);
 
     return {
         dashboard,

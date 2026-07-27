@@ -8,5 +8,5 @@ export interface UserFilters {
     page?: number;
     limit?: number;
     sortBy?: 'name' | 'email' | 'role' | 'status' | 'createdAt' | 'updatedAt';
-    sortOrder?: 'asc' | 'desc';
+    order?: 'asc' | 'desc';
 }

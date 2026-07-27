@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'openreserve-api/**'
+      - 'openreserve-web/**'
 
 jobs:
   lint-api:
@@ -34,6 +35,33 @@ jobs:
 
       - name: Generate Prisma Client
         run: npx prisma generate
+
+      - name: Run lint
+        run: npm run lint
+
+  lint-web:
+    name: Lint (openreserve-web)
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: openreserve-web
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+     
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: openreserve-web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run lint
         run: npm run lint
