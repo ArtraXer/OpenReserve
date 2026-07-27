@@ -5,13 +5,14 @@ import { endpoints } from '@/api/endpoints';
 import type { Room } from '@/types/domain/room';
 
 import type { CreateRoomRequest, UpdateRoomRequest } from '@/features/rooms/types/create-room-request';
+import type { RoomFilters } from '@/features/rooms/types/room-filters';
 
 import type { ApiResponse } from '@/types/api/api-response';
 import type { PaginatedApiResponse } from '@/types/api/api-paginated-response';
 
 const RoomsService = {
-    async getAll(): Promise<PaginatedApiResponse<Room[]>> {
-        const response = await client.get<PaginatedApiResponse<Room[]>>(endpoints.rooms.getAll);
+    async getAll(filters?: RoomFilters): Promise<PaginatedApiResponse<Room[]>> {
+        const response = await client.get<PaginatedApiResponse<Room[]>>(endpoints.rooms.getAll, { params: filters });
         return response.data;
     },
 

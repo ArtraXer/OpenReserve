@@ -1,14 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+
+import useDebounce from '@/hooks/useDebounce';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 
 import EmptyState from '@/components/common/EmptyState';
 import Loader from '@/components/common/Loader';
 import PageHeader from '@/components/common/PageHeader';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Section from '@/components/common/Section';
+import EnumSelect from '@/components/common/EnumSelect';
 
 import type { Room } from '@/types/domain/room';
 
@@ -23,11 +27,30 @@ import EditRoomDialog from '@/features/rooms/components/EditRoomDialog';
 import type { RoomFormData } from '@/features/rooms/validators/room.validator';
 
 function RoomsPage() {
-    const { rooms, isLoading, createRoom, updateRoom, deleteRoom } = useRooms();
+    const { rooms, isInitialLoading, filters, setFilters, createRoom, updateRoom, deleteRoom } = useRooms();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
     const [roomToDelete, setRoomToDelete] = useState<Room | null>(null);
+    const [search, setSearch] = useState(filters.name ?? "");
+
     const { isAdmin } = useAuth();
+
+    const debouncedSearch = useDebounce(search);
+
+    const locations = [
+        ...new Set(rooms.map((room) => room.location)),
+    ];
+
+    const locationOptions = [
+        {
+            value: "",
+            label: "Todas las ubicaciones",
+        },
+        ...locations.map((location) => ({
+            value: location,
+            label: location,
+        })),
+    ]
 
     const handleCreateRoom = async (data: RoomFormData) => {
         try {
@@ -71,7 +94,15 @@ function RoomsPage() {
         }
     }
 
-    if (isLoading) {
+    useEffect(() => {
+        setFilters(prev => ({
+            ...prev,
+            name: debouncedSearch || undefined,
+            page: 1,
+        }));
+    }, [debouncedSearch, setFilters]);
+
+    if (isInitialLoading) {
         return <Loader />;
     }
 
@@ -93,6 +124,41 @@ function RoomsPage() {
             />
 
             <Section title="Listado de salas">
+                <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <Input
+                        type="text"
+                        placeholder="Buscar sala"
+                        className='md:max-w-sm'
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
+                    <EnumSelect
+                        value={filters.location ?? ""}
+                        placeholder="Ubicación"
+                        options={locationOptions}
+                        onChange={(value) =>
+                            setFilters(prev => ({
+                                ...prev,
+                                page: 1,
+                                location: value || undefined,
+                            }))
+                        }
+                    />
+
+                    <Button
+                        variant="outline"
+                        onClick={() => {
+                            setFilters({
+                                name: "",
+                                location: "",
+                            });
+                        }}
+                    >
+                        Limpiar filtros
+                    </Button>
+                </div>
+
                 {rooms.length === 0 ? (
                     <EmptyState
                         title="No hay salas"
