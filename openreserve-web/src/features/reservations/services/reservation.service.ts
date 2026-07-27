@@ -2,6 +2,7 @@ import client from '@/api/client';
 import { endpoints } from '@/api/endpoints';
 
 import type { ApiResponse } from '@/types/api/api-response';
+import type { PaginatedApiResponse } from '@/types/api/api-paginated-response';
 import type { Reservation } from '@/types/domain/reservation'
 
 import { mapReservation } from '@/features/reservations/services/reservation.mapper';
@@ -10,8 +11,8 @@ import type { CreateReservationRequest, UpdateReservationRequest } from '@/featu
 import type { ReservationFilters } from '@/features/reservations/types/reservation-filters';
 
 const ReservationService = {
-    async getAll(filters: ReservationFilters): Promise<ApiResponse<Reservation[]>> {
-        const response = await client.get<ApiResponse<Reservation[]>>(endpoints.reservations.getAll, { params: filters });
+    async getAll(filters: ReservationFilters): Promise<PaginatedApiResponse<Reservation[]>> {
+        const response = await client.get<PaginatedApiResponse<Reservation[]>>(endpoints.reservations.getAll, { params: filters });
         return {
             ...response.data,
             data: response.data.data.map(mapReservation),

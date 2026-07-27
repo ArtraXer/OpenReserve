@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
 
 import type { Reservation } from '@/types/domain/reservation';
+import type { Pagination } from '@/types/api/api-pagination';
 
 import ReservationService from '@/features/reservations/services/reservation.service';
 
 import type { CreateReservationRequest, UpdateReservationRequest } from '@/features/reservations/types/create-reservation-request';
 import type { ReservationFilters } from '@/features/reservations/types/reservation-filters';
 
+
 const useReservations = () => {
     const [reservations, setReservations] = useState<Reservation[]>([]);
+    const [pagination, setPagination] = useState<Pagination | null>(null);
     const [isLoading, setIsLoading] = useState(false);
-    const [filters, setFilters] = useState<ReservationFilters>({
-        page: 1,
-        limit: 10,
-    });
+    const [filters, setFilters] = useState<ReservationFilters>({});
     const [isInitialLoading, setIsInitialLoading] = useState(true);
 
     useEffect(() => {
@@ -28,6 +28,7 @@ const useReservations = () => {
         try {
             const response = await ReservationService.getAll(filters);
             setReservations(response.data);
+            setPagination(response.pagination);
         } finally {
             setIsLoading(false);
             setIsInitialLoading(false);
@@ -56,6 +57,7 @@ const useReservations = () => {
 
     return {
         reservations,
+        pagination,
         isLoading,
         isInitialLoading,
         filters,

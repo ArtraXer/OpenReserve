@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 
 import type { Room } from '@/types/domain/room';
+import type { Pagination } from '@/types/api/api-pagination';
 
 import RoomsService from '@/features/rooms/services/room.service';
 
 import type { CreateRoomRequest, UpdateRoomRequest } from '@/features/rooms/types/create-room-request';
 import type { RoomFilters } from '@/features/rooms/types/room-filters';
 
+
 function useRooms() {
     const [rooms, setRooms] = useState<Room[]>([]);
+    const [pagination, setPagination] = useState<Pagination | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [isInitialLoading, setIsInitialLoading] = useState<boolean>(true);
-    const [filters, setFilters] = useState<RoomFilters>({
-        page: 1,
-        limit: 10,
-    });
+    const [filters, setFilters] = useState<RoomFilters>({});
 
     useEffect(() => {
         loadRooms(true);
@@ -28,6 +28,7 @@ function useRooms() {
         try {
             const response = await RoomsService.getAll(filters);
             setRooms(response.data);
+            setPagination(response.pagination);
         } finally {
             setIsLoading(false);
             setIsInitialLoading(false);
@@ -51,6 +52,7 @@ function useRooms() {
 
     return {
         rooms,
+        pagination,
         isLoading,
         filters,
         isInitialLoading,

@@ -13,5 +13,5 @@ export interface ReservationFilters {
     endTime?: string;
 
     sortBy?: 'status' | 'startTime' | 'endTime' | 'createdAt' | 'updatedAt';
-    sortOrder?: 'asc' | 'desc';
+    order?: 'asc' | 'desc';
 }

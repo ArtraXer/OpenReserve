@@ -5,5 +5,5 @@ export interface RoomFilters {
     page?: number;
     limit?: number;
     sortBy?: 'name' | 'capacity' | 'location' | 'createdAt' | 'updatedAt';
-    sortOrder?: 'asc' | 'desc';
+    order?: 'asc' | 'desc';
 }

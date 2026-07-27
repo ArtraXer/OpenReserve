@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const DEFAULT_PAGE = 1;
 const DEFAULT_MIN = 1;
-const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 8;
 const MAX_LIMIT = 100;
 
 export const paginationSchema = z.object({

@@ -8,6 +8,7 @@ import PageHeader from '@/components/common/PageHeader';
 import Section from '@/components/common/Section';
 import EnumSelect from '@/components/common/EnumSelect';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
+import Pagination from '@/components/common/Pagination';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -24,12 +25,23 @@ import type { ReservationFormData } from '@/features/reservations/validators/res
 
 import { getReservationStatusLabel, ReservationStatus, type Reservation } from '@/types/domain/reservation';
 
+import type { ReservationFilters } from '@/features/reservations/types/reservation-filters';
+
 function ReservationsPage() {
-    const { reservations, isInitialLoading, filters, setFilters, createReservation, updateReservation, cancelReservation, confirmReservation } = useReservations();
+    const { reservations, pagination, isInitialLoading, filters, setFilters, createReservation, updateReservation, cancelReservation, confirmReservation } = useReservations();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedReservation, setSelectedReservation] = useState<Reservation | null>(null);
     const [reservationToCancel, setReservationToCancel] = useState<Reservation | null>(null);
     const [reservationToConfirm, setReservationToConfirm] = useState<Reservation | null>(null);
+
+    const handleSort = (sortBy: NonNullable<ReservationFilters['sortBy']>) => {
+        setFilters(prev => ({
+            ...prev,
+            page: 1,
+            sortBy,
+            order: prev.sortBy === sortBy && prev.order === 'asc' ? 'desc' : 'asc',
+        }));
+    };
 
     const { isAdmin } = useAuth();
 
@@ -283,16 +295,31 @@ function ReservationsPage() {
                         description="No se han encontrado reservas."
                     />
                 ) : (
-                    <Card>
-                        <CardContent className="p-0">
-                            <ReservationsTable
-                                reservations={reservations}
-                                onEdit={setSelectedReservation}
-                                onCancel={setReservationToCancel}
-                                onConfirm={setReservationToConfirm}
-                            />
-                        </CardContent>
-                    </Card>
+                    <>
+                        <Card>
+                            <CardContent className="p-0">
+                                <ReservationsTable
+                                    reservations={reservations}
+                                    filters={filters}
+                                    onSort={handleSort}
+                                    onEdit={setSelectedReservation}
+                                    onCancel={setReservationToCancel}
+                                    onConfirm={setReservationToConfirm}
+                                />
+                            </CardContent>
+                        </Card>
+
+                        <Pagination
+                            page={pagination?.page ?? 1}
+                            totalPages={pagination?.totalPages ?? 1}
+                            onPageChange={(page) =>
+                                setFilters(prev => ({
+                                    ...prev,
+                                    page,
+                                }))
+                            }
+                        />
+                    </>
                 )}
             </Section>
 

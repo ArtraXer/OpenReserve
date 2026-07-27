@@ -26,13 +26,25 @@ import RoomsTable from '@/features/rooms/components/RoomsTable';
 import EditRoomDialog from '@/features/rooms/components/EditRoomDialog';
 
 import type { RoomFormData } from '@/features/rooms/validators/room.validator';
+import Pagination from '@/components/common/Pagination';
+
+import type { RoomFilters } from '@/features/rooms/types/room-filters';
 
 function RoomsPage() {
-    const { rooms, isInitialLoading, filters, setFilters, createRoom, updateRoom, deleteRoom } = useRooms();
+    const { rooms, pagination, isInitialLoading, filters, setFilters, createRoom, updateRoom, deleteRoom } = useRooms();
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false);
     const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
     const [roomToDelete, setRoomToDelete] = useState<Room | null>(null);
     const [search, setSearch] = useState(filters.name ?? "");
+
+    const handleSort = (sortBy: NonNullable<RoomFilters['sortBy']>) => {
+        setFilters(prev => ({
+            ...prev,
+            page: 1,
+            sortBy,
+            order: prev.sortBy === sortBy && prev.order === 'asc' ? 'desc' : 'asc',
+        }));
+    };
 
     const { isAdmin } = useAuth();
 
@@ -211,15 +223,30 @@ function RoomsPage() {
                         description="No se han encontrado salas"
                     />
                 ) : (
-                    <Card>
-                        <CardContent className="p-0">
-                            <RoomsTable
-                                rooms={rooms}
-                                onEdit={setSelectedRoom}
-                                onDelete={setRoomToDelete}
-                            />
-                        </CardContent>
-                    </Card>
+                    <>
+                        <Card>
+                            <CardContent className="p-0">
+                                <RoomsTable
+                                    rooms={rooms}
+                                    filters={filters}
+                                    onSort={handleSort}
+                                    onEdit={setSelectedRoom}
+                                    onDelete={setRoomToDelete}
+                                />
+                            </CardContent>
+                        </Card>
+
+                        <Pagination
+                            page={pagination.page}
+                            totalPages={pagination.totalPages}
+                            onPageChange={(page) =>
+                                setFilters(prev => ({
+                                    ...prev,
+                                    page,
+                                }))
+                            }
+                        />
+                    </>
                 )}
             </Section>
 

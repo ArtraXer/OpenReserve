@@ -6,12 +6,12 @@ class FilterUtils {
     static buildUserFilters(filters: UserFilters): Prisma.UserWhereInput {
         const where: Prisma.UserWhereInput = {};
 
-        if (filters.name) {
-            where.name = { contains: filters.name, mode: 'insensitive' };
-        }
-
-        if (filters.email) {
-            where.email = { contains: filters.email, mode: 'insensitive' };
+        if (filters.name || filters.email) {
+            const searchPattern = filters.name || filters.email;
+            where.OR = [
+                { name: { contains: searchPattern, mode: 'insensitive' } },
+                { email: { contains: searchPattern, mode: 'insensitive' } },
+            ];
         }
 
         if (filters.role) {

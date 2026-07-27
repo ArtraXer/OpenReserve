@@ -2,15 +2,21 @@ import { useEffect, useState } from 'react';
 
 import UsersService from '@/features/user/services/user.service';
 
+import type { Pagination } from '@/types/api/api-pagination';
 import type { User, UserRole, UserStatus } from '@/types/domain/user';
+
+import type { UserFilters } from '@/features/user/types/user-filters';
 
 const useUsers = () => {
     const [users, setUsers] = useState<User[]>([]);
+    const [pagination, setPagination] = useState<Pagination | null>(null);
     const [isLoading, setIsLoading] = useState(false);
+    const [isInitialLoading, setIsInitialLoading] = useState(true);
+    const [filters, setFilters] = useState<UserFilters>({});
 
     useEffect(() => {
         loadUsers(true);
-    }, []);
+    }, [filters]);
 
     const loadUsers = async (showLoader = false) => {
         if (showLoader) {
@@ -18,10 +24,12 @@ const useUsers = () => {
         }
 
         try {
-            const response = await UsersService.getAll();
+            const response = await UsersService.getAll(filters);
             setUsers(response.data);
+            setPagination(response.pagination);
         } finally {
             setIsLoading(false);
+            setIsInitialLoading(false);
         }
     };
 
@@ -37,7 +45,11 @@ const useUsers = () => {
 
     return {
         users,
+        pagination,
         isLoading,
+        isInitialLoading,
+        filters,
+        setFilters,
         loadUsers,
         updateRole,
         updateStatus,
