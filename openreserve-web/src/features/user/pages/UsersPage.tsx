@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { RotateCcw, Filter, Search, Shield, Activity } from 'lucide-react';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -73,37 +74,64 @@ function UsersPage() {
             />
 
             <Section title="Listado de usuarios">
-                <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                    <Input
-                        type="text"
-                        placeholder="Buscar usuario"
-                        className='md:max-w-sm'
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
+                <Card className="mb-4 border-muted/60 shadow-xs">
+                    <CardContent className="p-3 px-4 space-y-2.5">
+                        <div className="flex items-center justify-between border-b pb-1.5">
+                            <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                                <Filter className="h-4 w-4 text-primary" />
+                                <span>Filtros de búsqueda</span>
+                            </div>
 
-                    <div className="flex gap-2">
-                        <RoleFilter
-                            value={roleFilter}
-                            onChange={setRoleFilter}
-                        />
-                        <StatusFilter
-                            value={statusFilter}
-                            onChange={setStatusFilter}
-                        />
-                    </div>
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="h-7 text-xs px-2.5"
+                                onClick={() => {
+                                    setSearch("");
+                                    setRoleFilter("ALL");
+                                    setStatusFilter("ALL");
+                                }}
+                            >
+                                <RotateCcw className="mr-1.5 h-3 w-3" />
+                                Limpiar
+                            </Button>
+                        </div>
 
-                    <Button
-                        variant="outline"
-                        onClick={() => {
-                            setSearch("");
-                            setRoleFilter("ALL");
-                            setStatusFilter("ALL");
-                        }}
-                    >
-                        Limpiar filtros
-                    </Button>
-                </div >
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Search className="h-3.5 w-3.5" /> Búsqueda
+                                </label>
+                                <Input
+                                    type="text"
+                                    placeholder="Buscar usuario o email..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Shield className="h-3.5 w-3.5" /> Rol
+                                </label>
+                                <RoleFilter
+                                    value={roleFilter}
+                                    onChange={setRoleFilter}
+                                />
+                            </div>
+
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Activity className="h-3.5 w-3.5" /> Estado
+                                </label>
+                                <StatusFilter
+                                    value={statusFilter}
+                                    onChange={setStatusFilter}
+                                />
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
 
                 {filteredUsers.length === 0 ? (
                     <EmptyState

@@ -5,11 +5,13 @@ import type { ApiResponse } from '@/types/api/api-response';
 import type { Reservation } from '@/types/domain/reservation'
 
 import { mapReservation } from '@/features/reservations/services/reservation.mapper';
+
 import type { CreateReservationRequest, UpdateReservationRequest } from '@/features/reservations/types/create-reservation-request';
+import type { ReservationFilters } from '@/features/reservations/types/reservation-filters';
 
 const ReservationService = {
-    async getAll(): Promise<ApiResponse<Reservation[]>> {
-        const response = await client.get<ApiResponse<Reservation[]>>(endpoints.reservations.getAll);
+    async getAll(filters: ReservationFilters): Promise<ApiResponse<Reservation[]>> {
+        const response = await client.get<ApiResponse<Reservation[]>>(endpoints.reservations.getAll, { params: filters });
         return {
             ...response.data,
             data: response.data.data.map(mapReservation),

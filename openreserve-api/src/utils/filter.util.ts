@@ -58,12 +58,19 @@ class FilterUtils {
             where.userId = filters.userId;
         }
 
-        if (filters.startTime) {
-            where.startTime = filters.startTime;
-        }
+        if (filters.startTime || filters.endTime) {
+            where.startTime = {};
 
-        if (filters.endTime) {
-            where.endTime = filters.endTime;
+            if (filters.startTime) {
+                where.startTime.gte = new Date(filters.startTime);
+            }
+
+            if (filters.endTime) {
+                const end = new Date(filters.endTime);
+                end.setDate(end.getDate() + 1);
+
+                where.startTime.lt = end;
+            }
         }
 
         return where;

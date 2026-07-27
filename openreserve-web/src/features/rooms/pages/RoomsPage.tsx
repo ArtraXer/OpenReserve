@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { RotateCcw, Filter, Search, MapPin, Users } from 'lucide-react';
 
 import useDebounce from '@/hooks/useDebounce';
 
@@ -124,60 +125,85 @@ function RoomsPage() {
             />
 
             <Section title="Listado de salas">
-                <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                    <Input
-                        type="text"
-                        placeholder="Buscar sala"
-                        className='md:max-w-sm'
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
+                <Card className="mb-4 border-muted/60 shadow-xs">
+                    <CardContent className="p-3 px-4 space-y-2.5">
+                        <div className="flex items-center justify-between border-b pb-1.5">
+                            <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                                <Filter className="h-4 w-4 text-primary" />
+                                <span>Filtros de búsqueda</span>
+                            </div>
 
-                    <div className="flex gap-2">
-                        <EnumSelect
-                            value={filters.location ?? ""}
-                            placeholder="Ubicación"
-                            options={locationOptions}
-                            onChange={(value) =>
-                                setFilters(prev => ({
-                                    ...prev,
-                                    page: 1,
-                                    location: value || undefined,
-                                }))
-                            }
-                        />
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="h-7 text-xs px-2.5"
+                                onClick={() => {
+                                    setSearch("");
+                                    setFilters({
+                                        page: 1,
+                                        name: undefined,
+                                        location: undefined,
+                                        capacity: undefined,
+                                    });
+                                }}
+                            >
+                                <RotateCcw className="mr-1.5 h-3 w-3" />
+                                Limpiar
+                            </Button>
+                        </div>
 
-                        <Input
-                            type="number"
-                            min={1}
-                            placeholder="Capacidad mínima"
-                            className='w-40'
-                            value={filters.capacity ?? ""}
-                            onChange={(e) =>
-                                setFilters(prev => ({
-                                    ...prev,
-                                    page: 1,
-                                    capacity: e.target.value ? Number(e.target.value) : undefined,
-                                }))
-                            }
-                        />
-                    </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Search className="h-3.5 w-3.5" /> Búsqueda
+                                </label>
+                                <Input
+                                    type="text"
+                                    placeholder="Buscar sala..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                            </div>
 
-                    <Button
-                        variant="outline"
-                        onClick={() => {
-                            setSearch("");
-                            setFilters({
-                                page: 1,
-                                name: undefined,
-                                location: undefined,
-                                capacity: undefined,
-                            });
-                        }}
-                    >
-                        Limpiar filtros
-                    </Button>
-                </div>
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <MapPin className="h-3.5 w-3.5" /> Ubicación
+                                </label>
+                                <EnumSelect
+                                    value={filters.location ?? ""}
+                                    placeholder="Todas las ubicaciones"
+                                    options={locationOptions}
+                                    onChange={(value) =>
+                                        setFilters(prev => ({
+                                            ...prev,
+                                            page: 1,
+                                            location: value || undefined,
+                                        }))
+                                    }
+                                />
+                            </div>
+
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Users className="h-3.5 w-3.5" /> Capacidad mínima
+                                </label>
+                                <Input
+                                    type="number"
+                                    min={1}
+                                    placeholder="Ej. 10"
+                                    value={filters.capacity ?? ""}
+                                    onChange={(e) =>
+                                        setFilters(prev => ({
+                                            ...prev,
+                                            page: 1,
+                                            capacity: e.target.value ? Number(e.target.value) : undefined,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
 
                 {rooms.length === 0 ? (
                     <EmptyState
