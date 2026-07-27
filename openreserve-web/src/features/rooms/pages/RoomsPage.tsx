@@ -133,25 +133,45 @@ function RoomsPage() {
                         onChange={(e) => setSearch(e.target.value)}
                     />
 
-                    <EnumSelect
-                        value={filters.location ?? ""}
-                        placeholder="Ubicación"
-                        options={locationOptions}
-                        onChange={(value) =>
-                            setFilters(prev => ({
-                                ...prev,
-                                page: 1,
-                                location: value || undefined,
-                            }))
-                        }
-                    />
+                    <div className="flex gap-2">
+                        <EnumSelect
+                            value={filters.location ?? ""}
+                            placeholder="Ubicación"
+                            options={locationOptions}
+                            onChange={(value) =>
+                                setFilters(prev => ({
+                                    ...prev,
+                                    page: 1,
+                                    location: value || undefined,
+                                }))
+                            }
+                        />
+
+                        <Input
+                            type="number"
+                            min={1}
+                            placeholder="Capacidad mínima"
+                            className='w-40'
+                            value={filters.capacity ?? ""}
+                            onChange={(e) =>
+                                setFilters(prev => ({
+                                    ...prev,
+                                    page: 1,
+                                    capacity: e.target.value ? Number(e.target.value) : undefined,
+                                }))
+                            }
+                        />
+                    </div>
 
                     <Button
                         variant="outline"
                         onClick={() => {
+                            setSearch("");
                             setFilters({
-                                name: "",
-                                location: "",
+                                page: 1,
+                                name: undefined,
+                                location: undefined,
+                                capacity: undefined,
                             });
                         }}
                     >

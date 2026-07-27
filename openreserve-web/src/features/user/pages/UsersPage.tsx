@@ -72,40 +72,39 @@ function UsersPage() {
                 description="Gestiona los usuarios registrados en el sistema."
             />
 
-
-            <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <Input
-                    type="text"
-                    placeholder="Buscar usuario"
-                    className='md:max-w-sm'
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
-
-                <div className="flex gap-2">
-                    <RoleFilter
-                        value={roleFilter}
-                        onChange={setRoleFilter}
-                    />
-                    <StatusFilter
-                        value={statusFilter}
-                        onChange={setStatusFilter}
-                    />
-                </div>
-
-                <Button
-                    variant="outline"
-                    onClick={() => {
-                        setSearch("");
-                        setRoleFilter("ALL");
-                        setStatusFilter("ALL");
-                    }}
-                >
-                    Limpiar filtros
-                </Button>
-            </div >
-
             <Section title="Listado de usuarios">
+                <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                    <Input
+                        type="text"
+                        placeholder="Buscar usuario"
+                        className='md:max-w-sm'
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+
+                    <div className="flex gap-2">
+                        <RoleFilter
+                            value={roleFilter}
+                            onChange={setRoleFilter}
+                        />
+                        <StatusFilter
+                            value={statusFilter}
+                            onChange={setStatusFilter}
+                        />
+                    </div>
+
+                    <Button
+                        variant="outline"
+                        onClick={() => {
+                            setSearch("");
+                            setRoleFilter("ALL");
+                            setStatusFilter("ALL");
+                        }}
+                    >
+                        Limpiar filtros
+                    </Button>
+                </div >
+
                 {filteredUsers.length === 0 ? (
                     <EmptyState
                         title="No hay usuarios"
