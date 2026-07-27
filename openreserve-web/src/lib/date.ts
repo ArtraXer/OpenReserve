@@ -42,3 +42,61 @@ export function combineDateTime(date: Date, time: string): Date {
 
     return combinedDate;
 }
+
+export function isToday(date: Date): boolean {
+    return stripTime(date).getTime() === stripTime(new Date()).getTime();
+}
+
+
+function isTomorrow(date: Date): boolean {
+    const tomorrow = stripTime(new Date());
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    return stripTime(date).getTime() === tomorrow.getTime();
+}
+
+export function formatRelativeTime(date: Date): string {
+    if (isToday(date)) {
+        return "Hoy";
+    }
+
+    if (isTomorrow(date)) {
+        return "Mañana";
+    }
+
+    return new Intl.DateTimeFormat('es-ES', {
+        day: 'numeric',
+        month: 'short',
+    }).format(date);
+}
+
+export function formatRelativeDateTime(date: Date | string): string {
+    const value = new Date(date);
+
+    const now = new Date();
+
+    const diff = now.getTime() - value.getTime();
+
+    const minutes = Math.floor(diff / 1000 / 60);
+
+    if (minutes < 1) {
+        return "Hace unos segundos";
+    }
+
+    if (minutes < 60) {
+        return `Hace ${minutes} minutos`;
+    }
+
+    const hours = Math.floor(minutes / 60);
+
+    if (hours < 24) {
+        return `Hace ${hours} horas`;
+    }
+
+    return new Intl.DateTimeFormat('es-ES', {
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+    }).format(value);
+}

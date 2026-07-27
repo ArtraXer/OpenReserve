@@ -15,6 +15,7 @@ import UsersPage from '@/features/user/pages/UsersPage';
 
 import { routes } from '@/router/routes';
 
+import { UserRole } from '@/types/domain/user';
 
 function AppRouter() {
     return (
@@ -36,33 +37,30 @@ function AppRouter() {
                             path={routes.dashboard}
                             element={<DashboardPage />}
                         />
-                    </Route>
 
+                        <Route
+                            path={routes.reservations.reservations}
+                            element={<ReservationsPage />}
+                        />
+
+                        <Route
+                            path={routes.reservations.calendar}
+                            element={<ReservationCalendarPage />}
+                        />
+                    </Route>
+                </Route>
+
+                <Route
+                    element={<ProtectedRoute allowedRoles={[UserRole.ADMIN]} />}>
                     <Route element={<MainLayout />}>
                         <Route
                             path={routes.users.users}
                             element={<UsersPage />}
                         />
-                    </Route>
 
-                    <Route element={<MainLayout />}>
                         <Route
                             path={routes.rooms.rooms}
                             element={<RoomsPage />}
-                        />
-                    </Route>
-
-                    <Route element={<MainLayout />}>
-                        <Route
-                            path={routes.reservations.reservations}
-                            element={<ReservationsPage />}
-                        />
-                    </Route>
-
-                    <Route element={<MainLayout />}>
-                        <Route
-                            path={routes.reservations.calendar}
-                            element={<ReservationCalendarPage />}
                         />
                     </Route>
                 </Route>

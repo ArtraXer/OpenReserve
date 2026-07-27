@@ -10,6 +10,7 @@ import authRoutes from './routes/auth.routes.js';
 import roomRoutes from './routes/room.routes.js';
 import reservationRoutes from './routes/reservation.routes.js';
 import userRoutes from './routes/user.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
 import { errorHandler } from './middlewares/error.middleware.js';
 import { env } from './config/env.js';
 
@@ -33,6 +34,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/rooms', roomRoutes);
 app.use('/api/v1/reservations', reservationRoutes);
 app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/health', healthRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(errorHandler);

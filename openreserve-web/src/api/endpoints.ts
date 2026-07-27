@@ -26,4 +26,8 @@ export const endpoints = {
         updateRole: (id: string) => `/users/${id}/role`,
         updateStatus: (id: string) => `/users/${id}/status`,
     },
+
+    dashboard: {
+        getStats: '/dashboard',
+    },
 } as const;
