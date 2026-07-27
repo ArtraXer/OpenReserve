@@ -13,7 +13,7 @@ function RoomSelect({ value, onChange }: RoomSelectProps) {
     const selectedRoom = rooms.find(room => room.id === value);
 
     return (
-        <Select value={value} onValueChange={onChange}>
+        <Select value={value} onValueChange={(value) => onChange(value ?? "")}>
             <SelectTrigger className="w-full h-auto py-2.5">
                 <SelectValue placeholder="Selecciona una sala">
                     {selectedRoom && (

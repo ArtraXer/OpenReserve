@@ -3,7 +3,6 @@ export interface Room {
     name: string;
     capacity: number;
     location: string;
-    status: string;
     createdAt: Date;
     updatedAt: Date;
 }

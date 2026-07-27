@@ -6,9 +6,11 @@ import type { ApiResponse } from '@/types/api/api-response';
 import type { PaginatedApiResponse } from '@/types/api/api-paginated-response';
 
 
+import type { UserFilters } from '@/features/user/types/user-filters';
+
 const UsersService = {
-    async getAll(): Promise<PaginatedApiResponse<User[]>> {
-        const response = await client.get<PaginatedApiResponse<User[]>>(endpoints.users.getAll);
+    async getAll(filters?: UserFilters): Promise<PaginatedApiResponse<User[]>> {
+        const response = await client.get<PaginatedApiResponse<User[]>>(endpoints.users.getAll, { params: filters });
         return response.data;
     },
 

@@ -1,7 +1,10 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
 
 import type { User } from '@/types/domain/user';
+import type { UserFilters } from '@/features/user/types/user-filters';
 
 import { useAuth } from '@/features/auth/hooks/useAuth';
 
@@ -11,20 +14,73 @@ import UserStatusBadge from '@/features/user/components/UserStatusBadge';
 
 interface UserTableProps {
     users: User[];
+    filters?: UserFilters;
+    onSort?: (field: NonNullable<UserFilters['sortBy']>) => void;
     onEditUser: (user: User) => void;
 }
 
-function UserTable({ users, onEditUser }: UserTableProps) {
+function UserTable({ users, filters, onSort, onEditUser }: UserTableProps) {
     const { isAdmin } = useAuth();
+
+    const renderSortIcon = (field: NonNullable<UserFilters['sortBy']>) => {
+        if (filters?.sortBy !== field) {
+            return <ArrowUpDown className="ml-1.5 h-3.5 w-3.5 text-muted-foreground/70" />;
+        }
+        return filters.order === 'asc' ? (
+            <ArrowUp className="ml-1.5 h-3.5 w-3.5 text-primary" />
+        ) : (
+            <ArrowDown className="ml-1.5 h-3.5 w-3.5 text-primary" />
+        );
+    };
 
     return (
         <Table>
             <TableHeader>
                 <TableRow>
-                    <TableHead>Usuario</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead>Rol</TableHead>
-                    <TableHead>Estado</TableHead>
+                    <TableHead>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="-ml-3 h-8 text-xs font-semibold"
+                            onClick={() => onSort?.('name')}
+                        >
+                            Usuario
+                            {renderSortIcon('name')}
+                        </Button>
+                    </TableHead>
+                    <TableHead>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="-ml-3 h-8 text-xs font-semibold"
+                            onClick={() => onSort?.('email')}
+                        >
+                            Email
+                            {renderSortIcon('email')}
+                        </Button>
+                    </TableHead>
+                    <TableHead>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="-ml-3 h-8 text-xs font-semibold"
+                            onClick={() => onSort?.('role')}
+                        >
+                            Rol
+                            {renderSortIcon('role')}
+                        </Button>
+                    </TableHead>
+                    <TableHead>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className="-ml-3 h-8 text-xs font-semibold"
+                            onClick={() => onSort?.('status')}
+                        >
+                            Estado
+                            {renderSortIcon('status')}
+                        </Button>
+                    </TableHead>
 
                     {isAdmin && (
                         <TableHead className="w-[60px]">Acciones</TableHead>

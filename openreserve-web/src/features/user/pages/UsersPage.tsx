@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { RotateCcw, Filter, Search, Shield, Activity } from 'lucide-react';
+
+import useDebounce from '@/hooks/useDebounce';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -9,6 +12,7 @@ import Loader from '@/components/common/Loader';
 import PageHeader from '@/components/common/PageHeader';
 import EmptyState from '@/components/common/EmptyState';
 import Section from '@/components/common/Section';
+import Pagination from '@/components/common/Pagination';
 
 import useUsers from '@/features/user/hooks/useUsers';
 
@@ -17,15 +21,34 @@ import RoleFilter from '@/features/user/components/RoleFilter';
 import StatusFilter from '@/features/user/components/StatusFilter';
 import EditUserDialog from '@/features/user/components/EditUserDialog';
 
-import type { User, UserRole, UserStatus } from '@/types/domain/user';
+import type { User } from '@/types/domain/user';
 import type { UserFormData } from '@/features/user/validators/user.validator';
 
+import type { UserFilters } from '@/features/user/types/user-filters';
+
 function UsersPage() {
-    const { users, isLoading, updateRole, updateStatus } = useUsers();
+    const { users, pagination, isInitialLoading, filters, setFilters, updateRole, updateStatus } = useUsers();
     const [selectedUser, setSelectedUser] = useState<User | null>(null);
-    const [search, setSearch] = useState("");
-    const [roleFilter, setRoleFilter] = useState<UserRole | "ALL">("ALL");
-    const [statusFilter, setStatusFilter] = useState<UserStatus | "ALL">("ALL");
+    const [search, setSearch] = useState(filters.name ?? "");
+
+    const debouncedSearch = useDebounce(search);
+
+    const handleSort = (sortBy: NonNullable<UserFilters['sortBy']>) => {
+        setFilters(prev => ({
+            ...prev,
+            page: 1,
+            sortBy,
+            order: prev.sortBy === sortBy && prev.order === 'asc' ? 'desc' : 'asc',
+        }));
+    };
+
+    useEffect(() => {
+        setFilters(prev => ({
+            ...prev,
+            name: debouncedSearch || undefined,
+            page: 1,
+        }));
+    }, [debouncedSearch, setFilters]);
 
     const handleUpdateUser = async (data: UserFormData) => {
         if (!selectedUser) return;
@@ -50,18 +73,7 @@ function UsersPage() {
         }
     };
 
-    const filteredUsers = users.filter((user) => {
-        const matchesSearch =
-            user.name.toLowerCase().includes(search.toLowerCase()) ||
-            user.email.toLowerCase().includes(search.toLowerCase());
-
-        const matchesRole = roleFilter === "ALL" || user.role === roleFilter;
-        const matchesStatus = statusFilter === "ALL" || user.status === statusFilter;
-
-        return matchesSearch && matchesRole && matchesStatus;
-    });
-
-    if (isLoading) {
+    if (isInitialLoading) {
         return <Loader />;
     }
 
@@ -72,54 +84,112 @@ function UsersPage() {
                 description="Gestiona los usuarios registrados en el sistema."
             />
 
-
-            <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <Input
-                    type="text"
-                    placeholder="Buscar usuario"
-                    className='md:max-w-sm'
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                />
-
-                <div className="flex gap-2">
-                    <RoleFilter
-                        value={roleFilter}
-                        onChange={setRoleFilter}
-                    />
-                    <StatusFilter
-                        value={statusFilter}
-                        onChange={setStatusFilter}
-                    />
-                </div>
-
-                <Button
-                    variant="outline"
-                    onClick={() => {
-                        setSearch("");
-                        setRoleFilter("ALL");
-                        setStatusFilter("ALL");
-                    }}
-                >
-                    Limpiar filtros
-                </Button>
-            </div >
-
             <Section title="Listado de usuarios">
-                {filteredUsers.length === 0 ? (
+                <Card className="mb-4 border-muted/60 shadow-xs">
+                    <CardContent className="p-3 px-4 space-y-2.5">
+                        <div className="flex items-center justify-between border-b pb-1.5">
+                            <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                                <Filter className="h-4 w-4 text-primary" />
+                                <span>Filtros de búsqueda</span>
+                            </div>
+
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                className="h-7 text-xs px-2.5"
+                                onClick={() => {
+                                    setSearch("");
+                                    setFilters({
+                                        page: 1,
+                                        name: undefined,
+                                        role: undefined,
+                                        status: undefined,
+                                    });
+                                }}
+                            >
+                                <RotateCcw className="mr-1.5 h-3 w-3" />
+                                Limpiar
+                            </Button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Search className="h-3.5 w-3.5" /> Búsqueda
+                                </label>
+                                <Input
+                                    type="text"
+                                    placeholder="Buscar usuario o email..."
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Shield className="h-3.5 w-3.5" /> Rol
+                                </label>
+                                <RoleFilter
+                                    value={filters.role ?? "ALL"}
+                                    onChange={(role) =>
+                                        setFilters(prev => ({
+                                            ...prev,
+                                            page: 1,
+                                            role: role === "ALL" ? undefined : role,
+                                        }))
+                                    }
+                                />
+                            </div>
+
+                            <div className="space-y-0.5">
+                                <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
+                                    <Activity className="h-3.5 w-3.5" /> Estado
+                                </label>
+                                <StatusFilter
+                                    value={filters.status ?? "ALL"}
+                                    onChange={(status) =>
+                                        setFilters(prev => ({
+                                            ...prev,
+                                            page: 1,
+                                            status: status === "ALL" ? undefined : status,
+                                        }))
+                                    }
+                                />
+                            </div>
+                        </div>
+                    </CardContent>
+                </Card>
+
+                {users.length === 0 ? (
                     <EmptyState
                         title="No hay usuarios"
                         description="No se han encontrado usuarios"
                     />
                 ) : (
-                    <Card>
-                        <CardContent>
-                            <UserTable
-                                users={filteredUsers}
-                                onEditUser={setSelectedUser}
+                    <>
+                        <Card>
+                            <CardContent className="p-0">
+                                <UserTable
+                                    users={users}
+                                    filters={filters}
+                                    onSort={handleSort}
+                                    onEditUser={setSelectedUser}
+                                />
+                            </CardContent>
+                        </Card>
+                        {pagination && (
+                            <Pagination
+                                page={pagination.page}
+                                totalPages={pagination.totalPages}
+                                onPageChange={(page) =>
+                                    setFilters(prev => ({
+                                        ...prev,
+                                        page,
+                                    }))
+                                }
                             />
-                        </CardContent>
-                    </Card>
+                        )}
+                    </>
                 )}
             </Section>
 

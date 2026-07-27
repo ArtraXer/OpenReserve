@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 import { Calendar } from '@/components/ui/calendar';
@@ -33,20 +33,9 @@ function getDurationLabel(start: string, end: string) {
 }
 
 function DateTimeRangePicker({ startTime, endTime, onStartTimeChange, onEndTimeChange }: DateTimeRangePickerProps) {
-    const [selectedDate, setSelectedDate] = useState<Date>();
-    const [selectedStartTime, setSelectedStartTime] = useState("");
-    const [selectedEndTime, setSelectedEndTime] = useState("");
-
-    useEffect(() => {
-        if (startTime) {
-            setSelectedDate(stripTime(startTime));
-            setSelectedStartTime(formatTime(startTime));
-        }
-
-        if (endTime) {
-            setSelectedEndTime(formatTime(endTime));
-        }
-    }, [startTime, endTime]);
+    const [selectedDate, setSelectedDate] = useState<Date | undefined>(startTime ? stripTime(startTime) : undefined);
+    const [selectedStartTime, setSelectedStartTime] = useState(startTime ? formatTime(startTime) : "");
+    const [selectedEndTime, setSelectedEndTime] = useState(endTime ? formatTime(endTime) : "");
 
     const duration = getDurationLabel(selectedStartTime, selectedEndTime);
 

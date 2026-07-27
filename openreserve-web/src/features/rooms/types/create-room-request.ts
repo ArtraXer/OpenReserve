@@ -4,4 +4,4 @@ export interface CreateRoomRequest {
     location: string;
 };
 
-export interface UpdateRoomRequest extends Partial<CreateRoomRequest> { };
+export type UpdateRoomRequest = Partial<CreateRoomRequest>;

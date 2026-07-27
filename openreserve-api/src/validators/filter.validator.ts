@@ -41,7 +41,7 @@ export const roomFiltersSchema = paginationSchema.extend({
         .optional(),
 }).extend({
     sortBy: z
-        .enum(['name', 'capacity', 'createdAt', 'updatedAt'])
+        .enum(['name', 'capacity', 'location', 'createdAt', 'updatedAt'])
         .default('createdAt'),
     order: sortingSchema.shape.order,
 });

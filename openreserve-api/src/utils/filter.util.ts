@@ -6,12 +6,12 @@ class FilterUtils {
     static buildUserFilters(filters: UserFilters): Prisma.UserWhereInput {
         const where: Prisma.UserWhereInput = {};
 
-        if (filters.name) {
-            where.name = { contains: filters.name, mode: 'insensitive' };
-        }
-
-        if (filters.email) {
-            where.email = { contains: filters.email, mode: 'insensitive' };
+        if (filters.name || filters.email) {
+            const searchPattern = filters.name || filters.email;
+            where.OR = [
+                { name: { contains: searchPattern, mode: 'insensitive' } },
+                { email: { contains: searchPattern, mode: 'insensitive' } },
+            ];
         }
 
         if (filters.role) {
@@ -58,12 +58,19 @@ class FilterUtils {
             where.userId = filters.userId;
         }
 
-        if (filters.startTime) {
-            where.startTime = filters.startTime;
-        }
+        if (filters.startTime || filters.endTime) {
+            where.startTime = {};
 
-        if (filters.endTime) {
-            where.endTime = filters.endTime;
+            if (filters.startTime) {
+                where.startTime.gte = new Date(filters.startTime);
+            }
+
+            if (filters.endTime) {
+                const end = new Date(filters.endTime);
+                end.setDate(end.getDate() + 1);
+
+                where.startTime.lt = end;
+            }
         }
 
         return where;
