@@ -1,5 +1,5 @@
 import prisma from "../config/prisma.js";
-import type { DashboardActivity, DashboardResponse, DashboardUpcomingReservation } from "../types/dashboard.types.js";
+import type { DashboardResponse, DashboardUpcomingReservation } from "../types/dashboard.types.js";
 
 class DashboardRepository {
     async getStats(): Promise<Pick<DashboardResponse, 'stats'>> {
