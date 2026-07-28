@@ -193,8 +193,8 @@ describe('ReservationService', () => {
 
             const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', startTime: new Date('2026-07-10T09:00:00Z') });
 
-            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ startTime: new Date('2026-07-10T09:00:00Z') }, { createdAt: 'desc' }, 0, 10);
-            expect(ReservationRepository.count).toHaveBeenCalledWith({ startTime: new Date('2026-07-10T09:00:00Z') });
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ startTime: { gte: new Date('2026-07-10T09:00:00Z') } }, { createdAt: 'desc' }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ startTime: { gte: new Date('2026-07-10T09:00:00Z') } });
             expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
             expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
             expect(result).toEqual({
@@ -212,14 +212,16 @@ describe('ReservationService', () => {
 
         it('should return all reservations filtered by end date', async () => {
             const reservations = [reservationFactory(), reservationFactory()];
+            const end = new Date("2026-07-10T11:00:00Z");
+            end.setDate(end.getDate() + 1);
 
             vi.mocked(ReservationRepository.findAll).mockResolvedValue(reservations);
             vi.mocked(ReservationRepository.count).mockResolvedValue(reservations.length);
 
             const result = await reservationService.getAll({ page: 1, limit: 10, sortBy: 'createdAt', order: 'desc', endTime: new Date('2026-07-10T11:00:00Z') });
 
-            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ endTime: new Date('2026-07-10T11:00:00Z') }, { createdAt: 'desc' }, 0, 10);
-            expect(ReservationRepository.count).toHaveBeenCalledWith({ endTime: new Date('2026-07-10T11:00:00Z') });
+            expect(ReservationRepository.findAll).toHaveBeenCalledWith({ startTime: { lt: end } }, { createdAt: "desc" }, 0, 10);
+            expect(ReservationRepository.count).toHaveBeenCalledWith({ startTime: { lt: end } });
             expect(ReservationRepository.findAll).toHaveBeenCalledTimes(1);
             expect(ReservationRepository.count).toHaveBeenCalledTimes(1);
             expect(result).toEqual({
