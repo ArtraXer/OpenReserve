@@ -13,7 +13,7 @@
 ## 📖 Descripción
 **OpenReserve** es una plataforma moderna para la gestión y reserva de salas de reuniones. Está diseñada para facilitar a los usuarios la búsqueda, reserva y administración de espacios de trabajo colaborativos, evitando conflictos de horarios y optimizando el uso de las instalaciones. 
 
-Actualmente el proyecto incluye una API REST completamente funcional. El frontend se encuentra en desarrollo y se incorporará al repositorio en futuras versiones.
+Actualmente el proyecto incluye una API REST completamente funcional. El proyecto incluye una API REST completa y un frontend en React con inicio de sesión, panel de control, gestión de reservas y vista de calendario.
 
 ## 🎯 Objetivo
 
@@ -29,6 +29,7 @@ OpenReserve nace con el objetivo de ofrecer una solución sencilla y escalable p
 - 📄 Documentación interactiva de la API con Swagger.
 - 📦 Contenedorización mediante Docker y Docker Compose.
 - 📖 Arquitectura en capas para facilitar el mantenimiento y la escalabilidad.
+- 📅 Frontend con dashboard, reservas y calendario.
 
 ## 🛠️ Tecnologías
 El proyecto utiliza un stack tecnológico moderno y escalable:
@@ -41,8 +42,16 @@ El proyecto utiliza un stack tecnológico moderno y escalable:
 - **Documentación**: Swagger UI
 - **Testing**: Vitest, Supertest
 
-### Frontend
-- *(En desarrollo)*
+### Frontend (`/openreserve-web`)
+- **Core**: React 19, TypeScript, Vite
+- **UI**: Tailwind CSS 4, shadcn/ui
+- **Formularios**: React Hook Form
+- **Calendario**: FullCalendar
+- **Comunicación con la API**: Axios
+
+## ✅ Calidad
+- Más de 120 tests con Vitest y Supertest en la API.
+- CI con GitHub Actions: lint, build, tests y construcción de la imagen Docker.
 
 ## 📂 Estructura del proyecto
 El repositorio está dividido en directorios separados para cada componente principal:
@@ -50,7 +59,7 @@ El repositorio está dividido en directorios separados para cada componente prin
 ```text
 OpenReserve/
 ├── openreserve-api/        # Código fuente del Backend (API REST)
-└── openreserve-web/        # Código fuente del Frontend (En desarrollo)
+└── openreserve-web/        # Código fuente del Frontend
 ```
 
 ## 🚀 Cómo ejecutar el proyecto
@@ -58,7 +67,7 @@ OpenReserve/
 Clona el repositorio:
 
 ```bash
-git clone https://github.com/artraxer/OpenReserve.git
+git clone https://github.com/ArtraXer/OpenReserve.git
 cd OpenReserve
 ```
 
